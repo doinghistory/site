@@ -264,3 +264,199 @@
  .page-kitaeru #print-list .empty{padding:17px 0 19px!important}
  .page-kitaeru .print-item{padding:16px 0}
 }
+
+/* 2026-12-09｜Editorial refinement: remove duplicated controls, improve rhythm and responsiveness. */
+.page-kitaeru{
+ --museum-ink:#263b30;--museum-gold:#9c8149;--museum-line:#cad2c9;
+}
+.page-kitaeru .practice-menu{
+ width:min(1350px,calc(100% - clamp(44px,8vw,132px)));
+ max-width:none;gap:clamp(15px,2.1vw,29px);
+ margin:clamp(45px,6vw,83px) auto clamp(43px,5vw,69px);
+}
+.page-kitaeru .practice-tile{
+ border:1px solid #829285;background-color:#f9f7f0;
+ box-shadow:none;transition:background-color .25s,border-color .25s,box-shadow .25s;
+}
+.page-kitaeru .practice-tile::before{width:42px;height:42px}
+.page-kitaeru .practice-tile::after{opacity:.19;width:130px;height:80px}
+.page-kitaeru .practice-tile .practice-title{
+ position:absolute;left:50%;top:clamp(59px,4.9vw,76px);
+ transform:translateX(-50%);align-items:flex-start;
+ font-size:clamp(32px,3vw,46px);line-height:1.13;
+}
+.page-kitaeru .practice-title span:first-child{margin-top:0}
+.page-kitaeru .practice-title span:last-child{margin-top:clamp(18px,1.8vw,27px)}
+.page-kitaeru .practice-tile:hover{
+ background-color:#f5f1e7;border-color:#9d834e;
+ box-shadow:0 12px 26px rgba(30,44,34,.075);
+}
+.page-kitaeru .materials{
+ width:min(1350px,calc(100% - clamp(44px,8vw,132px)));
+ max-width:none;padding:0 0 86px!important;
+}
+.page-kitaeru .catalogue-heading{
+ display:flex;align-items:baseline;gap:15px;
+ padding:0 0 12px!important;border-bottom:1px solid #88988d;
+}
+.page-kitaeru .catalogue-heading h2{
+ font:400 clamp(25px,2.7vw,38px)/1.45 "Yu Mincho","Hiragino Mincho ProN",serif;
+ letter-spacing:.05em!important;
+}
+.page-kitaeru #count{
+ margin-left:auto;color:#607368;font:400 13px/1.4 "Yu Gothic",sans-serif;
+ white-space:nowrap;
+}
+.page-kitaeru .catalogue-controls{
+ display:block!important;position:relative;min-height:52px;
+ padding:4px 0 5px!important;border-bottom:1px solid var(--museum-line);
+}
+.page-kitaeru .materials .type-nav{
+ display:flex!important;flex-wrap:nowrap!important;align-items:center;
+ width:calc(100% - 110px);max-width:none;min-width:0;
+ gap:clamp(13px,2.2vw,28px)!important;
+ margin:0!important;padding:0!important;overflow:visible;white-space:nowrap;
+}
+.page-kitaeru .materials .type-nav button{
+ min-height:44px;padding:9px 0!important;
+ font:400 clamp(12px,1.04vw,14px)/1.5 "Yu Gothic","Hiragino Kaku Gothic ProN",sans-serif;
+ color:#647468;
+}
+.page-kitaeru .materials .type-nav button[aria-pressed="true"]{
+ color:#254131;font-weight:600;
+}
+.page-kitaeru .materials .type-nav button[aria-pressed="true"]::after{
+ height:2px;background:#9d834e;
+}
+.page-kitaeru .catalogue-filter{display:block!important;position:static;margin:0}
+.page-kitaeru .catalogue-filter summary{
+ position:absolute;top:4px;right:0;display:flex;align-items:center;gap:8px;
+ min-height:44px;padding:10px 0 10px 8px;list-style:none;
+ font:400 13px/1.5 "Yu Gothic",sans-serif;
+ color:#32563d;white-space:nowrap;cursor:pointer;
+}
+.page-kitaeru .catalogue-filter summary::-webkit-details-marker{display:none}
+.page-kitaeru .catalogue-filter summary:focus-visible{outline:2px solid #9d834e;outline-offset:3px}
+.page-kitaeru .catalogue-filter-icon{color:#9d834e;font-size:19px;transition:transform .2s}
+.page-kitaeru .catalogue-filter[open] .catalogue-filter-icon{transform:rotate(45deg)}
+.page-kitaeru .catalogue-filter[data-active="true"] summary{font-weight:600}
+.page-kitaeru .catalogue-extra{
+ display:grid;grid-template-columns:1fr;gap:16px;
+ margin:7px 0 0;padding:17px 0 12px;border-top:1px solid #e0e5dd;
+}
+.page-kitaeru .materials .catalogue-extra .era-select{
+ grid-column:auto!important;grid-row:auto!important;
+ display:flex!important;align-items:center;gap:13px;margin:0!important;
+ font-size:13px;color:#5e6d5e;
+}
+.page-kitaeru .materials .catalogue-extra .era-select select{
+ min-height:44px;max-width:260px;padding:8px 30px 8px 12px;
+ border:1px solid #bcc8bb;background:#fffefa;color:#263a30;font-size:14px;
+}
+.page-kitaeru .materials .catalogue-extra .material-tools{
+ display:grid!important;grid-column:auto!important;grid-row:auto!important;
+ grid-template-columns:minmax(220px,1fr) auto;
+ gap:16px 24px;align-items:end;margin:0!important;padding:0!important;
+}
+.page-kitaeru .materials .material-search input{
+ min-height:44px;background:#f0f2ed;border:0;border-bottom:1px solid #9eafa1;
+ font-size:16px;
+}
+.page-kitaeru .materials .material-options{align-items:center;margin:0!important;gap:10px 18px}
+.page-kitaeru .materials .material-options select{min-height:44px}
+.page-kitaeru .materials .clear-materials{min-height:44px;padding:8px 1px}
+.page-kitaeru .catalogue-columns{
+ grid-template-columns:43px minmax(0,1fr) minmax(90px,130px) 34px;
+ gap:14px;padding:14px 0 12px!important;
+}
+.page-kitaeru .catalogue-columns[hidden]{display:none!important}
+.page-kitaeru .print-item{
+ grid-template-columns:43px minmax(0,1fr) minmax(90px,130px) 34px;
+ gap:14px;padding:19px 0 21px;
+}
+.page-kitaeru .print-item h3{
+ font:400 clamp(19px,1.7vw,25px)/1.55 "Yu Mincho","Hiragino Mincho ProN",serif;
+ color:#243b2d;
+}
+.page-kitaeru .print-item .item-meta{font-size:12px}
+.page-kitaeru .materials .material-summary{
+ position:absolute!important;width:1px!important;height:1px!important;
+ margin:0!important;padding:0!important;overflow:hidden!important;
+ clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important;
+}
+.page-kitaeru #print-list .empty{
+ padding:25px 0 28px!important;text-align:left!important;
+}
+.page-kitaeru #print-list .empty p{font-size:14px;line-height:1.75}
+.page-kitaeru #print-list .empty button{min-height:44px}
+@media(max-width:970px){
+ .page-kitaeru .materials .catalogue-extra .material-tools{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+ .page-kitaeru .practice-menu{
+  width:calc(100% - 36px);gap:11px;margin:24px auto 35px;
+ }
+ .page-kitaeru .practice-tile{
+  min-height:108px;padding:20px 49px 20px 87px;
+  display:flex;align-items:center;
+ }
+ .page-kitaeru .practice-tile::before{width:30px;height:30px}
+ .page-kitaeru .practice-tile::after{opacity:.12}
+ .page-kitaeru .practice-number{
+  top:50%;left:21px;transform:translateY(-50%);font-size:22px;padding-bottom:4px;
+ }
+ .page-kitaeru .practice-tile .practice-title{
+  position:static;top:auto;left:auto;transform:none;
+  display:flex;flex-direction:row;align-items:center;justify-content:flex-start;
+  gap:0;width:auto;margin:0!important;font-size:clamp(22px,5.3vw,29px);
+ }
+ .page-kitaeru .practice-title span{writing-mode:horizontal-tb;letter-spacing:0!important}
+ .page-kitaeru .practice-title span:last-child{margin:0}
+ .page-kitaeru .practice-arrow{
+  right:17px;bottom:auto;top:50%;transform:translateY(-50%);font-size:28px;
+ }
+ .page-kitaeru .practice-tile:hover .practice-arrow{transform:translate(5px,-50%)}
+ .page-kitaeru .materials{width:calc(100% - 36px);padding:0 0 60px!important}
+ .page-kitaeru .catalogue-heading{padding:0 0 9px!important}
+ .page-kitaeru .catalogue-heading h2{font-size:25px}
+ .page-kitaeru #count{font-size:12px;margin-right:93px}
+ .page-kitaeru .catalogue-controls{min-height:50px;padding:4px 0 5px!important}
+ .page-kitaeru .materials .type-nav{
+  width:100%;justify-content:space-between;gap:4px!important;
+  overflow:visible;white-space:nowrap;
+ }
+ .page-kitaeru .materials .type-nav button{
+  font-size:clamp(11px,2.95vw,13px);min-height:41px;padding:9px 0!important;
+ }
+ .page-kitaeru .catalogue-filter summary{
+  top:-48px;right:0;min-height:43px;font-size:12px;
+ }
+ .page-kitaeru .catalogue-extra{margin:6px 0 0;padding:13px 0 12px;gap:13px}
+ .page-kitaeru .materials .catalogue-extra .era-select select{
+  min-width:0;max-width:100%;flex:1;
+ }
+ .page-kitaeru .catalogue-columns{display:none!important}
+ .page-kitaeru .print-item{
+  grid-template-columns:29px minmax(0,1fr) 26px;gap:10px;padding:17px 0;
+ }
+ .page-kitaeru .print-item-index{font-size:17px}
+ .page-kitaeru .print-item h3{font-size:19px}
+ .page-kitaeru .print-item-side{
+  grid-column:2;grid-row:2;justify-self:start;text-align:left;
+  display:flex;flex-wrap:wrap;gap:5px 12px;font-size:11px;
+ }
+ .page-kitaeru .print-item .item-arrow,.page-kitaeru .print-item .pending{
+  grid-column:3;grid-row:1;
+ }
+ .page-kitaeru #print-list .empty{padding:19px 0 23px!important}
+}
+@media(max-width:350px){
+ .page-kitaeru .practice-tile{padding-left:77px}
+ .page-kitaeru .practice-number{left:17px;font-size:21px}
+ .page-kitaeru .practice-tile .practice-title{font-size:21px}
+ .page-kitaeru .materials .type-nav button{font-size:10.8px}
+}
+@media(prefers-reduced-motion:reduce){
+ .page-kitaeru .practice-tile,.page-kitaeru .practice-arrow,
+ .page-kitaeru .catalogue-filter-icon{transition:none}
+}
