@@ -367,3 +367,23 @@
  .page-kitaeru .practice-tile,.page-kitaeru .practice-arrow,
  .page-kitaeru .catalogue-filter-icon{transition:none}
 }
+
+/* 2026-12-09｜Mobile legibility check */
+@media(max-width:700px){
+ .page-kitaeru .materials .type-nav button{
+  min-height:44px;font-size:clamp(12px,3.15vw,14px);
+  line-height:1.5;
+ }
+ .page-kitaeru .catalogue-filter summary{
+  min-height:44px;font-size:12px;
+ }
+}
+@media(max-width:350px){
+ .page-kitaeru .materials .type-nav button{font-size:12px}
+}
+.page-kitaeru .materials .type-nav button:focus-visible,
+.page-kitaeru .catalogue-filter summary:focus-visible,
+.page-kitaeru .materials input:focus-visible,
+.page-kitaeru .materials select:focus-visible{
+ outline:2px solid #91733e;outline-offset:3px;
+}
