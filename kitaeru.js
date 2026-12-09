@@ -21,7 +21,7 @@ function render(){
   $('#current-mode').textContent=mode||'すべての教材';
   $('#era').value=era;
   const visible=catalog.filter(rows.filter(r=>(!mode||modeOf(r.kind)===mode)&&(!era||norm(r.era).includes(era))));
-  $('#count').textContent=visible.length+' 件';
+  $('#count').textContent=visible.length+'件';
   const batch=catalog.slice(visible);
   const cols=$('.catalogue-columns');
   if(cols)cols.hidden=visible.length===0;
@@ -54,7 +54,7 @@ function render(){
 document.addEventListener('materials-reset',()=>{catalog.reset();mode='';era='';updateURL();render();});
 const p=new URLSearchParams(location.search);if(['演習プリント','過去問演習','模試過去問'].includes(p.get('mode')))mode=p.get('mode');if([...$('#era').options].some(o=>o.value===p.get('era')))era=p.get('era');
 if(['q','sort','ready','era'].some(key=>p.has(key)))$('#catalogue-filter').open=true;
-document.querySelectorAll('[data-choose]').forEach(a=>a.addEventListener('click',()=>{mode=a.dataset.choose;era='';updateURL();render();}));
-document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;updateURL();render();}));$('#era').addEventListener('change',e=>{era=e.target.value;updateURL();render();});render();
+document.querySelectorAll('[data-choose]').forEach(a=>a.addEventListener('click',()=>{mode=a.dataset.choose;era='';catalog.reset();$('#catalogue-filter').open=false;updateURL();render();}));
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{if(mode!==b.dataset.mode){catalog.reset();era='';}mode=b.dataset.mode;$('#catalogue-filter').open=false;updateURL();render();}));$('#era').addEventListener('change',e=>{era=e.target.value;updateURL();render();});render();
 window.MaterialsUI.load({url:CSV,status:$('#data-status'),apply:text=>{rows=loadRows(text);render();}});
 })();
