@@ -49,7 +49,7 @@ function render(){
       ${url?'<span class="item-arrow" aria-hidden="true">↗</span>':'<span class="pending">準備中</span>'}
     </article>`;
   }).join(''):`<div class="empty"><p>${emptyText}</p>${resetMarkup}</div>`;
-  $('#reset')?.addEventListener('click',()=>{catalog.reset();mode='';era='';updateURL();render();});
+  $('#reset')?.addEventListener('click',()=>{catalog.reset();mode='';era='';$('#catalogue-filter').open=false;updateURL();render();});
 }
 document.addEventListener('materials-reset',()=>{catalog.reset();mode='';era='';updateURL();render();});
 const p=new URLSearchParams(location.search);if(['演習プリント','過去問演習','模試過去問'].includes(p.get('mode')))mode=p.get('mode');if([...$('#era').options].some(o=>o.value===p.get('era')))era=p.get('era');
