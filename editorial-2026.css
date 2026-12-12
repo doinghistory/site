@@ -172,3 +172,43 @@ body[class*="page-"]:not(.page-index) :is(main,.catalog,.tou-body) :is(input,sel
  .page-meguru .cover-photo img{height:clamp(230px,60vw,340px)}
  .page-meguru .journal-index{margin-bottom:52px}
 }
+
+/* トップページ｜既存の書き順ヒーローと史料画像を残し、浮くカードや余分な英字を排する */
+.page-index{
+ --paper:#f7f8f5;--paper-2:#eff1ec;
+ --sumi:#26342c;--sumi-2:#35473b;--soft:#69776d;
+ --line:#cbd2cb;
+}
+.page-index .sec-en{display:none!important}
+.page-index .sec-ttl{
+ font-family:var(--hist-mincho);font-weight:500;letter-spacing:.16em;padding-left:0;
+ font-size:clamp(23px,2.6vw,34px);
+}
+.page-index .emaki{padding:42px 0 76px}
+.page-index .emaki .note{
+ font-family:var(--hist-sans);color:var(--hist-muted);
+ letter-spacing:.02em;font-size:12px;
+}
+.page-index .era{
+ background:#f7f8f5;border:1px solid var(--hist-rule);border-radius:0!important;
+ box-shadow:none!important;transition:border-color .18s ease;
+}
+.page-index .era:hover{transform:none!important;box-shadow:none!important;border-color:var(--hist-gold)}
+.page-index .era .bd{padding:16px 18px 19px}
+.page-index .era .no{font-variant-numeric:tabular-nums}
+.page-index .reveal,.page-index .reveal.in{opacity:1;transform:none;transition:none}
+.page-index .rule{width:44px;transition:none}
+.page-index .vband .vbg{transform:none!important;transition:none!important}
+.page-index .vband:hover .vbg{transform:none!important}
+.page-index .vinner,.page-index .vband.in .vinner{opacity:1;transform:none;transition:none}
+.page-index .vbtn{
+ border-radius:0;transition:background-color .2s ease,border-color .2s ease;
+}
+.page-index .vbtn::before{display:none}
+.page-index .vbtn:hover{border-color:#f7f8f5;background:rgba(255,255,255,.07);transform:none}
+.page-index .poem-in p{font-family:var(--hist-mincho)}
+@media(max-width:700px){
+ .page-index .emaki{padding:30px 0 56px}
+ .page-index .sec-ttl{font-size:25px}
+ .page-index .era-row{gap:12px}
+}
