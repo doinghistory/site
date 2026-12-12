@@ -63,6 +63,7 @@ body[class*="page-"]:not(.page-index) :is(main,.catalog,.tou-body) :is(input,sel
 .page-tou .print-section{min-height:0;padding-top:clamp(25px,3vw,45px);padding-bottom:64px;border-top:1px solid var(--hist-rule)}
 .page-tou .print-heading{padding:0 0 14px;border-bottom:1px solid var(--hist-rule)}
 .page-tou .print-heading h2{margin:0;font-size:clamp(29px,3.5vw,42px);line-height:1.5}
+.page-tou .print-heading h2 span{font:inherit!important;color:inherit!important;letter-spacing:inherit!important}
 .page-tou .print-controls{margin-top:15px}
 .page-tou .type-nav{border-color:var(--hist-rule);gap:clamp(16px,2.2vw,30px)}
 .page-tou .type-nav button{min-height:44px}
