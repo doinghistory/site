@@ -1,0 +1,174 @@
+@import url("https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap");
+/* 歴史する｜ページ横断編集 2026-12
+  題字・実物史料の全画面ヒーローと教材データは保持。
+  二書体、白磁・深緑・墨色、区切りは罫線、不要な装飾は削減。 */
+:root{
+ --hist-ink:#26342c;--hist-forest:#334a3b;--hist-white:#f7f8f5;
+ --hist-gold:#a58a55;--hist-muted:#69776d;--hist-rule:#cbd2cb;
+ --hist-mincho:"Shippori Mincho B1","Yu Mincho","Hiragino Mincho ProN",serif;
+ --hist-sans:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+}
+body[class*="page-"]:not(.page-index){background:var(--hist-white);color:var(--hist-ink)}
+body[class*="page-"]:not(.page-index) main,
+body[class*="page-"]:not(.page-index) .catalog,
+body[class*="page-"]:not(.page-index) .tou-body{
+ font-family:var(--hist-sans);
+}
+body[class*="page-"]:not(.page-index) main :is(h2,h3,h4),
+body[class*="page-"]:not(.page-index) .catalog :is(h2,h3,h4),
+body[class*="page-"]:not(.page-index) .tou-body :is(h2,h3,h4){
+ font-family:var(--hist-mincho);font-weight:500;
+}
+body[class*="page-"]:not(.page-index) :is(main,.catalog,.tou-body) :is(a,button,summary):focus-visible{
+ outline:2px solid var(--hist-gold);outline-offset:4px;
+}
+body[class*="page-"]:not(.page-index) :is(main,.catalog,.tou-body) :is(button,select,input){font-family:var(--hist-sans)}
+body[class*="page-"]:not(.page-index) :is(main,.catalog,.tou-body) :is(h2,h3,h4){text-wrap:pretty}
+body[class*="page-"]:not(.page-index) :is(main,.catalog,.tou-body) :is(.empty,.data-status){color:var(--hist-muted)}
+body[class*="page-"]:not(.page-index) :is(main,.catalog,.tou-body) :is(a,button,summary){-webkit-tap-highlight-color:transparent}
+body[class*="page-"]:not(.page-index) :is(main,.catalog,.tou-body) :is(a,button){transition-property:color,background-color,border-color,opacity;transition-duration:.18s}
+body[class*="page-"]:not(.page-index) :is(main,.catalog,.tou-body) :is(input,select){border-radius:0}
+@media(prefers-reduced-motion:reduce){
+ body[class*="page-"]:not(.page-index) :is(main,.catalog,.tou-body) *{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+/* 学ぶ｜時代選択を図録の章索引として組む。カード化しない。 */
+.page-manabu .catalog{background:var(--hist-white)!important;color:var(--hist-ink);font-family:var(--hist-sans)}
+.page-manabu .catalog-inner{max-width:1320px}
+.page-manabu .era-heading{padding-top:clamp(25px,4vw,58px);padding-bottom:clamp(14px,2vw,25px)}
+.page-manabu .era-heading h2,.page-manabu .chapter-heading h2{font-family:var(--hist-mincho)}
+.page-manabu .eras{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:0!important;border-block:1px solid var(--hist-rule)}
+.page-manabu .eras button{
+ min-height:48px;border:0!important;border-radius:0!important;
+ padding:11px 17px!important;margin:0!important;background:transparent!important;
+ font:500 14px/1.5 var(--hist-sans)!important;color:var(--hist-muted)!important;
+}
+.page-manabu .eras button:hover{color:var(--hist-ink)!important}
+.page-manabu .eras button.active,.page-manabu .eras button[aria-pressed="true"]{
+ color:var(--hist-forest)!important;box-shadow:inset 0 -2px var(--hist-gold);
+}
+.page-manabu .chapter-heading{margin-top:clamp(25px,3vw,43px)}
+.page-manabu .lesson-list{margin-top:12px}
+.page-manabu .lesson{border-radius:0!important;box-shadow:none!important;border-bottom:1px solid var(--hist-rule)}
+.page-manabu .lesson-toggle{min-height:60px}
+.page-manabu .lesson-title{font-family:var(--hist-mincho)}
+/* 解く｜実際の教科書表紙を残し、装飾見出しと過剰なカード感をなくす。 */
+.page-tou .tou-body{background:var(--hist-white)!important;color:var(--hist-ink)}
+.page-tou .editorial-apps,.page-tou .print-section{background:transparent!important}
+.page-tou .editorial-apps{padding-bottom:clamp(36px,5vw,65px)}
+.page-tou .tou-section-title,.page-tou .print-heading h2{color:var(--hist-ink)!important;font-family:var(--hist-mincho)!important;font-weight:500!important}
+.page-tou .editorial-app-links{gap:clamp(15px,2.4vw,30px)}
+.page-tou .catalog-app-card{border-radius:0!important;box-shadow:none!important;border-color:var(--hist-rule)!important}
+.page-tou .catalog-app-card:hover{box-shadow:none!important;border-color:var(--hist-gold)!important;transform:none!important}
+.page-tou .catalog-card-title{font-family:var(--hist-mincho)}
+.page-tou .print-section{min-height:0;padding-top:clamp(25px,3vw,45px);padding-bottom:64px;border-top:1px solid var(--hist-rule)}
+.page-tou .print-heading{padding:0 0 14px;border-bottom:1px solid var(--hist-rule)}
+.page-tou .print-heading h2{margin:0;font-size:clamp(29px,3.5vw,42px);line-height:1.5}
+.page-tou .print-controls{margin-top:15px}
+.page-tou .type-nav{border-color:var(--hist-rule);gap:clamp(16px,2.2vw,30px)}
+.page-tou .type-nav button{min-height:44px}
+.page-tou .type-nav button[aria-pressed="true"]{color:var(--hist-forest);border-color:var(--hist-gold)}
+.page-tou .era-select{gap:10px 18px;margin-top:12px}
+.page-tou .era-main-tabs{gap:7px}
+.page-tou .era-main-tabs button,.page-tou .era-detail-tabs button{border-radius:0!important;box-shadow:none!important}
+.page-tou .print-item{border-bottom:1px solid var(--hist-rule)}
+/* 鍛える｜既存の編集済みの3枚を保ち、無意味な順序番号だけ外す。 */
+.page-kitaeru .practice-number{display:none!important}
+.page-kitaeru .practice-tile{
+ background-image:none!important;box-shadow:none!important;border-color:var(--hist-rule)!important;
+}
+.page-kitaeru .practice-tile::after{display:none!important}
+.page-kitaeru .practice-tile:hover{transform:none!important;box-shadow:none!important;border-color:var(--hist-gold)!important}
+.page-kitaeru .practice-tile .practice-title{font-family:var(--hist-mincho)!important}
+.page-kitaeru .catalogue-heading h2,.page-kitaeru .print-item h3{font-family:var(--hist-mincho)!important}
+.page-kitaeru .materials .type-nav button[aria-pressed="true"]{color:var(--hist-forest)}
+/* 観る｜サムネイル主役。丸角・拡大・英字ラベルの繰り返しを削減。 */
+.page-miru{--line:var(--hist-rule)!important}
+.page-miru .video-heading{padding:clamp(28px,4vw,48px) max(5%,calc((100% - 1320px)/2)) clamp(18px,3vw,28px);border-bottom:1px solid var(--hist-rule)}
+.page-miru .video-heading nav{margin:0;padding:0;gap:clamp(18px,3vw,38px)}
+.page-miru .video-heading nav a{color:var(--hist-ink);border-color:var(--hist-rule);min-height:44px;display:inline-flex;align-items:center}
+.page-miru .featured{padding-top:clamp(22px,3vw,34px);background:var(--hist-white)}
+.page-miru .filmstrip{gap:clamp(12px,2vw,24px)}
+.page-miru .feature-card,.page-miru .video-list .video-image,.page-miru .video-card,.page-miru .video-image,.page-miru .video-library{
+ border-radius:0!important;box-shadow:none!important;
+}
+.page-miru .feature-card.side-card{transform:none!important;opacity:.72}
+.page-miru .video-image>img{transition:none!important}
+.page-miru .video-card a:hover .video-image>img{transform:none!important}
+.page-miru .video-card a:hover .video-info h3{text-decoration:underline;text-underline-offset:4px}
+.page-miru .film-controls{padding-bottom:clamp(20px,3vw,38px)}
+.page-miru .video-library{
+ padding-top:clamp(30px,4vw,55px)!important;
+ background:var(--hist-white)!important;border-top:1px solid var(--hist-rule);
+}
+.page-miru .video-library .section-heading h2{font:500 clamp(26px,3vw,38px)/1.5 var(--hist-mincho)!important}
+.page-miru .video-filters{border-color:var(--hist-rule);margin-bottom:28px}
+.page-miru .era-browser{background:transparent!important;border-top:1px solid var(--hist-rule)!important;padding:20px 0!important}
+.page-miru .era-buttons button,.page-miru .era-all{
+ background:transparent!important;border:1px solid var(--hist-rule)!important;
+ border-radius:0!important;box-shadow:none!important;
+}
+.page-miru .era-buttons button[aria-pressed="true"],.page-miru .era-all[aria-pressed="true"]{
+ border-color:var(--hist-forest)!important;background:var(--hist-forest)!important;color:#fff!important;
+}
+/* 調べる｜余計な英字識別子を廃し、検索と分類を一望できる資料目録に。 */
+.page-shiraberu main#content{max-width:1420px;padding:clamp(28px,4vw,54px) clamp(20px,5vw,70px) 90px}
+.page-shiraberu .database{grid-template-columns:minmax(168px,215px) minmax(0,1fr);gap:clamp(20px,4vw,56px);padding-top:0}
+.page-shiraberu .database aside h2{font:500 20px/1.5 var(--hist-mincho);margin:0 0 13px}
+.page-shiraberu #categories button{min-height:48px;border-color:var(--hist-rule);color:var(--hist-forest)}
+.page-shiraberu #categories button[aria-pressed="true"]{background:var(--hist-forest);color:#fff}
+.page-shiraberu .search-line{background:#edf0ec;border-bottom:1px solid var(--hist-forest)}
+.page-shiraberu .search-line input{font:400 16px/1.6 var(--hist-sans);min-height:52px}
+.page-shiraberu .search-line button{background:var(--hist-forest);color:#fff}
+.page-shiraberu .results-meta{margin:14px 0 8px}
+.page-shiraberu .table-heading,.page-shiraberu .resource{gap:clamp(10px,2.1vw,28px)}
+.page-shiraberu .resource{border-color:var(--hist-rule)}
+.page-shiraberu .resource .title{font-family:var(--hist-mincho)}
+/* 巡る｜記事の見本表示は残し、写真と記事の関係を整える。 */
+.page-meguru{background:var(--hist-white)}
+.page-meguru .journal-cover{
+ grid-template-columns:minmax(0,1.45fr) minmax(270px,1fr);
+ max-width:1430px;margin:0 auto clamp(42px,6vw,84px);
+ padding:clamp(24px,4vw,52px) clamp(20px,5vw,65px) 0;
+ gap:clamp(25px,4vw,64px);
+}
+.page-meguru .cover-photo{margin:0}
+.page-meguru .cover-photo img{height:clamp(310px,38vw,530px);object-fit:cover}
+.page-meguru .cover-story{padding:clamp(14px,3vw,43px) 0 0!important}
+.page-meguru .cover-story h2{font:500 clamp(26px,2.6vw,35px)/1.7 var(--hist-mincho)}
+.page-meguru .cover-story a>p{font-family:var(--hist-sans);font-size:15px;line-height:2}
+.page-meguru .photo-label{border-radius:0!important;background:rgba(247,248,245,.9)}
+.page-meguru .journal-index{max-width:1300px;margin-bottom:70px}
+.page-meguru #journal-list{gap:clamp(18px,2.5vw,36px)}
+.page-meguru .journal-item{border-color:var(--hist-rule)}
+.page-meguru .journal-item h3{font-family:var(--hist-mincho)}
+.page-meguru .journal-item:hover{transform:none!important;box-shadow:none!important}
+.page-meguru .journal-item:hover h3{text-decoration:underline;text-underline-offset:5px}
+@media(max-width:960px){
+ .page-shiraberu .database{grid-template-columns:1fr;gap:26px}
+ .page-shiraberu #categories{display:flex;flex-direction:row;flex-wrap:wrap;gap:0 10px}
+ .page-shiraberu #categories button{flex:0 0 auto;gap:9px;padding:12px 7px}
+ .page-shiraberu .side-note{display:none}
+ .page-meguru .journal-cover{grid-template-columns:1fr;gap:19px}
+ .page-meguru .cover-photo img{height:clamp(260px,58vw,470px)}
+ .page-meguru .cover-story{padding:5px 0!important}
+}
+@media(max-width:700px){
+ .page-manabu .eras{gap:0!important}
+ .page-manabu .eras button{padding:10px 12px!important;min-height:44px;font-size:13px!important}
+ .page-tou .editorial-app-links{gap:12px}
+ .page-tou .print-section{padding:27px 18px 52px!important}
+ .page-tou .era-main-tabs{gap:6px}
+ .page-miru .video-heading{padding:18px 6% 15px}
+ .page-miru .video-heading nav{gap:22px}
+ .page-miru .featured{padding-top:17px}
+ .page-miru .video-library{padding-top:24px!important}
+ .page-miru .video-filters{margin-bottom:18px}
+ .page-miru .video-list{gap:23px}
+ .page-shiraberu main#content{padding:23px 20px 62px}
+ .page-shiraberu #categories{gap:0 8px}
+ .page-shiraberu #categories button{font-size:13px;padding:9px 5px}
+ .page-shiraberu .database{gap:23px}
+ .page-meguru .journal-cover{padding:20px 18px 0;margin-bottom:36px}
+ .page-meguru .cover-photo img{height:clamp(230px,60vw,340px)}
+ .page-meguru .journal-index{margin-bottom:52px}
+}
