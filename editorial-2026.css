@@ -212,3 +212,29 @@ body[class*="page-"]:not(.page-index) :is(main,.catalog,.tou-body) :is(input,sel
  .page-index .sec-ttl{font-size:25px}
  .page-index .era-row{gap:12px}
 }
+
+/* 観る｜絞り込みは必要なときに展開。初期表示ではすぐ動画一覧へ。 */
+.page-miru .video-filters{display:block!important}
+.page-miru .filter-row.filter-kind{border-bottom:1px solid var(--hist-rule)}
+.page-miru .era-disclosure{padding:0;border-bottom:1px solid var(--hist-rule)}
+.page-miru .era-disclosure summary{
+ position:relative;display:flex;align-items:center;justify-content:space-between;
+ min-height:44px;padding:10px 0;color:var(--hist-forest);
+ font:500 13px/1.5 var(--hist-sans);list-style:none;cursor:pointer;
+}
+.page-miru .era-disclosure summary::-webkit-details-marker{display:none}
+.page-miru .era-disclosure summary span{font-size:18px;color:var(--hist-gold);transition:transform .15s}
+.page-miru .era-disclosure[open] summary span{transform:rotate(45deg)}
+.page-miru .era-disclosure .era-browser{margin-top:5px;padding-top:12px!important;padding-bottom:16px!important}
+.page-miru .era-disclosure:not([open]) .era-browser{display:none!important}
+.page-miru .video-library>.section-heading{margin-bottom:15px}
+.page-miru .video-list{row-gap:clamp(24px,3vw,38px)}
+@media(max-width:700px){
+ .page-shiraberu #categories{
+  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+  overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+  padding-bottom:2px;
+ }
+ .page-shiraberu #categories button{white-space:nowrap;flex:0 0 auto}
+ .page-shiraberu #categories::-webkit-scrollbar{display:none}
+}
