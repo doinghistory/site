@@ -1,0 +1,93 @@
+.page-index .cover-image { object-position: 37% center }
+.page-index .cover::before {
+  background: linear-gradient(270deg, #0d09069c,transparent 45%), linear-gradient(0deg,#090807ad,transparent 17%);
+}
+.page-index .cover h1 {
+  right: 13%; display: flex; flex-direction: row-reverse; gap: clamp(15px,1.6vw,31px);
+  align-items: start; color: #f7f1df; font-weight: 400;
+}
+.main-title { display: grid; font: normal min(9.1vw,13.6svh,144px)/1 kokuryu, var(--serif); gap: .078em }
+.main-title span {
+  width: 1em; height: 1em; text-align: center; color: transparent;
+  background: url("header-brand.png") no-repeat left center / auto 100%;
+  animation: ink .65s both ease-out;
+}
+.main-title span:nth-child(2) { background-position-x: 37%; animation-delay: .12s }
+.main-title span:nth-child(3) { background-position-x: 70%; animation-delay: .24s }
+.main-title span:last-child { background-position-x: 100%; animation-delay: .36s }
+.main-title.typeset span { background: none; color: #f7f1df }
+@keyframes ink { from { opacity: 0; transform: translateY(5px) } }
+.course { writing-mode: vertical-rl; margin-top: .6em; font-size: clamp(15px,1.28vw,19px); letter-spacing: .4em; line-height: 1; color: #dfd0ac }
+.course::after { content: ""; display: block; height: 55px; width: 1px; margin: 18px auto 0; background: var(--brass) }
+.directory { display: grid; grid-template-columns: 43% 1fr; gap: 8%; align-items: center }
+.school figure { margin-top: clamp(26px,3vw,52px) }
+.school img { width: 100% }
+.school h2, .era-index h2 { font-size: clamp(31px,3vw,46px); letter-spacing: .14em }
+.subjects { border-top: 1px solid var(--ink) }
+.subjects > div {
+  display: grid; grid-template-columns: clamp(96px,9vw,128px) 1fr; align-items: center;
+  border-bottom: 1px solid var(--line); padding-block: clamp(12px,1.2vw,26px);
+}
+.subjects > div > a { font: 500 clamp(22px,1.85vw,30px)/1.8 var(--serif); letter-spacing: .09em; padding: 4px 0 }
+.subjects > div > div, .periods, #available { display: flex; gap: 0 1.3em; flex-wrap: wrap; align-items: baseline; font-size: 14px }
+.subjects > div > div a, .periods a, #available a { display: inline-block; padding: 8px 0 }
+.subjects a:hover, .era-index a:hover { color: var(--red); text-decoration: underline; text-underline-offset: .4em; text-decoration-thickness: 1px }
+.voice { position: relative; background: #020100; color: #faf7ef }
+.voice img { display: block; width: min(100%, 1790px); margin: auto; max-height: 74svh; min-height: 405px; object-fit: cover; object-position: center 49% }
+.voice div { position: absolute; left: max(5.5vw, (100vw - 1560px)/2); top: 50%; transform: translateY(-50%) }
+.voice p { color: #dfd4ba; font-size: 13px; letter-spacing: .13em; margin-bottom: 18px }
+.voice h2 { font-size: min(2.22vw,39px); letter-spacing: .08em; margin-bottom: 42px }
+.voice a { display: flex; align-items: center; gap: 36px; border-bottom: 1px solid #b5a989; width: max-content; padding-block: 10px; font-size: 14px; letter-spacing: .1em }
+.voice a:hover { color: #e0c58a }
+.era-index { display: grid; grid-template-columns: 30% 1fr; gap: 4% }
+.era-index h2 { font-size: clamp(26px, 2.25vw, 35px) }
+#era-links { border-top: 1px solid var(--ink) }
+#era-links > div { display: grid; grid-template-columns: 9em 1fr; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line) }
+#era-links > div > a { font: 500 20px/2 var(--serif); letter-spacing: .09em }
+.periods { gap: 0 2em; font-size: 15px }
+#available { margin-top: 32px; column-gap: 25px }
+#available a { border-bottom: 1px solid var(--brass) }
+#available a:hover { text-decoration: none; border-color: currentColor }
+#available .external { margin-left: 8px }
+@media(max-width: 940px) {
+  .directory { gap: 5%; grid-template-columns: 39% 1fr }
+  .subjects > div { grid-template-columns: 86px 1fr }
+  .subjects > div > div { gap: 0 1em; font-size: 13px }
+  .era-index { display: block }
+  .era-index h2 { margin-bottom: 24px }
+  .page-index .cover h1 { right: 9% }
+  .voice div { left: 5% }
+  .voice a { gap: 16px }
+}
+@media(max-width:760px) {
+  .directory { display: flex; flex-direction: column; align-items: stretch; gap: 20px }
+  .school { display: contents }
+  .school figure { order: 3; margin-top: 14px }
+  .school h2 { font-size: 26px }
+  .subjects > div { grid-template-columns: 25% 1fr; padding: 9px 0 }
+  .subjects > div > a { font-size: 21px }
+  .subjects > div > div { gap: 0 15px; font-size: 14px }
+  .subjects > div > div a { padding: 6px 0 }
+  .voice { padding: 0 0 40px; background: #000 }
+  .voice img { min-height: 0; width: 100%; height: auto; padding-top: 12px }
+  .voice div { position: static; transform: none; padding: 8px var(--gutter) 0 }
+  .voice h2 { font-size: clamp(21px,5.5vw,30px); margin-bottom: 13px }
+  .voice p { font-size: 12px; margin-bottom: 8px }
+  .voice a { gap: 18px }
+  #era-links > div { grid-template-columns: 1fr; padding: 13px 0 7px }
+  #era-links > div > a { width: fit-content; font-size: 18px; line-height: 1.65 }
+  .periods { gap: 0 1.4em; font-size: 14px }
+  #available { gap: 10px 20px }
+}
+@media(max-aspect-ratio: 1/1) {
+  .main-title { font-size: min(16vw,11svh) }
+  .page-index .cover-image { object-position: 43.5% 50% }
+  .page-index .cover h1 { right: 6vw; top: 43%; gap: 3vw }
+  .page-index .cover::before { background: linear-gradient(270deg,#08070494,transparent 50%), linear-gradient(0deg,#0b0908d6, transparent 30%) }
+  .course { font-size: 14px }
+}
+@media(max-width:360px) {
+  .subjects > div > a { font-size: 19px }
+  .subjects > div > div { gap: 0 12px; font-size: 13px }
+  .cover-jump a { letter-spacing: .04em; font-size: 14px }
+}

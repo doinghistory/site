@@ -1,395 +1,85 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>解く — 歴史する</title><meta name="description" content="山川一問一答、時代と流れ、日本史の一問一答プリント。学習する教材を選ぶ。"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23993427'/%3E%3Ctext x='32' y='47' text-anchor='middle' fill='white' font-family='serif' font-size='43'%3E解%3C/text%3E%3C/svg%3E"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho:wght@400;500&family=Zen+Old+Mincho:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="tou.css"><link rel="preload" as="image" href="assets/sharaku.jpg"><script src="tou-data.js" defer></script><script src="tou.js" defer></script><link rel="stylesheet" href="site-header.css?v=20261116-kokuryu-real6"><link rel="stylesheet" href="subpage-header.css"><script src="site-header.js?v=20261116-kokuryu-real6" defer></script><style>
-/* 解く：指定された博物館風レイアウト */
-.page-tou{background:#f8f7f2;color:#242720}
-.page-tou .spread{display:block;max-width:none}
-.page-tou .choices{display:block;border:0}
-.page-tou .contents,.page-tou .between-panels,.page-tou .app-panel,.page-tou .museum-opening{display:none!important}
-.page-tou .tou-hero{height:clamp(340px,35vw,580px);position:relative;overflow:hidden;background:#282b25}
-.page-tou .tou-hero>img{width:100%;height:100%;object-fit:cover;object-position:center 36%}
-.page-tou .tou-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 48%,rgba(0,0,0,.12) 65%,rgba(0,0,0,.57))}
-.page-tou .tou-hero-copy{position:absolute;z-index:1;right:6.5%;top:15%;bottom:15%;display:flex;flex-direction:row-reverse;gap:clamp(22px,3vw,55px);align-items:flex-start;color:#fff}
-.page-tou .tou-hero-copy h1{writing-mode:vertical-rl;font:400 clamp(75px,8vw,140px)/1.15 'Yu Mincho','Hiragino Mincho ProN',serif;margin:0;letter-spacing:.06em!important;border-left:1px solid rgba(255,255,255,.8);padding-left:clamp(15px,2vw,32px)}
-.page-tou .tou-hero-copy p{writing-mode:vertical-rl;font:clamp(15px,1.4vw,23px)/1.9 'Yu Mincho','Hiragino Mincho ProN',serif;margin:32px 0 0;letter-spacing:.1em!important}
-.page-tou .tou-body{max-width:1600px;margin:auto;padding:clamp(36px,4vw,65px) clamp(24px,5vw,78px) 0}
-.page-tou .tou-section-title{font:400 clamp(28px,2.8vw,42px)/1.5 'Yu Mincho','Hiragino Mincho ProN',serif;margin:0 0 24px;border-bottom:1px solid #9d9c91;padding-bottom:5px}
-.page-tou .tou-app-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,45px);margin-bottom:clamp(48px,5vw,75px)}
-.page-tou .tou-app-card{display:grid;grid-template-columns:50% 50%;min-height:clamp(160px,16vw,270px);background:#1e352b;color:#fff;text-decoration:none;overflow:hidden}
-.page-tou .tou-app-card img{width:100%;height:100%;object-fit:cover;object-position:center 35%;transition:transform .35s}
-.page-tou .tou-app-card:hover img{transform:scale(1.035)}
-.page-tou .tou-app-info{display:flex;flex-direction:column;justify-content:center;padding:clamp(14px,2.3vw,34px);min-width:0}
-.page-tou .tou-app-info strong{font:400 clamp(21px,2.4vw,38px)/1.4 'Yu Mincho','Hiragino Mincho ProN',serif;white-space:nowrap}
-.page-tou .tou-app-info small{font:clamp(11px,1.1vw,16px)/1.7 'Yu Mincho','Hiragino Mincho ProN',serif;margin-top:16px}
-.page-tou .tou-app-info .arrow{font-size:30px;align-self:flex-end;margin-top:12px;line-height:1}
-.page-tou .print-section{padding:0 0 85px!important;min-height:0;background:transparent!important}
-.page-tou .print-heading{display:block}
-.page-tou .print-heading .eyebrow{display:none}
-.page-tou .print-heading h2{font:400 clamp(28px,2.8vw,42px)/1.5 'Yu Mincho','Hiragino Mincho ProN',serif!important;border-bottom:1px solid #9d9c91;padding-bottom:5px;margin:0 0 24px!important}
-.page-tou .print-heading h2 span:first-child{font-size:inherit}
-.page-tou .print-heading h2 br{display:none}
-.page-tou .print-heading h2 span:last-child{display:none}
-.page-tou .print-controls{margin-top:0}
-.page-tou .type-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-bottom:1px solid #9d9c91;max-width:920px}
-.page-tou .type-nav button{padding:12px 10px;border:0;border-right:1px solid #a7a69b;background:transparent;margin:0;font:clamp(15px,1.5vw,23px)/1.5 'Yu Mincho','Hiragino Mincho ProN',serif}
-.page-tou .type-nav button:first-child{display:none}
-.page-tou .type-nav button[aria-pressed=true]{background:#1e352b;color:#fff}
-.page-tou .era-select{margin-top:20px}
-.page-tou .print-item{grid-template-columns:minmax(0,1fr) 35px;padding:16px 14px;border-top:0;border-bottom:1px solid #c4c1b7}
-.page-tou .print-item h3{font:400 clamp(17px,1.5vw,23px)/1.5 'Yu Mincho','Hiragino Mincho ProN',serif;margin:5px 0}
-.page-tou .print-item p{font-size:13px}
-.page-tou .item-meta{font-size:12px}
-.page-tou .material-tools{margin:20px 0}
-.page-tou .footer{max-width:1600px;margin:auto;padding:30px 5vw}
-@media(max-width:760px){
-.page-tou .tou-hero{height:clamp(310px,75vw,450px)}
-.page-tou .tou-hero>img{object-position:40% center}
-.page-tou .tou-hero:after{background:linear-gradient(90deg,transparent 30%,rgba(0,0,0,.65))}
-.page-tou .tou-hero-copy{right:5%;top:12%;bottom:10%;gap:12px}
-.page-tou .tou-hero-copy h1{font-size:clamp(54px,15vw,85px);padding-left:10px}
-.page-tou .tou-hero-copy p{font-size:12px;margin-top:12px;line-height:1.65}
-.page-tou .tou-body{padding:30px 5% 0}
-.page-tou .tou-app-grid{grid-template-columns:1fr;gap:14px;margin-bottom:45px}
-.page-tou .tou-app-card{min-height:150px}
-.page-tou .tou-app-info strong{font-size:clamp(20px,5.4vw,30px)}
-.page-tou .tou-app-info small{font-size:12px;margin-top:8px}
-.page-tou .tou-app-info .arrow{font-size:23px;margin-top:6px}
-.page-tou .type-nav button{font-size:14px}
-.page-tou .print-heading h2{font-size:27px!important}
-}
-</style><style>
-/* 生徒がすぐ教材へ進めるコンパクト版 */
-.page-tou .tou-hero{height:clamp(200px,22vw,340px)}
-.page-tou .tou-hero-copy{top:10%;bottom:8%}
-.page-tou .tou-hero-copy h1{font-size:clamp(60px,6vw,95px)}
-.page-tou .tou-body{padding-top:24px}
-.page-tou .tou-section-title{margin-bottom:12px;font-size:clamp(24px,2.3vw,32px)}
-.page-tou .tou-app-grid{margin-bottom:30px;gap:18px}
-.page-tou .tou-app-card{min-height:135px;max-height:180px}
-.page-tou .tou-app-info{padding:14px 20px}
-.page-tou .tou-app-info strong{font-size:clamp(19px,2vw,29px)}
-.page-tou .tou-app-info small{margin-top:5px}
-.page-tou .tou-app-info .arrow{margin-top:0;font-size:23px}
-.page-tou .print-section{padding-bottom:55px!important}
-.page-tou .print-heading h2{margin-bottom:10px!important;font-size:clamp(25px,2.5vw,33px)!important}
-.page-tou .print-controls{display:flex;align-items:center;gap:12px 25px;flex-wrap:wrap}
-.page-tou .type-nav{flex:1;min-width:320px}
-.page-tou .era-select{margin:0}
-.page-tou .data-status{margin:4px 0}
-.page-tou .print-item{padding:11px 8px}
-.page-tou .print-item p{display:none}
-.page-tou .print-item h3{margin:0}
-.page-tou #count{display:none}
-@media(max-width:760px){
-.page-tou .tou-hero{height:190px}
-.page-tou .tou-hero-copy{top:9%;bottom:7%}
-.page-tou .tou-hero-copy h1{font-size:52px}
-.page-tou .tou-hero-copy p{font-size:11px;margin-top:4px}
-.page-tou .tou-body{padding:18px 5% 0}
-.page-tou .tou-section-title{font-size:23px;margin-bottom:10px}
-.page-tou .tou-app-grid{gap:9px;margin-bottom:25px}
-.page-tou .tou-app-card{min-height:105px;max-height:120px}
-.page-tou .tou-app-info{padding:10px 14px}
-.page-tou .tou-app-info strong{font-size:21px}
-.page-tou .tou-app-info small{font-size:11px;margin-top:4px}
-.page-tou .tou-app-info .arrow{font-size:19px}
-.page-tou .print-heading h2{font-size:24px!important}
-.page-tou .print-controls{display:block}
-.page-tou .type-nav{min-width:0}
-.page-tou .type-nav button{font-size:13px;padding:9px 4px}
-.page-tou .era-select{margin-top:8px}
-.page-tou .print-item{padding:10px 4px}
-}
-</style><style>
-/* 美術館の図録を意識した最終レイアウト。装飾カードを排除 */
-.page-tou{background:#f9f8f4!important}
-.page-tou .tou-hero{height:clamp(240px,30vw,460px)}
-.page-tou .tou-hero>img{object-position:center 34%}
-.page-tou .tou-hero-copy{top:12%;bottom:12%}
-.page-tou .tou-hero-copy h1{font-size:clamp(72px,7vw,116px)}
-.page-tou .tou-body{max-width:1420px;padding:clamp(25px,3.5vw,55px) clamp(22px,5vw,72px) 0}
-.page-tou .tou-section-title{font:400 clamp(24px,2.1vw,33px)/1.5 'Yu Mincho','Hiragino Mincho ProN',serif!important;border:0;padding:0;margin:0!important}
-.page-tou .editorial-apps{display:grid;grid-template-columns:190px minmax(0,1fr);gap:clamp(22px,4vw,60px);align-items:start;margin-bottom:clamp(35px,5vw,75px)}
-.page-tou .editorial-app-links{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #aaa89f}
-.page-tou .editorial-app-links a{display:flex;justify-content:space-between;gap:18px;align-items:center;padding:4px 24px 22px;text-decoration:none}
-.page-tou .editorial-app-links a+a{border-left:1px solid #c5c0b6;padding-left:45px}
-.page-tou .editorial-app-links strong{display:block;font:400 clamp(22px,2.1vw,34px)/1.5 'Yu Mincho','Hiragino Mincho ProN',serif}
-.page-tou .editorial-app-links small{display:block;font-size:13px;color:#6b695f;margin-top:3px}
-.page-tou .editorial-arrow{font-size:24px;flex-shrink:0;transition:transform .2s}
-.page-tou .editorial-app-links a:hover{color:#8a713e}
-.page-tou .editorial-app-links a:hover .editorial-arrow{transform:translate(3px,-3px)}
-.page-tou .print-heading h2{font:400 clamp(25px,2.4vw,36px)/1.5 'Yu Mincho','Hiragino Mincho ProN',serif!important;border:0!important;padding:0!important;margin:0 0 14px!important}
-.page-tou .print-controls{display:block}
-.page-tou .type-nav{max-width:none;display:flex;gap:0;border-bottom:1px solid #aaa89f}
-.page-tou .type-nav button{flex:0 1 210px;border:0!important;padding:11px 18px;font-size:clamp(15px,1.5vw,20px);font-family:'Yu Mincho','Hiragino Mincho ProN',serif}
-.page-tou .type-nav button:first-child{display:block}
-.page-tou .type-nav button[aria-pressed=true]{background:transparent!important;color:#1d392b!important;border-bottom:3px solid #1d392b!important}
-.page-tou .era-select{margin:14px 0 0}
-.page-tou .print-item{padding:12px 8px}
-.page-tou .print-item h3{font-family:'Yu Mincho','Hiragino Mincho ProN',serif;font-weight:400}
-.page-tou .print-item p{display:none}
-.page-tou .print-section{padding-bottom:60px!important}
-@media(max-width:760px){
-.page-tou .tou-hero{height:210px}
-.page-tou .tou-hero-copy h1{font-size:54px}
-.page-tou .tou-body{padding:25px 5% 0}
-.page-tou .editorial-apps{display:block;margin-bottom:32px}
-.page-tou .tou-section-title{font-size:24px!important;margin-bottom:12px!important}
-.page-tou .editorial-app-links{grid-template-columns:1fr}
-.page-tou .editorial-app-links a{padding:12px 0!important}
-.page-tou .editorial-app-links a+a{border-left:0;border-top:1px solid #c5c0b6}
-.page-tou .editorial-app-links strong{font-size:23px}
-.page-tou .editorial-app-links small{font-size:12px}
-.page-tou .print-heading h2{font-size:25px!important}
-.page-tou .type-nav{overflow-x:auto;white-space:nowrap}
-.page-tou .type-nav button{flex:0 0 auto;font-size:14px;padding:10px 12px}
-}
-</style><style>
-/* 表紙を背景へ溶かす2つの演習ボタン。風景・富士山・波の装飾なし */
-.page-tou .editorial-apps{display:block!important;margin-bottom:26px!important}
-.page-tou .editorial-apps .tou-section-title{margin-bottom:14px!important}
-.page-tou .editorial-app-links{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px!important;border:0!important}
-.page-tou .editorial-app-links .cover-banner{position:relative;display:flex!important;align-items:stretch;min-width:0;min-height:190px;padding:0!important;border:0!important;overflow:hidden;background:#103426;color:#f9f2df!important;text-decoration:none;isolation:isolate}
-.page-tou .editorial-app-links .cover-banner:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#b72e1c 0%,#b82f1d 30%,#6a3327 49%,#123829 77%,#092b20 100%);z-index:-2}
-.page-tou .editorial-app-links .cover-banner:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background:repeating-linear-gradient(95deg,transparent 0 2px,rgba(250,220,170,.1) 3px,transparent 4px 7px);z-index:2}
-.page-tou .cover-art{width:49%;min-width:0;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:12px 6px;transform:rotate(-2deg)}
-.page-tou .cover-yamakawa .cover-art:before{content:"";position:absolute;inset:7% 8% 8%;z-index:-1;background:#152534;clip-path:polygon(50% 0,78% 12%,92% 36%,100% 65%,73% 86%,50% 100%,20% 86%,0 69%,0 28%);box-shadow:0 0 8px #152534}
-.page-tou .cover-mark{font:600 clamp(15px,2vw,26px)/1.2 'Yu Mincho',serif;color:#e55b42}
-.page-tou .cover-main{font:500 clamp(32px,4vw,58px)/1.3 'Yu Mincho',serif;white-space:nowrap}
-.page-tou .cover-sub{font:12px/1.5 'Yu Mincho',serif;color:#f2b49b}
-.page-tou .cover-jidai .cover-art{transform:rotate(-3deg)}
-.page-tou .cover-jidai .cover-art:before{content:"";position:absolute;inset:7% 8%;z-index:-1;background:#e7d3ad;border:4px solid #9f412b;box-shadow:0 1px 8px #6c251c}
-.page-tou .cover-jidai-text{font:600 clamp(22px,2.9vw,41px)/1.13 'Yu Mincho',serif;color:#9d3027;text-align:center}
-.page-tou .cover-jidai .cover-sub{color:#713c30}
-.page-tou .cover-action{display:flex;flex:1;align-items:center;justify-content:space-between;gap:8px;padding:15px 20px 15px 5px;font:400 clamp(21px,2.4vw,34px)/1.4 'Yu Mincho',serif;white-space:nowrap;text-shadow:0 1px 3px #09291c}
-.page-tou .cover-action span{font-size:25px}
-.page-tou .editorial-app-links .cover-banner:hover .cover-action{color:#f3dca7}
-@media(max-width:760px){.page-tou .editorial-app-links{grid-template-columns:1fr!important;gap:10px!important}.page-tou .editorial-app-links .cover-banner{min-height:120px;max-height:145px}.page-tou .cover-art{width:45%}.page-tou .cover-main{font-size:38px}.page-tou .cover-jidai-text{font-size:26px}.page-tou .cover-action{font-size:25px}}
-</style><style>
-/* 「時代と流れ」表紙のみ調整：赤い外装、白い題字枠、元表紙に近い文字組み */
-.page-tou .cover-jidai .cover-art{transform:none;padding:11px 9px;gap:3px}
-.page-tou .cover-jidai .cover-art:before{inset:4% 5%;background:#d65c5c;border:0;box-shadow:inset 0 0 0 1px #edb3a2,0 1px 5px #63261e}
-.page-tou .cover-jidai-top{z-index:1;color:#4b2724;background:#f9efe2;font:600 clamp(7px,.75vw,11px)/1.3 'Yu Mincho',serif;text-align:center;padding:3px 5px;white-space:nowrap;max-width:95%;overflow:hidden}
-.page-tou .cover-jidai-text{z-index:1;display:block;width:88%;background:#f8f2e9;padding:4px 2px;color:#232321;font:600 clamp(17px,2.1vw,29px)/1.06 'Yu Mincho',serif;letter-spacing:.02em;text-align:center}
-.page-tou .cover-jidai-text em{font-style:normal;color:#c54e52}
-.page-tou .cover-jidai .cover-sub{z-index:1;color:#fff;font-size:clamp(8px,.8vw,11px)}
-@media(max-width:760px){.page-tou .cover-jidai-text{font-size:clamp(20px,6vw,29px)}.page-tou .cover-jidai-top{font-size:8px}.page-tou .cover-jidai .cover-art{padding:6px}}
-</style><style>
-/* フォント試用A：書のロゴと表紙の意匠はそのまま。解くページのみ */
-.page-tou .tou-hero-copy h1,
-.page-tou .tou-body .tou-section-title,
-.page-tou .tou-body .print-heading h2,
-.page-tou .tou-body .cover-action {
-  font-family:'Zen Old Mincho','Yu Mincho','Hiragino Mincho ProN',serif!important;
-  font-weight:400;
-}
-.page-tou .tou-body .print-section,
-.page-tou .tou-body .print-item h3,
-.page-tou .tou-body .item-meta,
-.page-tou .tou-body .type-nav button,
-.page-tou .tou-body .era-select,
-.page-tou .tou-body .data-status,
-.page-tou .tou-body .empty,
-.page-tou .tou-body .footer {
-  font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif!important;
-}
-.page-tou .tou-body .print-item h3{font-weight:400;letter-spacing:0.015em}
-.page-tou .tou-body .type-nav button{font-weight:400;letter-spacing:0.02em}
-</style><style>
-/* 演習アプリ：実際の出版社書影を使用した図録風リンク（ほかの部分は維持） */
-.page-tou .editorial-apps .tou-section-title{margin-bottom:17px!important}
-.page-tou .editorial-app-links{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(18px,2.7vw,36px)!important;border:0!important}
-.page-tou .editorial-app-links .catalog-app-card{
-  position:relative;display:grid!important;grid-template-columns:clamp(150px,15vw,195px) minmax(0,1fr) 24px;
-  align-items:center;justify-content:normal;gap:clamp(13px,1.6vw,24px);
-  min-width:0;min-height:175px;padding:14px clamp(15px,1.7vw,25px) 14px 14px!important;
-  background:linear-gradient(112deg,#f6f4ee 0%,#fcfbf8 76%,#f7f5ee 100%)!important;
-  color:#242922!important;border:1px solid #c9c8c0!important;
-  text-decoration:none;box-shadow:none;overflow:hidden;
-  transition:border-color .2s ease,background-color .2s ease;
-}
-.page-tou .editorial-app-links .catalog-app-card+.catalog-app-card{border-left:1px solid #c9c8c0!important;padding-left:14px!important}
-.page-tou .editorial-app-links .catalog-app-card:hover{border-color:#777e72!important;color:#142c21!important}
-.page-tou .editorial-app-links .catalog-app-card:focus-visible{outline:3px solid #7b5034;outline-offset:3px}
-.page-tou .catalog-cover{display:flex;align-items:center;justify-content:center;align-self:stretch;min-width:0;min-height:145px;max-height:170px;overflow:hidden;background:#eee9df}
-.page-tou .catalog-cover--yamakawa{background:#be382e}
-.page-tou .catalog-cover--jidai{background:#da7473}
-.page-tou .catalog-cover img{display:block;width:100%;height:100%;max-height:none;object-fit:cover;object-position:center top;transform:scale(1.22);transform-origin:center top;filter:none}
-.page-tou .catalog-card-copy{min-width:0}
-.page-tou .catalog-card-title{display:block;font:400 clamp(25px,2.5vw,37px)/1.35 'Shippori Mincho','Zen Old Mincho','Yu Mincho',serif!important;letter-spacing:.035em;white-space:nowrap}
-.page-tou .catalog-card-desc{display:block;font:400 clamp(11px,1.05vw,14px)/1.7 'Noto Sans JP','Yu Gothic',sans-serif!important;letter-spacing:.012em;color:#646a61!important;margin-top:9px;white-space:normal}
-.page-tou .catalog-card-arrow{font:400 26px/1.2 'Yu Mincho',serif;color:#3e4e43;align-self:center;transition:transform .2s ease}
-.page-tou .catalog-app-card:hover .catalog-card-arrow{transform:translateX(4px)}
-@media(max-width:980px){
- .page-tou .editorial-app-links{gap:15px!important}
- .page-tou .editorial-app-links .catalog-app-card{grid-template-columns:125px minmax(0,1fr) 19px;min-height:146px;padding:11px!important;gap:12px}
- .page-tou .catalog-cover{min-height:120px}
- .page-tou .catalog-cover img{max-height:none}
- .page-tou .catalog-card-title{font-size:clamp(19px,2.7vw,27px)!important}
- .page-tou .catalog-card-desc{font-size:11px}
-}
-@media(max-width:760px){
- .page-tou .editorial-app-links{grid-template-columns:1fr!important;gap:12px!important}
- .page-tou .editorial-app-links .catalog-app-card{grid-template-columns:118px minmax(0,1fr) 22px;min-height:150px;max-height:none;padding:12px!important;gap:15px}
- .page-tou .editorial-app-links .catalog-app-card+.catalog-app-card{padding-left:12px!important}
- .page-tou .catalog-cover{min-height:135px;max-height:150px}
- .page-tou .catalog-cover img{max-height:none}
- .page-tou .catalog-card-title{font-size:clamp(23px,6vw,31px)!important}
- .page-tou .catalog-card-desc{font-size:12px}
-}
-</style><style>
-/* 表紙の見せたい文字を残すために、画像だけ少し上へ */
-.page-tou .catalog-cover--yamakawa img{transform:translateY(-24px) scale(1.22);transform-origin:center top}
-.page-tou .catalog-cover--jidai img{transform:translateY(-18px) scale(1.22);transform-origin:center top}
-/* 見出しは赤味や緑味を抑えた墨色に統一 */
-.page-tou .tou-body #apps-title,.page-tou .tou-body #print-title,.page-tou .tou-body #print-title span:first-child{color:#292b29!important}
-/* 時代選択：大区分を横並び、選択後に小区分を表示 */
-.page-tou .print-controls{display:block!important}
-.page-tou .era-select{
- display:grid!important;grid-template-columns:auto minmax(0,1fr);align-items:center;
- gap:10px 20px;margin:17px 0 13px!important;
-}
-.page-tou .era-select .era-label{font:400 14px/1.5 'Noto Sans JP','Yu Gothic',sans-serif;color:#3f443e;white-space:nowrap}
-.page-tou .era-main-tabs{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;min-width:0}
-.page-tou .era-main-tabs button{
- display:inline-flex;align-items:center;justify-content:center;min-height:39px;
- border:1px solid #c0c3b8;border-radius:0;background:#fbfaf6;
- padding:7px 15px;white-space:nowrap;
- font:400 14px/1.5 'Noto Sans JP','Yu Gothic',sans-serif;
- color:#303732;cursor:pointer;
-}
-.page-tou .era-main-tabs button[aria-pressed="true"]{background:#263b30;color:#fff;border-color:#263b30}
-.page-tou .era-main-tabs button:hover:not([aria-pressed="true"]){border-color:#6a766c;background:#f0f0e9}
-.page-tou .era-main-tabs button:focus-visible,.page-tou .era-detail-tabs button:focus-visible{outline:2px solid #a3834e;outline-offset:2px}
-.page-tou .era-detail-tabs{display:flex;flex-wrap:wrap;gap:2px 19px;grid-column:2;align-items:center;border-bottom:1px solid #dad9cf}
-.page-tou .era-detail-tabs[hidden]{display:none!important}
-.page-tou .era-detail-tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:8px 1px 9px;color:#50564d;cursor:pointer;font:400 14px/1.5 'Noto Sans JP','Yu Gothic',sans-serif}
-.page-tou .era-detail-tabs button[aria-pressed="true"]{color:#243b2b;border-bottom-color:#315541}
-.page-tou .era-detail-tabs button:hover{color:#163727}
-.page-tou .era-select #count{display:none!important}
-@media(max-width:760px){
- .page-tou .era-select{grid-template-columns:1fr;gap:9px;margin-top:14px!important}
- .page-tou .era-main-tabs,.page-tou .era-detail-tabs{grid-column:1}
- .page-tou .era-main-tabs{gap:6px}
- .page-tou .era-main-tabs button{padding:8px 11px;min-height:40px;font-size:13px}
- .page-tou .era-detail-tabs{gap:2px 15px}
- .page-tou .era-detail-tabs button{font-size:13px}
- .page-tou .catalog-cover--yamakawa img{transform:translateY(-16px) scale(1.22)}
- .page-tou .catalog-cover--jidai img{transform:translateY(-13px) scale(1.22)}
-}
-</style><style>
-/* 第1弾：写楽の全画面ヒーローと連結文字。教材部分は変更しない。 */
-.page-tou .tou-hero{
- position:relative!important;isolation:isolate;display:block!important;
- height:100vh!important;height:100svh!important;min-height:0!important;
- padding:0!important;margin:0!important;overflow:hidden;background:#221f1c;
-}
-.page-tou .tou-hero>img{
- display:block;width:100%!important;height:100%!important;
- object-fit:cover!important;object-position:60% center!important;
-}
-.page-tou .tou-hero::after{
- content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
- background:linear-gradient(90deg,rgba(0,0,0,.42) 0%,rgba(0,0,0,.17) 35%,transparent 70%),linear-gradient(0deg,rgba(0,0,0,.32),transparent 24%);
-}
-.page-tou .tou-hero .tou-hero-copy{
- position:absolute!important;z-index:2;
- left:clamp(26px,6.3vw,112px)!important;right:auto!important;top:50%!important;bottom:auto!important;
- transform:translateY(-50%);display:block!important;margin:0!important;padding:0!important;
- color:#fff;
-}
-.page-tou .tou-hero .tou-hero-copy h1{
- display:block;position:static;width:clamp(175px,25vw,330px);
- margin:0!important;padding:0!important;border:0!important;letter-spacing:0!important;
- font-size:inherit!important;line-height:0!important;writing-mode:horizontal-tb!important;
-}
-.page-tou .tou-hero-copy h1 img{
- display:block;width:100%;height:auto;max-height:72svh;object-fit:contain;
- filter:drop-shadow(0 2px 11px rgba(0,0,0,.28));
-}
-.page-tou .tou-hero .hero-scroll{
- position:absolute;left:50%;bottom:clamp(23px,5.5vh,58px);transform:translateX(-50%);
- z-index:3;display:flex;flex-direction:column;align-items:center;gap:13px;
- font:400 10px/1.4 Georgia,serif;color:#fff;letter-spacing:.28em;text-decoration:none;
- text-shadow:0 1px 4px rgba(0,0,0,.55);
-}
-.page-tou .hero-scroll-line{display:block;position:relative;width:1px;height:36px;background:rgba(255,255,255,.91)}
-.page-tou .hero-scroll-line::after{content:"";position:absolute;width:9px;height:9px;border-right:1px solid #fff;border-bottom:1px solid #fff;bottom:0;left:-4px;transform:rotate(45deg)}
-.page-tou .hero-scroll:focus-visible{outline:2px solid #fff;outline-offset:8px}
-.page-tou #apps-title{scroll-margin-top:calc(var(--site-header-height,72px) + 20px)}
-@media(max-width:760px){
- .page-tou .tou-hero>img{object-position:59% center!important}
- .page-tou .tou-hero::after{background:linear-gradient(90deg,rgba(0,0,0,.53),transparent 82%),linear-gradient(0deg,rgba(0,0,0,.32),transparent 24%)}
- .page-tou .tou-hero .tou-hero-copy{left:5%!important;top:47%!important}
- .page-tou .tou-hero .tou-hero-copy h1{width:clamp(133px,36vw,215px)}
- .page-tou .tou-hero-copy h1 img{max-height:62svh}
- .page-tou .tou-hero .hero-scroll{bottom:26px}
-}
-</style>
-<style>
-/* 写楽の顔を画面内でやや下に見せ、目元まで入れるために上側の画像領域を優先 */
-.page-tou .tou-hero>img{object-position:60% 23%!important}
-@media(max-width:760px){.page-tou .tou-hero>img{object-position:59% 28%!important}}
-</style><style>
-/* 「解く」は画面右側。既存の左寄せ!importantより後に指定する。 */
-.page-tou .tou-hero .tou-hero-copy{
- left:auto!important;right:clamp(28px,7.5vw,116px)!important;
- top:49%!important;bottom:auto!important;transform:translateY(-50%)!important;
-}
-@media(max-width:760px){
- .page-tou .tou-hero .tou-hero-copy{left:auto!important;right:5vw!important;top:47%!important}
- .page-tou .tou-hero .tou-hero-copy h1{width:clamp(135px,36vw,215px)}
-}
-</style><link rel="stylesheet" href="editorial-2026.css?v=20261212-final3"></head>
-<body class="page-tou"><a class="skip" href="#choices">教材を選ぶ</a>
-<header class="site-header" id="top">
-  <div class="site-header-inner">
-    <a class="site-brand" href="index.html#top" aria-label="歴史する トップへ">
-      <img src="header-brand.png" alt="歴史する">
-    </a>
-    <nav class="site-nav" aria-label="主要ページ">
-      <a class="site-nav-link" data-nav="manabu" href="manabu.html" aria-label="学ぶ"><img src="header-manabu.png" alt="学ぶ"></a>
-      <a class="site-nav-link" data-nav="tou" href="tou.html" aria-label="解く"><img src="header-toku.svg?v=20261116-kokuryu-real6" alt="解く"></a>
-      <a class="site-nav-link" data-nav="kitaeru" href="kitaeru.html" aria-label="鍛える"><img src="header-kitaeru.png" alt="鍛える"></a>
-      <a class="site-nav-link" data-nav="miru" href="miru.html" aria-label="観る"><img src="header-miru.png" alt="観る"></a>
-      <a class="site-nav-link" data-nav="shiraberu" href="shiraberu.html" aria-label="調べる"><img src="header-shiraberu.png" alt="調べる"></a>
-      <a class="site-nav-link" data-nav="meguru" href="meguru.html" aria-label="巡る"><img src="header-meguru.png" alt="巡る"></a>
-    </nav>
-    <button class="site-menu-button" type="button" aria-label="目次を開く" aria-expanded="false" aria-controls="siteDrawer"><span></span><span></span><span></span></button>
-  </div>
-</header><nav class="site-drawer" id="siteDrawer" aria-label="サイトメニュー">
-  <div class="site-drawer-in">
-    <a class="site-drawer-link" data-nav="manabu" href="manabu.html">学ぶ</a>
-    <a class="site-drawer-link" data-nav="tou" href="tou.html">解く</a>
-    <a class="site-drawer-link" data-nav="kitaeru" href="kitaeru.html">鍛える</a>
-    <a class="site-drawer-link" data-nav="miru" href="miru.html">観る</a>
-    <a class="site-drawer-link" data-nav="shiraberu" href="shiraberu.html">調べる</a>
-    <a class="site-drawer-link" data-nav="meguru" href="meguru.html">巡る</a>
-  </div>
-  <div class="site-drawer-foot">歴史する　授業ポータル</div>
-</nav>
-<main class="spread"><div class="choices" id="choices">
-<section class="tou-hero" aria-labelledby="tou-title"><img src="assets/sharaku.jpg" alt="東洲斎写楽《三代目大谷鬼次の奴江戸兵衛》" fetchpriority="high">
-<div class="tou-hero-copy"><h1 id="tou-title"><img src="assets/hero-title-toku.svg?v=20261116c" alt="解く" width="512" height="768"></h1></div>
-<a class="hero-scroll" href="#apps-title" aria-label="演習アプリへスクロール"><span>SCROLL</span><span class="hero-scroll-line" aria-hidden="true"></span></a>
-</section>
-<div class="tou-body"><section class="editorial-apps" aria-labelledby="apps-title">
-<h2 class="tou-section-title" id="apps-title">演習アプリ</h2>
-<nav class="editorial-app-links" aria-label="演習アプリ">
-<a class="catalog-app-card" id="yamakawa" href="https://doinghistory.github.io/nihonshi-q-a/" target="_blank" rel="noopener noreferrer" aria-label="一問一答の演習アプリを開く">
-<span class="catalog-cover catalog-cover--yamakawa"><img src="https://new-textbook.yamakawa.co.jp/wp/wp-content/uploads/2022/04/header_nitan_syousetsu@2x.jpg" alt="" loading="lazy" decoding="async"></span>
-<span class="catalog-card-copy"><strong class="catalog-card-title">一問一答</strong></span>
-<span class="catalog-card-arrow" aria-hidden="true">→</span>
-</a>
-<a class="catalog-app-card" id="jidai" href="https://doinghistory.github.io/nihonshi-exercise/" target="_blank" rel="noopener noreferrer" aria-label="時代と流れの演習アプリを開く">
-<span class="catalog-cover catalog-cover--jidai"><img src="https://www.bun-eido.co.jp/books/24165/cover.avif?v=be2cb290" alt="" loading="lazy" decoding="async" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://cdn.tower.jp/63/o/32/6363332.jpg'}"></span>
-<span class="catalog-card-copy"><strong class="catalog-card-title">時代と流れ</strong></span>
-<span class="catalog-card-arrow" aria-hidden="true">→</span>
-</a>
-</nav></section>
-<section class="print-section" id="prints" aria-labelledby="print-title"><div class="print-heading"><h2 id="print-title"><span>プリント教材</span></h2></div>
-<div class="print-controls"><div class="type-nav" role="group" aria-label="プリントの種類"><button data-mode="" aria-pressed="true">すべて</button><button data-mode="一問一答" aria-pressed="false">一問一答</button><button data-mode="一文論述" aria-pressed="false">一文論述</button><button data-mode="年代整序" aria-pressed="false">年代整序</button></div><div class="era-select"><span class="era-label" id="era-label">時代</span><div class="era-main-tabs" role="group" aria-labelledby="era-label"><button type="button" data-era-group="" aria-pressed="true">すべて</button><button type="button" data-era-group="原始・古代" aria-pressed="false">原始・古代</button><button type="button" data-era-group="中世" aria-pressed="false">中世</button><button type="button" data-era-group="近世" aria-pressed="false">近世</button><button type="button" data-era-group="近代" aria-pressed="false">近代</button><button type="button" data-era-group="現代" aria-pressed="false">現代</button></div><div class="era-detail-tabs" id="era-detail" role="group" aria-label="細かい時代を選ぶ" hidden></div><span id="count" aria-live="polite"></span></div></div>
-<p class="data-status" id="data-status" role="status"></p><div id="print-list"></div><noscript><p>教材一覧の表示にはJavaScriptを有効にしてください。</p></noscript></section>
-<footer class="footer"><a href="#top">ページの先頭へ ↑</a><details><summary>掲載作品・出典</summary><div id="art-credits"><p>東洲斎写楽《三代目大谷鬼次の奴江戸兵衛》（1794年）<br><a href="https://www.metmuseum.org/art/collection/search/37358" target="_blank" rel="noopener">メトロポリタン美術館・作品情報</a></p><p>歌川広重《大はしあたけの夕立》（1857年）<br><a href="https://www.metmuseum.org/art/collection/search/37094" target="_blank" rel="noopener">メトロポリタン美術館・作品情報</a></p><p>画像：The Metropolitan Museum of Art / Public Domain, CC0</p></div></details></footer>
-</div></div></main>
-
-</body></html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#131411">
+  <meta name="robots" content="noindex,nofollow">
+  <title>解く｜歴史する</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="common.css?v=20261213a">
+  <link rel="stylesheet" href="materials.css?v=20261213a">
+  <script defer src="site-header.js?v=20261213a"></script>
+  <script defer src="site-config.js?v=20261213a"></script>
+  <script defer src="tou-data.js?v=20261213a"></script>
+  <script defer src="catalog.js?v=20261213a"></script>
+  <script defer src="tou.js?v=20261213a"></script>
+</head>
+<body class="page-tou" data-root="" id="top">
+  <a class="skip" href="#apps-title">演習アプリ・プリントへ</a>
+  <header class="site-header">
+    <div class="mast">
+      <a class="site-brand" href="index.html" aria-label="歴史する トップへ"><img src="header-brand.png" alt="歴史する" width="382" height="95"></a>
+      <nav class="site-nav" aria-label="主要ページ">
+        <a href="learn/" data-nav="manabu"><img src="header-manabu.png" alt="学ぶ"></a>
+        <a href="tou.html" data-nav="tou" aria-current="page"><img src="header-toku.svg" alt="解く"></a>
+        <a href="kitaeru.html" data-nav="kitaeru"><img src="header-kitaeru.png" alt="鍛える"></a>
+        <a href="miru.html" data-nav="miru"><img src="header-miru.png" alt="観る"></a>
+        <a href="shiraberu.html" data-nav="shiraberu"><img src="header-shiraberu.png" alt="調べる"></a>
+        <a href="meguru.html" data-nav="meguru"><img src="header-meguru.png" alt="巡る"></a>
+      </nav>
+      <button type="button" class="site-menu-button" aria-haspopup="dialog" aria-controls="siteDrawer" aria-expanded="false">目次<span aria-hidden="true"></span></button>
+    </div>
+  </header>
+  <section class="cover" aria-labelledby="page-title">
+    <img class="cover-image" src="assets/sharaku.jpg" alt="写楽が描いた役者、大谷鬼次の大首絵" fetchpriority="high">
+    <h1 id="page-title"><img src="assets/hero-title-toku.svg" alt="解く" width="512" height="768"></h1>
+    <div class="cover-caption">
+      <div class="cover-jump"><a href="#apps-title">演習アプリ・プリント</a></div>
+      <button class="see-art" type="button" aria-haspopup="dialog" aria-controls="plate" aria-label="東洲斎写楽　三代目大谷鬼次の奴江戸兵衛の全体と出典を見る">東洲斎写楽　三代目大谷鬼次の奴江戸兵衛<span aria-hidden="true"></span></button>
+    </div>
+  </section>
+  <dialog id="plate" aria-label="図版と出典">
+    <form method="dialog"><button class="close" aria-label="図版を閉じる" autofocus>閉じる</button></form>
+    <figure>
+      <img src="assets/sharaku.jpg" alt="写楽が描いた役者、大谷鬼次の大首絵" loading="lazy">
+      <figcaption><h2>東洲斎写楽　三代目大谷鬼次の奴江戸兵衛</h2><a href="https://www.metmuseum.org/art/collection/search/37358" target="_blank" rel="noopener noreferrer">メトロポリタン美術館所蔵　1794年　／　Public Domain</a></figcaption>
+    </figure>
+  </dialog>
+<main class="sheet">
+    <section id="choices" aria-labelledby="apps-title">
+      <h2 id="apps-title">演習アプリ</h2>
+      <nav class="books" aria-label="参考書別の演習アプリ">
+        <a id="yamakawa" href="https://doinghistory.github.io/nihonshi-q-a/" target="_blank" rel="noopener noreferrer">
+          <span class="book-image"><img loading="lazy" width="1358" height="1789" src="app-yamakawa-cover.jpg" alt="詳説日本史 一問一答"></span>
+          <span><small>山川出版社</small><strong>一問一答</strong></span>
+          <i class="external" aria-hidden="true"></i>
+        </a>
+        <a id="jidai" href="https://doinghistory.github.io/nihonshi-exercise/" target="_blank" rel="noopener noreferrer">
+          <span class="book-image"><img loading="lazy" width="1132" height="1604" src="app-jidai-cover.jpg" alt="時代と流れで覚える！日本史用語"></span>
+          <span><small>文英堂</small><strong>時代と流れ</strong></span>
+          <i class="external" aria-hidden="true"></i>
+        </a>
+      </nav>
+    </section>
+    <section id="prints" aria-labelledby="print-title">
+      <header class="section-title"><h2 id="print-title">プリント教材</h2><span id="count" aria-live="polite"></span></header>
+      <div class="tabline" id="modes" role="group" aria-label="問題の形式"></div>
+      <div class="period-filter">
+        <div class="tabline" id="eras" role="group" aria-label="時代"></div>
+        <div class="subline" id="era-detail" role="group" aria-label="時代の内訳" hidden></div>
+      </div>
+      <div id="print-list"></div>
+      <p class="data-status" id="data-status" role="status"></p>
+      <noscript>教材一覧を表示するには、JavaScriptを有効にしてください。</noscript>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="foot-inner">
+      <a class="site-brand" href="index.html" aria-label="歴史する トップへ"><img src="header-brand.png" alt="歴史する" width="382" height="95"></a>
+      <nav aria-label="ページ下部"><a href="index.html#gates">授業の目次</a><a href="index.html#emaki">時代別索引</a><button type="button" data-open-art>図版と出典</button></nav>
+      <a class="to-top" href="#top">先頭へ</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,33 +1,32 @@
-# 歴史する — GitHub Pages 用サイト
+# 歴史する｜高校日本史
 
-このフォルダの中身を、GitHub の `doinghistory/site` リポジトリの **ルート** に配置してください。`index.html` と６ページ（`manabu.html`, `tou.html`, `kitaeru.html`, `miru.html`, `shiraberu.html`, `meguru.html`）が同じ階層にあります。公開後は `https://doinghistory.github.io/site/` で確認できます。
+[公開サイト](https://doinghistory.github.io/site/)は GitHub Pages で配信しています。HTML、CSS、JavaScript を直接編集できます。ビルドは不要です。
 
-## 教材スプレッドシート
+## 教材の更新
 
-公開CSV: https://docs.google.com/spreadsheets/d/e/2PACX-1vRqBole4i2mxRQPC6VsDdrRVXZQmLFDVmBoE0y0TkEDcpCd_J71F0IZol81MEX4qzN6EkbcI8RIIoeu/pub?gid=1696967938&single=true&output=csv
+教材を追加するときは、[教材管理台帳の記入方法](MATERIALS_GUIDE.md)に沿って公開用シートを更新します。トップの時代別索引と「学ぶ」「解く」「鍛える」「観る」は、このシートを読み込みます。シートと演習アプリの接続先は `site-config.js` にあります。
 
-トップと「学ぶ」「問う」「鍛える」「観る」は公開CSVを表示時に取得します。各行の「掲載先」を該当ページ名にし、公開を TRUE にします。未入力URLの行は「準備中」です。失敗時は2026年9月24日時点の内蔵データを表示します。スプシ更新は公開CSVの反映に伴い次の表示から読み込まれます。
+「学ぶ」「解く」は時代と種類から選べます。「鍛える」「観る」はキーワード検索と並べ替えにも対応し、1ページに20件まで表示します。絞り込んだ後のURLをコピーすると、生徒に同じ条件の一覧を渡せます。
 
-「調べる」は公開資料サイトの登録データを `shiraberu-data.js` で管理します。「巡る」は `meguru-data.js` の見本記事を実際の記録や紹介文に差し替えてください。分類名はデータから自動で増えるため、「本・記事のこと」のように本やウェブ記事の紹介にも使えます。写真も見本で、クレジットはページ内にあります。
+| ページ | 教材・読み物へのリンク | 編集箇所 |
+| --- | --- | --- |
+| トップ | [授業の目次](https://doinghistory.github.io/site/#gates) | `index.html` と `home.js` |
+| 学ぶ | [授業の教材](https://doinghistory.github.io/site/learn/#catalog) | `learn/index.html` と `manabu.js` |
+| 解く | [演習アプリ](https://doinghistory.github.io/site/tou.html#apps-title)と[プリント教材](https://doinghistory.github.io/site/tou.html#prints) | `tou.html` と `tou.js` |
+| 鍛える | [演習の種類](https://doinghistory.github.io/site/kitaeru.html#practice-options) | `kitaeru.html` と `kitaeru.js` |
+| 観る | [動画一覧](https://doinghistory.github.io/site/miru.html#materials) | `miru.html` と `miru.js` |
+| 調べる | [資料を探す](https://doinghistory.github.io/site/shiraberu.html#content) | `shiraberu-data.js` |
+| 巡る | [読み物](https://doinghistory.github.io/site/meguru.html#journal) | `meguru-data.js` |
 
-## 教材が増えたときの使い方
+「巡る」の記事には見出し、写真、撮影者や所蔵者、参考資料のリンクを付けます。記事の `id` はURLの一部になるので、掲載後も同じ値を使ってください。
 
-「学ぶ」「問う」「鍛える」「観る」の一覧は、教材名・説明・時代をキーワード検索できます。全角数字でも検索可能です。時代・種類との組み合わせ、公開済みのみ表示、授業順・新しい順・教材名順に対応し、20件ずつ表示します。検索条件を含むURLを生徒に共有できます。目次の「教材一覧へ」からは各ページの一覧に直接移動します。
+## 通信が不安定なとき
 
-教材をDrive等へアップロードしたら、生徒が閲覧できる共有設定にし、シートのURL列に閲覧用リンクを入れます。公開日は `2026/09/24` の形式、表示順は半角数字を推奨します。形式列は `PDF` など、実際の教材に合わせて入力してください。「授業順」はリンクのある教材を優先し、その中で表示順を使います。
+教材の一覧は、まずサイトに保存した控えを表示し、公開シートを読み込めたら差し替えます。取得に失敗したときは各教材ページの「再読み込み」を使えます。教材の差し替えや取り下げの際は、該当する控えも更新してください。
 
-シートの公開をFALSEにすると一覧から外れますが、公開CSVそのもののアクセス制限にはなりません。個人情報・採点情報などは公開シートに入れないでください。ファイルへのアクセス権はDrive等で別途管理します。
+- 「学ぶ」は `materials-data.js`
+- 「解く」は `tou-data.js`
+- 「鍛える」は `kitaeru-data.js`
+- 「観る」は `miru-data.js`
 
-通信に失敗した場合は保存済み教材情報の日時と「再読み込み」を表示します。「公開済みのみ」は有効なリンクが登録された教材を指し、リンク先の閲覧権限やファイルの存在までは自動判定しません。
-
-## 公開前の確認事項
-
-- 2026年9月24日確認：「鎌倉幕府の成立年」の誤ったリンクを含む行は公開シートから削除済み。通信失敗時の予備データからも削除しました。動画の時代分類もシートに合わせて奈良に更新済みです。
-- 「観る」の `VIDEO_ID` は仮のリンクのため表示されません。実際の動画URLに置き換えてください。
-- URL未入力の教材は「準備中」です。
-- 「巡る」の記録・写真は見本です。実際の原稿・写真に置き換えてください。
-- 生徒のアカウントで教材を開けるか確認してください。この改修では共有権限は変更していません。
-
-## 配置時の注意
-
-ZIPを展開して **中のファイルと assets フォルダ** をリポジトリのルートにアップロードしてください。フォルダを一段余計に作るとページ間リンクが動きません。トップの見た目は既存版を維持しています。公開サイトの更新やGitHubへのpushはまだ行っていません。
+公開用シートには学籍番号、成績、個人の連絡先などを記入しないでください。教材ファイルの共有範囲は Google Drive などの保存先で管理します。

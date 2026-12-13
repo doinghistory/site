@@ -1,0 +1,169 @@
+/* Textbook lists */
+.section-title, .lesson, .print-item, .film-row, .books a { border-bottom: 1px solid var(--line) }
+.section-title { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; padding-bottom: 22px; border-color: var(--ink) }
+#count { color: var(--sub); font-size: 14px; font-variant-numeric: tabular-nums }
+#prints, .practice-menu + section, .featured + section { margin-top: var(--gap) }
+.featured[hidden] + section { margin-top: 0 }
+.tabline, .subline { display: flex; align-items: center; flex-wrap: wrap; gap: 0 clamp(18px,3vw,44px); border-bottom: 1px solid var(--line) }
+.tabline button, .subline button { position: relative; min-height: 48px; padding: 6px 1px }
+.tabline button { min-height: 68px; font-size: 16px; letter-spacing: .04em }
+.subline { gap: 0 clamp(15px,2.1vw,32px); font-size: 14px; color: var(--sub); padding-block: 3px }
+.tabline [aria-pressed=true], .subline [aria-pressed=true], .tabline button:hover, .subline button:hover { color: var(--red) }
+.tabline [aria-pressed=true]::after, .subline [aria-pressed=true]::after { content: ""; position: absolute; inset: auto 0 -1px; border-bottom: 2px solid }
+.subline [aria-pressed=true]::after { bottom: 3px; border-width: 1px }
+.period-filter:has(+ .kinds) .tabline button { font-size: clamp(16px,1.3vw,20px) }
+.page-tou #eras button { min-height: 54px; font-size: 14px }
+.lesson, .print-item { display: grid; gap: 6px 24px; padding: 30px 2px; align-items: center; position: relative }
+.lesson { grid-template-columns: minmax(150px,17%) 1fr auto }
+.lesson-info, .lesson-links, .lesson-links a, .print-side { display: flex; align-items: center; gap: 22px }
+.num { font: 400 27px/1.4 Georgia, var(--serif); color: var(--red); min-width: 2.1em }
+.lesson-links { flex-wrap: wrap; justify-content: flex-end; font-size: 14px }
+.lesson-links a { gap: 16px; min-height: 44px; border-bottom: 1px solid var(--brass); white-space: nowrap }
+.lesson-links a:hover, .print-item:has(a:hover) h3, .film-row:hover h3 { color: var(--red); border-color: currentColor }
+.sheet h3 { font-size: clamp(20px,1.75vw,27px); letter-spacing: .035em }
+.print-item { grid-template-columns: minmax(0,1fr) max-content }
+.print-item h3, .print-item p, .print-item .fine { grid-column: 1 }
+.print-item p { font-size: 14px; color: var(--sub); margin-top: 4px }
+.print-item a::after { content: ""; position: absolute; inset: 0 }
+.print-side { grid-column: 2; grid-row: 1/4 }
+.print-side time, .film-row time { font-size: 13px; color: var(--sub); font-variant-numeric: tabular-nums }
+.pending { color: var(--sub); font-size: 14px }
+.data-status, .empty { font-size: 14px; color: var(--sub) }
+.data-status:not(:empty) { margin-top: 25px }
+.empty { padding-block: 32px }
+.empty :is(a,button) { display: inline-block; padding: 10px 0; margin-right: 24px; color: var(--ink) }
+/* Reference books */
+.books { margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 6%; border-top: 1px solid var(--ink) }
+.books a { display: grid; grid-template-columns: 36% 1fr auto; column-gap: 8%; align-items: center; padding-top: clamp(24px,3.3vw,48px) }
+.book-image { display: block; aspect-ratio: 1.06; overflow: hidden; padding: 0 1% }
+.book-image img { width: 100%; transition: transform .26s }
+.books small { display: block; font-size: 13px; color: var(--sub); letter-spacing: .08em; margin-bottom: 8px }
+.books strong { font: 500 clamp(23px,2.3vw,38px)/1.5 var(--serif); letter-spacing: .045em }
+.books a:hover strong { color: var(--red) }
+.books a:hover img { transform: translateY(-4px) }
+/* The choice of practice materials */
+.practice-menu { display: grid; grid-template-columns: repeat(3,1fr); gap: 3% }
+.practice-menu a { position: relative; display: flex; align-items: stretch; justify-content: space-between; gap: 18px; border-block: 1px solid var(--ink); padding-block: 16px }
+.practice-menu img { min-width: 0; width: 64%; height: clamp(185px, 18vw, 260px); object-fit: cover }
+.practice-menu a:nth-child(1) img { object-position: 26% center }
+.practice-menu a:nth-child(2) img { object-position: 64% center }
+.practice-menu a span {
+  writing-mode: vertical-rl; font: 500 clamp(22px,1.85vw,29px)/1.2 var(--serif);
+  padding-top: 10px; letter-spacing: .13em; margin-inline: auto; flex: 1;
+  display: grid; justify-content: start; align-content: center;
+}
+.practice-menu a[aria-current], .practice-menu a:hover { color: var(--red); border-color: var(--red) }
+.practice-menu a[aria-current] { box-shadow: inset 0 -2px var(--red) }
+/* Search drawer */
+.filter-panel { border-bottom: 1px solid var(--line); padding-block: 2px }
+.filter-panel summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 48px; font-size: 14px; list-style: none }
+.filter-panel summary::-webkit-details-marker { display: none }
+.filter-panel summary::after { content: ""; width: 10px; height: 10px; border: solid; border-width: 0 1px 1px 0; transform: rotate(45deg); margin: 0 6px 4px }
+.filter-panel[open] summary::after { transform: rotate(225deg) translate(-2px,-2px) }
+.filter-panel summary:hover { color: var(--red) }
+.filter-content { display: flex; flex-wrap: wrap; gap: 18px 30px; padding: 12px 0 30px; align-items: flex-end; font-size: 14px }
+.filter-content .period-filter { width: 100% }
+.filter-content .tabline button { min-height: 46px; font-size: 15px }
+.query-field { flex: 1; min-width: min(100%,200px) }
+.filter-content select, #material-query { display: block; font-size: 16px; width: 100%; min-height: 44px; padding: 7px 12px; border: 1px solid #92948b; background: transparent; margin-top: 5px }
+.filter-content select { padding-right: 24px; min-width: 145px }
+.ready-toggle { display: flex; gap: 7px; align-items: center; min-height: 44px }
+.ready-toggle input { accent-color: var(--red); width: 17px; height: 17px; margin: 0 }
+.clear-materials, .clear-active { min-height: 44px; font-size: 14px; text-decoration: underline; text-underline-offset: .35em }
+.clear-active { color: var(--red) }
+.filter-panel[open] + .clear-active { display: none }
+.pager { margin-top: 30px; display: flex; gap: 25px; justify-content: center; align-items: center; font-size: 14px }
+.pager button { padding: 12px }
+/* Films */
+.film-lead { display: grid; grid-template-columns: 56% 1fr; align-items: center; gap: 6% }
+.film-lead h2 { margin-bottom: 18px; font-size: clamp(25px,2.45vw,38px) }
+.film-type { font-size: 14px; color: var(--red); margin-bottom: 22px }
+.film-lead p:not(.film-type) { font-size: 15px; color: var(--sub) }
+.film-image { position: relative; aspect-ratio: 16/9; background: #20241f; overflow: hidden }
+.film-image img { width: 100%; height: 100%; object-fit: cover }
+.film-image > i { position: absolute; inset: auto auto 0 0; width: 34px; height: 29px; display: grid; place-items: center; background: #101112cf }
+.film-image > i::after { content: ""; width: 0; height: 0; border-block: 5px solid transparent; border-left: 8px solid white; margin-left: 2px }
+.film-image time { position: absolute; inset: auto 0 0 auto; background: #141614da; color: #fff; font-size: 12px; line-height: 1.6; padding: 2px 6px }
+.watch { display: inline-flex; align-items: center; gap: 20px; padding: 7px 0; border-bottom: 1px solid var(--brass); margin-top: 24px; font-size: 14px }
+.film-lead:hover .watch { color: var(--red); border-color: currentColor }
+.film-controls { display: flex; width: 56%; font-size: 14px; gap: 22px; align-items: center; justify-content: flex-end; padding-top: 8px }
+.film-controls button { padding-block: 10px }
+.film-controls button:hover { color: var(--red) }
+#slide-count { color: var(--sub); font: 16px Georgia,serif; word-spacing: .5em }
+.film-row { display: grid; grid-template-columns: clamp(140px,16vw,205px) 1fr auto 14px; align-items: center; gap: 30px; padding: 24px 3px 24px 0 }
+.film-row h3 { margin-block: 5px }
+@media(max-width:930px) {
+  .lesson { grid-template-columns: 120px 1fr auto; column-gap: 15px }
+  .lesson-links { gap: 8px 16px }
+  .lesson-info { gap: 12px }
+  .lesson-info .num { min-width: auto }
+  .books { gap: 5% }
+  .books a { column-gap: 6% }
+  .book-image { aspect-ratio: .9 }
+  .practice-menu a { gap: 0 }
+  .practice-menu img { width: 62% }
+  .film-lead { grid-template-columns: 52% 1fr; gap: 5% }
+  .film-controls { width: 52% }
+  .film-type { margin-bottom: 12px }
+  .watch { margin-top: 12px }
+  .film-row { gap: 20px }
+}
+@media(max-width:740px) {
+  .section-title { padding-bottom: 14px }
+  .tabline, .subline { gap: 0 17px; padding-block: 5px }
+  .tabline button, .period-filter:has(+ .kinds) .tabline button, .page-tou #eras button { min-height: 44px; font-size: 14px; letter-spacing: 0; padding: 5px 0 }
+  .tabline [aria-pressed=true]::after { bottom: 0 }
+  .subline button { min-height: 42px; padding-inline: 0 }
+  #eras { justify-content: space-between; gap: 0 9px }
+  .subline { font-size: 13px }
+  .lesson, .print-item { grid-template-columns: 1fr auto; padding-block: 22px; gap: 4px 12px }
+  .lesson h3, .lesson-info { grid-column: 1 }
+  .lesson-info { gap: 16px }
+  .lesson-links { grid-column: 2; grid-row: 1/3; flex-direction: column; align-items: end; font-size: 13px; gap: 0 }
+  .lesson-links a { gap: 9px }
+  .lesson .num { font-size: 20px }
+  .num:empty { display: none }
+  .print-item p { grid-column: 1/-1; grid-row: 3 }
+  .print-side { grid-row: 1/3; flex-direction: column-reverse; gap: 8px; align-items: end }
+  .print-side time { font-size: 11px }
+  .sheet h3 { font-size: 18px; line-height: 1.65 }
+  .fine { font-size: 12px }
+  .pending { font-size: 12px }
+  .books { margin-top: 16px; grid-template-columns: 1fr; gap: 0 }
+  .books a { grid-template-columns: min(32%,138px) 1fr auto; padding-top: 19px }
+  .book-image { aspect-ratio: 1 }
+  .books small { font-size: 12px; margin-bottom: 4px }
+  .books strong { font-size: clamp(21px,5.5vw,26px) }
+  .practice-menu { grid-template-columns: 1fr; gap: 0 }
+  .practice-menu a { align-items: center; border-bottom: 1px solid var(--line); border-top: 0; padding-block: 14px; gap: 6% }
+  .practice-menu a:first-child { padding-top: 0 }
+  .practice-menu img { width: 34%; height: auto; aspect-ratio: 1.5 }
+  .practice-menu a span { writing-mode: horizontal-tb; font-size: clamp(19px,4.8vw,23px); letter-spacing: .04em; padding: 0 }
+  .practice-menu a::after { content: ""; width: 9px; height: 9px; border: solid; border-width: 0 1px 1px 0; transform: rotate(45deg); margin-right: 3px }
+  .filter-content { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; font-size: 13px; padding-bottom: 18px }
+  .filter-content select { min-width: 0 }
+  .query-field, .filter-content .period-filter { grid-column: 1/-1; min-width: 0 }
+  .query-field { grid-row: 1 }
+  .clear-materials { justify-self: end; font-size: 13px }
+  .film-lead { display: block }
+  .film-lead h2 { font-size: 23px; margin-bottom: 7px }
+  .film-type { font-size: 13px; margin: 20px 0 6px }
+  .film-lead p:not(.film-type) { font-size: 14px }
+  .film-controls { width: 100%; padding-top: 13px; gap: 18px }
+  .film-row { grid-template-columns: 34% 1fr; gap: 17px; padding: 18px 0 }
+  .film-row h3 { font-size: 16px; letter-spacing: 0; margin: 3px 0 }
+  .film-row .fine { font-size: 11.5px }
+  .film-row .external, .film-row > time { display: none }
+  .film-row .film-image i { width: 22px; height: 20px }
+}
+@media(max-width:400px) {
+  .tabline, .subline { column-gap: 14px }
+  .tabline button, .subline button, .period-filter:has(+ .kinds) .tabline button, .page-tou #eras button, .filter-content .tabline button { font-size: 13px }
+  .kinds, #modes { justify-content: space-between; column-gap: 5px }
+  .lesson-links { grid-column: 1/-1; grid-row: auto; flex-direction: row; column-gap: 18px; justify-content: start }
+  .practice-menu a span { font-size: 18px }
+}
+@media(max-width:350px) {
+  #eras { gap: 0 6px }
+  .kinds button, .page-kitaeru #modes button { font-size: 12px }
+}

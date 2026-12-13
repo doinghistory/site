@@ -1,65 +1,87 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>鍛える — 歴史する</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23663531'/%3E%3Ctext x='32' y='47' text-anchor='middle' fill='white' font-size='44'%3E鍛%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="common.css"><link rel="stylesheet" href="kitaeru.css?v=20261116-museum3"><script src="kitaeru-data.js" defer></script><script src="materials-ui.js" defer></script><script src="kitaeru.js?v=20261209-awwwards3" defer></script><link rel="stylesheet" href="site-header.css?v=20261116-kokuryu-real6"><link rel="stylesheet" href="subpage-header.css"><script src="site-header.js?v=20261116-kokuryu-real6" defer></script><link rel="stylesheet" href="hero-pages.css?v=20261116-kokuryu-real6"><link rel="stylesheet" href="kitaeru-catalogue.css?v=20261209-awwwards3"><link rel="stylesheet" href="editorial-2026.css?v=20261212-final3"></head><body class="page-kitaeru kitaeru"><a class="skip" href="#materials">教材一覧へ</a><header class="site-header" id="top">
-  <div class="site-header-inner">
-    <a class="site-brand" href="index.html#top" aria-label="歴史する トップへ">
-      <img src="header-brand.png" alt="歴史する">
-    </a>
-    <nav class="site-nav" aria-label="主要ページ">
-      <a class="site-nav-link" data-nav="manabu" href="manabu.html" aria-label="学ぶ"><img src="header-manabu.png" alt="学ぶ"></a>
-      <a class="site-nav-link" data-nav="tou" href="tou.html" aria-label="解く"><img src="header-toku.svg?v=20261116-kokuryu-real6" alt="解く"></a>
-      <a class="site-nav-link" data-nav="kitaeru" href="kitaeru.html" aria-label="鍛える"><img src="header-kitaeru.png" alt="鍛える"></a>
-      <a class="site-nav-link" data-nav="miru" href="miru.html" aria-label="観る"><img src="header-miru.png" alt="観る"></a>
-      <a class="site-nav-link" data-nav="shiraberu" href="shiraberu.html" aria-label="調べる"><img src="header-shiraberu.png" alt="調べる"></a>
-      <a class="site-nav-link" data-nav="meguru" href="meguru.html" aria-label="巡る"><img src="header-meguru.png" alt="巡る"></a>
-    </nav>
-    <button class="site-menu-button" type="button" aria-label="目次を開く" aria-expanded="false" aria-controls="siteDrawer"><span></span><span></span><span></span></button>
-  </div>
-</header><nav class="site-drawer" id="siteDrawer" aria-label="サイトメニュー">
-  <div class="site-drawer-in">
-    <a class="site-drawer-link" data-nav="manabu" href="manabu.html">学ぶ</a>
-    <a class="site-drawer-link" data-nav="tou" href="tou.html">解く</a>
-    <a class="site-drawer-link" data-nav="kitaeru" href="kitaeru.html">鍛える</a>
-    <a class="site-drawer-link" data-nav="miru" href="miru.html">観る</a>
-    <a class="site-drawer-link" data-nav="shiraberu" href="shiraberu.html">調べる</a>
-    <a class="site-drawer-link" data-nav="meguru" href="meguru.html">巡る</a>
-  </div>
-  <div class="site-drawer-foot">歴史する　授業ポータル</div>
-</nav><section class="full-hero full-hero--kitaeru" aria-label="鍛える：歴史資料の全画面ヒーロー">
-<img class="full-hero-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Kyujutsu07.jpg?width=1700" alt="鎌倉時代の《男衾三郎絵詞》に描かれた笠懸の練習場面" fetchpriority="high" decoding="async">
-<h1 class="full-hero-title"><img src="assets/hero-title-kitaeru.svg" alt="鍛える" width="512" height="768"></h1>
-<a class="full-hero-scroll" href="#practice-options" aria-label="鍛えるの内容へスクロール"><span>SCROLL</span></a>
-</section>
-<main><section class="practice-menu" id="practice-options" aria-label="取り組む演習を選ぶ">
-<a class="practice-tile" href="#materials" data-choose="演習プリント" aria-label="演習プリントを見る">
-  <h2 class="practice-title"><span>演習</span><span>プリント</span></h2>
-  <span class="practice-arrow" aria-hidden="true">→</span>
-</a>
-<a class="practice-tile" href="#materials" data-choose="過去問演習" aria-label="過去問演習を見る">
-  <h2 class="practice-title"><span>過去問</span><span>演習</span></h2>
-  <span class="practice-arrow" aria-hidden="true">→</span>
-</a>
-<a class="practice-tile" href="#materials" data-choose="模試過去問" aria-label="模試過去問を見る">
-  <h2 class="practice-title"><span>模試</span><span>過去問</span></h2>
-  <span class="practice-arrow" aria-hidden="true">→</span>
-</a>
-</section><section id="materials" class="materials" aria-labelledby="catalogue-title">
-  <header class="catalogue-heading">
-    <h2 id="catalogue-title">教材一覧</h2>
-    <span id="count" aria-live="polite"></span>
-    <span id="current-mode" class="visually-hidden" aria-live="polite">すべての教材</span>
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#131411">
+  <meta name="robots" content="noindex,nofollow">
+  <title>鍛える｜歴史する</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="common.css?v=20261213a">
+  <link rel="stylesheet" href="materials.css?v=20261213a">
+  <script defer src="site-header.js?v=20261213a"></script>
+  <script defer src="site-config.js?v=20261213a"></script>
+  <script defer src="kitaeru-data.js?v=20261213a"></script>
+  <script defer src="catalog.js?v=20261213a"></script>
+  <script defer src="materials-ui.js?v=20261213a"></script>
+  <script defer src="kitaeru.js?v=20261213a"></script>
+</head>
+<body class="page-kitaeru" data-root="" id="top">
+  <a class="skip" href="#practice-options">演習を選ぶへ</a>
+  <header class="site-header">
+    <div class="mast">
+      <a class="site-brand" href="index.html" aria-label="歴史する トップへ"><img src="header-brand.png" alt="歴史する" width="382" height="95"></a>
+      <nav class="site-nav" aria-label="主要ページ">
+        <a href="learn/" data-nav="manabu"><img src="header-manabu.png" alt="学ぶ"></a>
+        <a href="tou.html" data-nav="tou"><img src="header-toku.svg" alt="解く"></a>
+        <a href="kitaeru.html" data-nav="kitaeru" aria-current="page"><img src="header-kitaeru.png" alt="鍛える"></a>
+        <a href="miru.html" data-nav="miru"><img src="header-miru.png" alt="観る"></a>
+        <a href="shiraberu.html" data-nav="shiraberu"><img src="header-shiraberu.png" alt="調べる"></a>
+        <a href="meguru.html" data-nav="meguru"><img src="header-meguru.png" alt="巡る"></a>
+      </nav>
+      <button type="button" class="site-menu-button" aria-haspopup="dialog" aria-controls="siteDrawer" aria-expanded="false">目次<span aria-hidden="true"></span></button>
+    </div>
   </header>
-  <div class="catalogue-controls">
-    <div class="type-nav" role="group" aria-label="教材の種類">
-    <button type="button" data-mode="" aria-pressed="true">すべて</button>
-    <button type="button" data-mode="演習プリント" aria-pressed="false">演習プリント</button>
-    <button type="button" data-mode="過去問演習" aria-pressed="false">過去問演習</button>
-    <button type="button" data-mode="模試過去問" aria-pressed="false">模試過去問</button>
-  </div>
-    <details id="catalogue-filter" class="catalogue-filter">
-      <summary>絞り込む <span class="catalogue-filter-icon" aria-hidden="true">＋</span></summary>
-      <div id="catalogue-extra" class="catalogue-extra">
-        <div class="era-select"><label for="era">時代</label><select id="era"><option value="">すべての時代</option><optgroup label="原始・古代"><option>旧石器</option><option>縄文</option><option>弥生</option><option>古墳</option><option>飛鳥</option><option>奈良</option><option>平安</option></optgroup><optgroup label="中世"><option>鎌倉</option><option>南北朝</option><option>室町</option><option>戦国</option></optgroup><optgroup label="近世"><option>安土桃山</option><option>江戸</option><option>幕末</option></optgroup><optgroup label="近代"><option>明治</option><option>大正</option><option>昭和戦前</option></optgroup><optgroup label="現代"><option>戦後</option><option>平成</option><option>令和</option></optgroup></select></div>
-      </div>
-    </details>
-  </div>
-  <div class="catalogue-columns" aria-hidden="true"><span>番号</span><span>教材名</span><span>公開情報</span><span>開く</span></div>
-  <div id="print-list"></div><p id="data-status" class="data-status" role="status"></p><noscript>一覧を見るにはJavaScriptを有効にしてください。</noscript></section></main><footer><a href="#top">先頭へ ↑</a><details class="footer-art-credit"><summary>ヒーロー画像の出典</summary><p class="footer-art-credit-detail">背景資料：<a href="https://commons.wikimedia.org/wiki/File:Kyujutsu07.jpg" target="_blank" rel="noopener noreferrer">《男衾三郎絵詞》笠懸練習の場面（鎌倉時代）／東京国立博物館所蔵・Wikimedia Commons（パブリックドメイン）</a></p></details></footer></body></html>
+  <section class="cover" aria-labelledby="page-title">
+    <img class="cover-image" src="assets/obusuma.webp" alt="馬上の人物と的のそばに座る二人を描いた絵巻の一場面" fetchpriority="high">
+    <h1 id="page-title"><img src="assets/hero-title-kitaeru.svg" alt="鍛える" width="512" height="768"></h1>
+    <div class="cover-caption">
+      <div class="cover-jump"><a href="#practice-options">演習を選ぶ</a></div>
+      <button class="see-art" type="button" aria-haspopup="dialog" aria-controls="plate" aria-label="男衾三郎絵詞　笠懸の場面の全体と出典を見る">男衾三郎絵詞　笠懸の場面<span aria-hidden="true"></span></button>
+    </div>
+  </section>
+  <dialog id="plate" aria-label="図版と出典">
+    <form method="dialog"><button class="close" aria-label="図版を閉じる" autofocus>閉じる</button></form>
+    <figure>
+      <img src="assets/obusuma.webp" alt="馬上の人物と的のそばに座る二人を描いた絵巻の一場面" loading="lazy">
+      <figcaption><h2>男衾三郎絵詞　笠懸の場面</h2><a href="https://commons.wikimedia.org/wiki/File:Kyujutsu07.jpg" target="_blank" rel="noopener noreferrer">東京国立博物館所蔵　鎌倉時代　／　Wikimedia Commons</a></figcaption>
+    </figure>
+  </dialog>
+<main class="sheet">
+    <section class="practice-menu" id="practice-options" aria-label="演習の種類">
+      <a href="#materials" data-choose="演習プリント">
+        <img src="kitaeru-section1.jpg" alt="" loading="lazy">
+        <span>演習プリント</span>
+      </a>
+      <a href="#materials" data-choose="過去問演習">
+        <img src="kitaeru-section2.jpg" alt="" loading="lazy">
+        <span>過去問演習</span>
+      </a>
+      <a href="#materials" data-choose="模試過去問">
+        <img src="kitaeru-section3.jpg" alt="" loading="lazy">
+        <span>模試過去問</span>
+      </a>
+    </section>
+    <section id="materials" aria-labelledby="catalogue-title">
+      <header class="section-title"><h2 id="catalogue-title">教材一覧</h2><span id="count" aria-live="polite"></span></header>
+      <div id="modes" class="tabline" role="group" aria-label="演習の種類"></div>
+      <details class="filter-panel" id="catalogue-filter">
+        <summary>絞り込み・並べ替え</summary>
+        <div class="filter-content">
+          <label class="select-era">時代<select id="era"><option value="">すべて</option></select></label>
+        </div>
+      </details>
+      <div id="print-list"></div>
+      <p class="data-status" id="data-status" role="status"></p>
+      <noscript>教材一覧を表示するには、JavaScriptを有効にしてください。</noscript>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="foot-inner">
+      <a class="site-brand" href="index.html" aria-label="歴史する トップへ"><img src="header-brand.png" alt="歴史する" width="382" height="95"></a>
+      <nav aria-label="ページ下部"><a href="index.html#gates">授業の目次</a><a href="index.html#emaki">時代別索引</a><button type="button" data-open-art>図版と出典</button></nav>
+      <a class="to-top" href="#top">先頭へ</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,1 +1,54 @@
-(()=>{let category=new URLSearchParams(location.search).get('category')||'';const cats=['','史料・公文書','画像・文化財','文献','地図','横断検索','調べ方'];if(!cats.includes(category))category='';const q=document.querySelector('#query'),list=document.querySelector('#resource-list');document.querySelector('#categories').innerHTML=cats.map(c=>`<button type="button" data-category="${c}" aria-pressed="${c===category}"><span>${c||'すべて'}</span><span>${String(RESOURCES.filter(r=>!c||r.category===c).length).padStart(2,'0')}</span></button>`).join('');q.value=new URLSearchParams(location.search).get('q')||'';const mark=document.querySelector('.catalog-mark b');if(mark)mark.textContent='01–'+String(RESOURCES.length).padStart(2,'0');const normalize=s=>s.normalize('NFKC').toLowerCase();function render(){if(location.protocol!=='file:'){const u=new URL(location.href);for(const[k,v]of Object.entries({category,q:q.value.trim()}))v?u.searchParams.set(k,v):u.searchParams.delete(k);history.replaceState(null,'',u);}let words=normalize(q.value.trim()).split(/\s+/).filter(Boolean);let rows=RESOURCES.filter(r=>(!category||r.category===category)&&words.every(w=>normalize([r.title,r.provider,r.category,r.description,r.keywords].join(' ')).includes(w)));document.querySelector('#result-count').innerHTML=`<strong>${String(rows.length).padStart(2,'0')}</strong> 件 / 全 ${RESOURCES.length} 件`;list.innerHTML=rows.length?rows.map(r=>`<article class="resource"><div><a class="title" href="${r.url}" target="_blank" rel="noopener">${r.title}</a><p class="provider">${r.provider}</p></div><div><span class="tag">${r.category}</span><p class="description">${r.description}</p></div><a class="visit" href="${r.url}" target="_blank" rel="noopener" aria-label="${r.title}を別のタブで開く">↗</a></article>`).join(''):'<div class="empty"><p>該当する資料がありません。<br>別の言葉や資料の種類でお試しください。</p></div>';}document.querySelector('#categories').addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;category=b.dataset.category;document.querySelectorAll('[data-category]').forEach(x=>x.setAttribute('aria-pressed',x===b));render();});q.addEventListener('input',render);document.querySelector('#search-form').addEventListener('submit',e=>{e.preventDefault();render()});document.querySelector('#reset').addEventListener('click',()=>{q.value='';category='';document.querySelectorAll('[data-category]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.category===''));render();q.focus()});render()})();
+(() => {
+  const terms = new URLSearchParams(location.search);
+  const categories = ['', '史料・公文書', '画像・文化財', '文献', '地図', '横断検索', '調べ方'];
+  let category = categories.includes(terms.get('category')) ? terms.get('category') : '';
+  const query = document.querySelector('#query');
+  const reset = document.querySelector('#reset');
+  const nav = document.querySelector('#categories');
+  const results = document.querySelector('#resource-list');
+  const normalize = text => text.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0)-96));
+  query.value = terms.get('q') || '';
+  nav.innerHTML = categories.map(c => `<button type="button" data-category="${c}">${c || 'すべて'}</button>`).join('');
+  function render() {
+    nav.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.category === category));
+    const words = normalize(query.value.trim()).split(/\s+/).filter(Boolean);
+    const matches = RESOURCES.filter(r =>
+      (!category || r.category === category) && words.every(w =>
+        normalize([r.title,r.category,r.description,r.provider,r.keywords].join(' ')).includes(w)
+      )
+    );
+    if (location.protocol !== 'file:') {
+      const u = new URL(location.href);
+      for (const [key,value] of Object.entries({category,q:query.value.trim()})) {
+        if (value) u.searchParams.set(key,value);
+        else u.searchParams.delete(key);
+      }
+      history.replaceState(null,'',u);
+    }
+    reset.hidden = !words.length && !category;
+    document.querySelector('#result-count').textContent = (category || '資料サイト') + '　' + matches.length + '件';
+    results.innerHTML = matches.length ? matches.map(r => `
+      <article>
+        <a class="resource" href="${r.url}" target="_blank" rel="noopener noreferrer">
+          <div><h3>${r.title}</h3><p class="fine">${r.provider}</p></div>
+          <p>${r.description}</p>
+          <i class="external" aria-hidden="true"></i>
+        </a>
+      </article>`).join('') : '<p class="no-results">一致する資料サイトがありません。</p>';
+  }
+  nav.addEventListener('click', event => {
+    const b = event.target.closest('button');
+    if (b) {category = b.dataset.category; render();}
+  });
+  document.querySelector('#search-form').addEventListener('submit', e => {
+    e.preventDefault(); render();
+    document.querySelector('.results-meta').scrollIntoView({block:'nearest'});
+  });
+  query.addEventListener('input', render);
+  reset.addEventListener('click', () => {
+    query.value = category = '';
+    render();
+    query.focus({preventScroll:true});
+  });
+  render();
+})();
