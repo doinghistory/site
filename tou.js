@@ -26,11 +26,33 @@
     const selected = periods.value;
     periods.replaceChildren(new Option('すべて',''), ...[...new Set(entries.map(r=>r.era))].map(e=>new Option(e,e)));
     periods.value = selected;
-    const links = entries.filter(r=>!periods.value || r.era===periods.value).map(r=>{
-      const a=document.createElement('a'); a.href=r.url; a.target='_blank'; a.rel='noopener noreferrer';
-      a.textContent=r.title.slice(prefix.length).trim(); return a;
-    });
-    dialog.querySelector('.pages').replaceChildren(...(links.length ? links : ['掲載準備中']));
+    const shelves = [];
+    let shelf, row, previousEra;
+    for (const entry of entries) {
+      if (periods.value && periods.value !== entry.era) continue;
+      if (entry.era !== previousEra || !shelf) {
+        shelf = document.createElement('section');
+        const heading = document.createElement('h3');
+        heading.textContent = entry.era || '通史';
+        row = document.createElement('div');
+        row.className = 'shelf-row';
+        shelf.append(heading, row);
+        shelves.push(shelf);
+        previousEra = entry.era;
+      }
+      const link = document.createElement('a');
+      link.href = entry.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      const title = entry.title.slice(prefix.length).trim();
+      const number = title.match(/^\d+/)?.[0] || '';
+      const label = document.createElement('span');
+      label.textContent = number;
+      link.append(label, document.createTextNode(title.slice(number.length).trim()));
+      row.append(link);
+    }
+    dialog.dataset.series = current;
+    dialog.querySelector('.pages').replaceChildren(...(shelves.length ? shelves : ['掲載準備中']));
   }
   periods.onchange=drawPages;
   dialog.querySelector('button').onclick=()=>dialog.close();

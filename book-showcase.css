@@ -46,3 +46,11 @@
 .pages{margin-top:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 30px}.pages a{padding:12px 0;border-top:1px solid #dedbd2;font-family:var(--serif)}.pages a:hover{text-decoration:underline}
 @media(max-width:740px){.pages{grid-template-columns:1fr}.volume[data-position="3"]{left:78%}.book-switch{margin-top:22px}}
 @media(prefers-reduced-motion:no-preference){#workbook[open]{transform-origin:left center;animation:open-volume .45s ease-out}@keyframes open-volume{from{transform:perspective(1600px) rotateY(-25deg) scale(.86);clip-path:inset(0 35% 0 0)}to{transform:none;clip-path:inset(0)}}}
+#workbook .pages{display:block}
+.pages section{margin:28px 0}
+.pages h3{font-size:17px;margin:0 0 10px}
+.shelf-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px 4px;padding:0 3px 5px;border-bottom:5px solid #927a5b;box-shadow:0 5px 6px -6px #322517}
+#workbook .shelf-row a{border:1px solid #c8c6b9;border-left:5px solid #305154;background:#faf9f5;box-shadow:2px 2px 1px #dad7ce;display:flex;align-items:center;gap:12px;padding:12px;line-height:1.5;min-height:54px}
+#workbook[data-series="3"] .shelf-row a{border-left-color:#71473c}
+.shelf-row span{font:16px Georgia,serif;color:#6e5836}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){#workbook .shelf-row a:hover{transform:translateY(-3px)}}
