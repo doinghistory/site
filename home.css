@@ -56,10 +56,10 @@
 .era-head { gap: 16px; margin-bottom: clamp(30px,3vw,52px) }
 .era-head h2 { margin-right: auto; font: 500 clamp(28px,3.15vw,52px)/1.45 var(--book); letter-spacing: .13em }
 .era-head button { display: grid; place-items: center; width: 56px; height: 48px; color: #403427 }
-.era-head button::after { width: 38px; margin: 0 0 6px }
+.era-head button[data-direction]::after { width: 38px; margin: 0 0 6px }
 .era-head button[data-direction="-1"] { transform: scaleX(-1) }
 .era-head button:disabled { opacity: .24 }
-.era-head button:hover:enabled::after { translate: 4px }
+.era-head button[data-direction]:hover:enabled::after { translate: 4px }
 #eras-strip {
   display: flex; padding: 4px var(--edge) 12px;
   overflow-x: auto; scroll-padding-inline: var(--edge); scroll-snap-type: x mandatory;
@@ -115,7 +115,7 @@
 @media(max-width: 760px) {
   .era-head { gap: 6px; margin-bottom: 20px }
   .era-head button { width: 44px }
-  .era-head button::after { width: 29px; height: 7px }
+  .era-head button[data-direction]::after { width: 29px; height: 7px }
   .era { flex-basis: min(57vw,250px) }
   .era img { height: clamp(136px,40vw,182px); margin-bottom: 21px }
   .years { font-size: 13px }
@@ -313,4 +313,62 @@
       to { opacity: 1; translate: 0 0 }
     }
   }
+}
+
+/* 題字と作品名は動かさず、図版だけをゆっくり寄せる。 */
+.page-index .cover .cover-image[data-scene] {
+  animation: none;
+  pointer-events: none;
+}
+.page-index .cover-image[data-scene="1"] {
+  filter: sepia(.1) brightness(.58);
+  object-position: 48% 45%;
+}
+.page-index .cover-image[data-scene="2"] {
+  filter: saturate(.86) brightness(.68);
+  object-position: 45% center;
+}
+#scenes {
+  position: absolute; left: 50%; translate: -50% 0;
+  display: flex; align-items: center; color: var(--ivory);
+}
+#scenes button, .era-head .play-toggle {
+  display: grid; place-items: center; width: 44px; height: 44px;
+}
+.era-head .play-toggle::after { content: none }
+.play-toggle::before {
+  content: ""; width: 10px; height: 13px;
+  border-inline: 2px solid currentColor;
+}
+.play-toggle.stopped::before {
+  width: 0; height: 0;
+  border: solid transparent; border-width: 7px 0 7px 11px;
+  border-left-color: currentColor; margin-left: 3px;
+}
+#scenes .play-toggle { order: 1 }
+#scenes .scene-key::before {
+  content: ""; height: 1px; width: 80%; background: #fff8;
+}
+#scenes .scene-key[aria-current]::before { background: #ebcb8c; height: 2px }
+#scenes button:is(:focus-visible,:hover) { color: #ebcb8c }
+#scenes .scene-key:hover::before { background: var(--ivory) }
+@media(max-width:760px) {
+  #scenes { bottom: calc(100% + 5px) }
+  .page-index .cover-caption { flex-direction: row; align-items: center }
+  .era-head { gap: 2px }
+  .era-head h2 { font-size: clamp(22px,6.9vw,28px); letter-spacing: .08em }
+}
+@media(max-width:359px) {
+  .era-head button, .era-head .play-toggle { width: 40px }
+  .era-head button[data-direction]::after { width: 23px }
+}
+@media(max-height:540px) and (max-width:760px) {
+  #scenes { bottom: auto }
+  #scenes .scene-key { display: none }
+}
+@media(max-width:420px) and (max-height:540px) {
+  #scenes { bottom: 100%; left: 22px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  #scenes .scene-key::before { transition: background-color .35s }
 }

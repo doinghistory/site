@@ -11,7 +11,7 @@
   <link rel="preload" as="image" href="assets/rekishi-suru-ink.webp">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500&amp;display=swap" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="home.css?v=20261213d">
+  <link rel="stylesheet" href="home.css?v=20261213e">
   <script defer src="art-viewer.js?v=20261213d"></script>
   <script defer src="site-header.js?v=20261213d"></script>
   <script defer src="site-config.js?v=20261213a"></script>
@@ -19,6 +19,7 @@
   <script defer src="miru-data.js?v=20261213a"></script>
   <script defer src="catalog.js?v=20261213a"></script>
   <script defer src="home.js?v=20261213d"></script>
+  <script defer src="home-motion.js?v=20261213e"></script>
 </head>
 <body class="page-index" data-root="" id="top">
   <a class="skip" href="#gates">授業の目次へ</a>
@@ -38,6 +39,16 @@
   </header>
   <section class="cover" aria-labelledby="page-title">
     <img class="cover-image" src="assets/top-inline-01.jpg" alt="奈良・中宮寺の菩薩半跏像。右手の指を頬に寄せている" fetchpriority="high">
+    <template id="cover-art">
+      <figure>
+        <img src="assets/rakuchu.webp" alt="金雲の合間に京の町と行き交う人々を描いた屏風">
+        <figcaption><h2>洛中洛外図屏風　左隻</h2><a href="https://commons.wikimedia.org/wiki/File:Rakuchu_rakugai_zu_byobu_(Fukuoka_City_Museum)L.jpg" target="_blank" rel="noopener noreferrer">伝 狩野孝信筆　福岡市博物館所蔵　／　Wikimedia Commons</a></figcaption>
+      </figure>
+      <figure>
+        <img src="assets/rurikoin.webp" alt="瑠璃光院の書院。庭の紅葉が机の天板に映る">
+        <figcaption><h2>京都　瑠璃光院</h2><a href="https://commons.wikimedia.org/wiki/File:Rurikoin-autumn-reflection-2019-Luka-Peternel.jpg" target="_blank" rel="noopener noreferrer">京都・瑠璃光院　撮影 Luka Peternel　／　Wikimedia Commons</a>　<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>（縮小・表示範囲を調整）</figcaption>
+      </figure>
+    </template>
     <div class="front-title">
       <h1 id="page-title"><img src="assets/rekishi-suru-ink.webp" width="800" height="1600" alt="歴史する" fetchpriority="high"></h1>
       <p class="eyebrow">高校日本史</p>
@@ -45,6 +56,9 @@
     </div>
     <div class="cover-caption">
       <div class="cover-jump"><a href="#emaki">時代をたどる</a></div>
+      <div id="scenes" role="group" aria-label="背景の切り替え" hidden>
+        <button class="play-toggle" type="button" aria-label="背景の動きを止める"></button>
+      </div>
       <button class="see-art" type="button" aria-haspopup="dialog" aria-controls="plate" aria-label="中宮寺　菩薩半跏像の全体と出典を見る">中宮寺　菩薩半跏像<span aria-hidden="true"></span></button>
     </div>
   </section>
@@ -60,6 +74,7 @@
       <div class="era-head">
         <h2 id="eras-title">時代をたどる</h2>
         <button type="button" data-direction="-1" aria-controls="eras-strip" aria-label="前の時代へ" disabled></button>
+        <button id="era-play" class="play-toggle" type="button" aria-controls="eras-strip" aria-label="年表の自動送りを止める" hidden></button>
         <button type="button" data-direction="1" aria-controls="eras-strip" aria-label="次の時代へ"></button>
       </div>
       <nav id="eras-strip" aria-label="時代別の教材" tabindex="0">
