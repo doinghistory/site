@@ -132,11 +132,53 @@
       `<button type="button" data-value="${escape(v)}" aria-pressed="${v === selected}">${escape(v || all)}</button>`
     ).join('');
   }
+  // 絞り込みを使わなくても、最初から全件を読める。
+  function filterPanel(clear) {
+    const toggle = document.querySelector('.filter-toggle');
+    const panel = document.querySelector('#catalogue-filter');
+    const reset = document.createElement('button');
+    reset.type = 'button';
+    reset.className = 'clear-active';
+    reset.textContent = 'すべて表示';
+    reset.hidden = true;
+    toggle.before(reset);
+    function open(show) {
+      panel.hidden = !show;
+      toggle.setAttribute('aria-expanded', String(show));
+      toggle.textContent = show ? '閉じる' : '絞り込み';
+    }
+    toggle.addEventListener('click', () => open(panel.hidden));
+    panel.addEventListener('keydown', event => {
+      if (event.key === 'Escape') { open(false); toggle.focus(); }
+    });
+    reset.addEventListener('click', () => {
+      clear();
+      open(false);
+      if (!toggle.hidden) toggle.focus({preventScroll:true});
+    });
+    return {
+      close: () => open(false),
+      update(available, active) {
+        reset.hidden = !active;
+        toggle.hidden = !available;
+        if (toggle.hidden) open(false);
+      }
+    };
+  }
   function eraFilter(initial, change) {
     let era = groupOf(initial) ? normalizeEra(initial) : '';
     const main = document.querySelector('#eras'), sub = document.querySelector('#era-detail');
+    let periods = [];
+    let lastRows;
     function update(value) {
       const group = groupOf(value);
+      if (periods.length && periods.length <= 6) {
+        const choices = value && !periods.includes(value) ? [value, ...periods] : periods;
+        tabs(main, choices, value, '全時代');
+        sub.hidden = true;
+        era = value;
+        return;
+      }
       if (!main.children.length) tabs(main, Object.keys(groups), group, '全時代');
       main.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === group));
       if (sub.dataset.group !== group) {
@@ -153,10 +195,25 @@
         const b = event.target.closest('button');
         if (!b) return;
         update(b.dataset.value || (box === sub ? groupOf(era) : ''));
+        if (!b.isConnected) main.querySelector('[aria-pressed=true]').focus({preventScroll:true});
         change(era);
       });
     }
-    return {get value(){return era;}, clear(){update('');}};
+    function populate(rows) {
+      if (rows === lastRows) {
+        main.parentElement.hidden = periods.length < 2 && !era;
+        return !main.parentElement.hidden;
+      }
+      lastRows = rows;
+      const present = new Set(rows.map(r => normalizeEra(r.era)).filter(groupOf));
+      periods = Object.entries(groups).flatMap(([name,items]) => [name, ...items]).filter(item => present.has(item));
+      main.replaceChildren();
+      delete sub.dataset.group;
+      update(era);
+      main.parentElement.hidden = periods.length < 2 && !era;
+      return !main.parentElement.hidden;
+    }
+    return {get value(){return era;}, clear(){update('');}, populate};
   }
   // 授業ごとのサムネイルがない場合は、時代を示す図版を使う。
   const illustrations = new Map(Object.entries({
@@ -187,5 +244,5 @@
         : '<span class="pending">準備中</span>'}</div>
     </article>`;
   }
-  window.Catalog = {periodArt, printRow, escape, safeUrl, normalizeEra, groups, matchesEra, forPage, movie, ordered, setParams, refresh, eraFilter, tabs};
+  window.Catalog = {periodArt, printRow, escape, safeUrl, normalizeEra, groups, matchesEra, forPage, movie, ordered, setParams, refresh, filterPanel, eraFilter, tabs};
 })();

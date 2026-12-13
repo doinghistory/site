@@ -11,14 +11,23 @@
   for (const [id,url] of [['yamakawa',apps.yamakawa],['jidai',apps.jidaiToNagare]]) {
     if (Catalog.safeUrl(url)) document.getElementById(id).href = url;
   }
+  function clear() { mode = ''; era.clear(); change(); }
+  const panel = Catalog.filterPanel(clear);
   tabs(picker,modes,mode);
   function render() {
-    picker.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === mode));
+    const byEra = era.populate(rows);
+    const formats = modes.filter(m => rows.some(r => r.kind.includes(m)));
+    picker.hidden = formats.length < 2 && !mode;
+    picker.querySelectorAll('button').forEach(b => {
+      b.hidden = Boolean(b.dataset.value && b.dataset.value !== mode && !formats.includes(b.dataset.value));
+      b.setAttribute('aria-pressed', b.dataset.value === mode);
+    });
+    panel.update(byEra || !picker.hidden, mode || era.value);
     const selected = ordered(rows.filter(r => (!mode || r.kind.includes(mode)) && matchesEra(r,era.value)));
     document.querySelector('#count').textContent = selected.length ? selected.length+'件' : '';
     list.innerHTML = selected.map(Catalog.printRow).join('');
     if (!selected.length) {
-      list.innerHTML = `<div class="empty"><p>${escape([era.value,mode || 'プリント'].filter(Boolean).join('の'))}はまだ掲載されていません。</p>${mode || era.value ? '<button type="button">プリントをすべて見る</button>' : ''}<a href="#apps-title">演習アプリへ</a></div>`;
+      list.innerHTML = `<div class="empty"><p>${escape([era.value,mode || 'プリント'].filter(Boolean).join('の'))}はまだ掲載されていません。</p><a href="#apps-title">演習アプリへ</a></div>`;
     }
   }
   function change() {
@@ -28,9 +37,6 @@
   picker.addEventListener('click', e => {
     const b = e.target.closest('button');
     if (b) {mode=b.dataset.value; change();}
-  });
-  list.addEventListener('click', e => {
-    if (e.target.closest('button')) {mode=''; era.clear(); change();}
   });
   render();
   Catalog.refresh(data => {rows=forPage(data,'解く'); render();});

@@ -97,7 +97,7 @@
   position: absolute; bottom: 3svh; right: clamp(18px,3.4vw,64px); padding: 12px 0; text-shadow: 0 0 5px #000;
 }
 .poem .next-mark:hover { text-decoration: underline; text-underline-offset: .4em }
-.gateway { min-height: max(550px,88svh); justify-content: flex-end }
+.gateway { min-height: max(420px,68svh); justify-content: flex-end }
 .gateway::before { background: linear-gradient(270deg,#100d09df 0%,#100d099e 30%,#100d092e 58%,transparent 85%) }
 .gate-content {
   padding: 52px clamp(28px,7vw,120px); display: flex; flex-direction: column;
@@ -107,19 +107,12 @@
   height: clamp(96px,12vw,145px); width: auto;
   filter: brightness(0) invert(1) drop-shadow(0 2px 3px #0009) drop-shadow(0 8px 26px #0007);
 }
-.gate-content h2 a { display: block }
-.gate-content nav { display: flex; flex-direction: row-reverse; align-items: start }
-.gate-content nav a {
-  writing-mode: vertical-rl; font-size: clamp(15px,1.68vw,17px); line-height: 1.1; letter-spacing: .18em;
-  min-width: 44px; text-align: start; padding: 10px 0; display: flex; align-items: center;
-}
-.gate-content nav a:is(:hover,:focus-visible) { color: #ebcf90; text-decoration: underline; text-underline-offset: .34em }
 .gate-target {
   min-width: 192px; display: flex; align-items: center; justify-content: center; gap: 33px;
   padding: 12px 0; font-weight: 500; font-size: 15px; letter-spacing: .16em; border-bottom: 1px solid #f2ebdb90;
 }
 .gate-target::after { width: 38px; height: 7px }
-.gate-target:hover { border-color: currentColor; color: #f4d49b }
+.gate-content:hover .gate-target { border-color: currentColor; color: #f4d49b }
 
 @media(max-aspect-ratio: 6/5) {
   .front-title { left: 69%; gap: 3vw }
@@ -138,11 +131,10 @@
   }
   .front-title .lead { font-size: clamp(13px,3.65vw,16px); gap: 1.13em; letter-spacing: .14em }
   .poem .next-mark { font-size: 12px }
-  .gateway { min-height: max(460px,76svh); justify-content: center }
+  .gateway { min-height: max(330px,56svh); justify-content: center }
   .gateway::before { background: linear-gradient(0deg,#100d09bd,#100d0985 50%,#100d0960) }
   .gate-content { gap: 15px; padding-inline: 14px }
   .gate-content h2 img { height: clamp(82px,21.5vw,116px) }
-  .gate-content nav a { letter-spacing: .14em }
   .gate-target { min-width: 200px; padding-block: 13px }
   .toku .backdrop { object-position: 51% center }
   .toku .gate-content { margin-left: 32%; padding-inline: 0 }
@@ -177,7 +169,6 @@
   .gateway { min-height: 394px }
   .gate-content { gap: 10px; padding-block: 26px }
   .gate-content h2 img { height: 84px }
-  .gate-content nav a { font-size: 14px }
   .gate-target { padding: 10px 0 }
 }
 
@@ -236,13 +227,12 @@
       from { transform: translateY(-2.5%) scale(1.055) }
       to { transform: translateY(2.5%) scale(1.055) }
     }
-    .gate-content h2, .gate-content nav, .gate-content .gate-target {
+    .gate-content h2, .gate-content .gate-target {
       animation: gate-arrival var(--ease-paper) both; animation-timeline: --scene;
       animation-range: entry 4% entry 37%;
     }
-    .gate-content nav { animation-range: entry 15% entry 48% }
     .gate-content .gate-target { animation-range: entry 28% entry 58% }
-    .gate-content:focus-within > * { animation: none }
+    .gate-content:focus > * { animation: none }
     @keyframes gate-arrival {
       from { opacity: .42; translate: 0 14px }
       to { opacity: 1; translate: 0 0 }

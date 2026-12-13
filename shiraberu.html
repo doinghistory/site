@@ -10,14 +10,14 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500&amp;display=swap" media="print" onload="this.media='all'">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="common.css?v=20261213h">
-  <link rel="stylesheet" href="reading.css?v=20261213h">
+  <link rel="stylesheet" href="reading.css?v=20261213i">
   <script defer src="art-viewer.js?v=20261213d"></script>
   <script defer src="site-header.js?v=20261213h"></script>
   <script defer src="shiraberu-data.js?v=20261213a"></script>
-  <script defer src="shiraberu.js?v=20261213a"></script>
+  <script defer src="shiraberu.js?v=20261213i"></script>
 </head>
 <body class="page-shiraberu" data-root="" id="top">
-  <a class="skip" href="#content">資料を探すへ</a>
+  <a class="skip" href="#content">資料一覧へ</a>
   <header class="site-header">
     <div class="mast">
       <a class="site-brand" href="index.html" aria-label="歴史する トップへ"><img src="header-brand.png" alt="歴史する" width="382" height="95"></a>
@@ -52,13 +52,11 @@
       <h2>資料を探す</h2>
       <form id="search-form" role="search">
         <label class="visually-hidden" for="query">資料サイトを絞り込む</label>
-        <input id="query" type="search" placeholder="サイト名やキーワード" autocomplete="off">
-        <button type="submit">検索</button>
+        <input id="query" type="search" placeholder="資料名・キーワードで検索" autocomplete="off">
       </form>
     </header>
     <div class="database">
       <aside>
-        <div id="categories" role="group" aria-label="資料の種類"></div>
         <figure class="map-note">
           <a href="https://dl.ndl.go.jp/pid/1286636" target="_blank" rel="noopener noreferrer">
             <img src="assets/ino-90.webp" loading="lazy" alt="伊能図の武蔵周辺">
@@ -67,7 +65,7 @@
         </figure>
       </aside>
       <section aria-label="資料サイト">
-        <div class="results-meta"><p id="result-count" role="status"></p><button id="reset" type="button" hidden>すべて表示</button></div>
+        <div class="results-meta" hidden><p id="result-count" role="status"></p><button id="reset" type="button">すべて表示</button></div>
         <div id="resource-list"></div>
         <noscript>資料一覧を表示するには、JavaScriptを有効にしてください。</noscript>
       </section>

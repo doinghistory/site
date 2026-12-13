@@ -6,17 +6,17 @@
 
   window.MaterialsUI = function ({list, modes, video = false, render}) {
     const params = new URLSearchParams(location.search);
-    const panel = document.querySelector('#catalogue-filter');
+    const panel = Catalog.filterPanel(clearAll);
     const modeNav = document.querySelector('#modes');
-    const content = panel.querySelector('.filter-content');
+    const content = document.querySelector('.filter-content');
     content.insertAdjacentHTML('beforeend', `
       <label class="query-field">キーワード<input type="search" id="material-query" autocomplete="off"></label>
       <label>並び順<select id="material-sort"><option value="">授業順</option><option value="new">新しい順</option><option value="title">名称順</option></select></label>
-      <label class="ready-toggle" ${video ? 'hidden' : ''}><input type="checkbox" id="material-ready">公開済みのみ</label>
-      <button class="clear-materials" type="button">条件をクリア</button>`);
+      <label class="ready-toggle" ${video ? 'hidden' : ''}><input type="checkbox" id="material-ready">公開済みのみ</label>`);
     const input = content.querySelector('#material-query');
     const select = content.querySelector('#material-sort');
     const checkbox = content.querySelector('#material-ready');
+    if (!video) input.placeholder = '例　地図・図解問題 明治';
     input.value = params.get('q') || '';
     select.value = ['new','title'].includes(params.get('sort')) ? params.get('sort') : '';
     checkbox.checked = !video && params.get('ready') === '1';
@@ -26,11 +26,6 @@
     pager.className = 'pager';
     pager.setAttribute('aria-label','ページ送り');
     list.after(pager);
-    const reset = document.createElement('button');
-    reset.type = 'button';
-    reset.textContent = '絞り込みを解除';
-    panel.after(reset);
-    reset.className = 'clear-active';
     const era = video ? Catalog.eraFilter(params.get('era'), change) : document.querySelector('#era');
     if (!video) {
       for (const [name,periods] of Object.entries(Catalog.groups)) {
@@ -44,8 +39,7 @@
       era.addEventListener('change', change);
     }
     const active = () => Boolean(era.value || input.value.trim() || checkbox.checked || select.value);
-    if (active()) panel.open = true;
-    Catalog.tabs(modeNav,modes,mode);
+    if (modeNav) Catalog.tabs(modeNav,modes,mode);
     function change() {
       page = 1;
       Catalog.setParams({mode,era:era.value,q:input.value.trim(),sort:select.value,ready:checkbox.checked ? '1' : ''});
@@ -62,12 +56,10 @@
       clearFilters();
       change();
     }
-    content.querySelector('.clear-materials').addEventListener('click', clearAll);
-    reset.addEventListener('click', () => {clearFilters(); change(); panel.querySelector('summary').focus({preventScroll:true});});
     input.addEventListener('input', change);
     select.addEventListener('change', change);
     checkbox.addEventListener('change', change);
-    modeNav.addEventListener('click', e => {
+    modeNav?.addEventListener('click', e => {
       const button = e.target.closest('[data-value]');
       if (button) {mode = button.dataset.value; change();}
     });
@@ -75,7 +67,7 @@
       link.addEventListener('click', () => {
         clearFilters();
         mode = link.dataset.choose;
-        panel.open = false;
+        panel.close();
         change();
       });
     });
@@ -88,9 +80,6 @@
       list.focus({preventScroll:true});
       list.scrollIntoView({behavior:'instant'});
     });
-    list.addEventListener('click', e => {
-      if (e.target.closest('button[data-clear]')) clearAll();
-    });
     function show(data, type, row) {
       const terms = normalize(input.value.trim()).split(/\s+/).filter(Boolean);
       const rows = data.filter(r => (!mode || type(r) === mode) && Catalog.matchesEra(r,era.value)
@@ -101,12 +90,21 @@
       else if (select.value === 'title') rows.sort((a,b) => a.title.localeCompare(b.title,'ja',{numeric:true}));
       else rows.sort((a,b) => Number(!a.url)-Number(!b.url) || (a.order ?? 9999)-(b.order ?? 9999)
         || (video ? 0 : a.title.localeCompare(b.title,'ja',{numeric:true})));
-      modeNav.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === mode));
+      if (video) {
+        era.populate(data);
+        modeNav.hidden = !mode && new Set(data.map(type)).size < 2;
+      } else {
+        const choices = new Set(data.map(type));
+        document.querySelector('.practice-menu').hidden = choices.size < 2;
+        document.querySelector('#catalogue-title').textContent = mode || '演習教材';
+        document.querySelectorAll('[data-choose]').forEach(a => {a.hidden = !choices.has(a.dataset.choose);});
+      }
+      modeNav?.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === mode));
       document.querySelectorAll('[data-choose]').forEach(a => {
         if (a.dataset.choose === mode) a.setAttribute('aria-current','true');
         else a.removeAttribute('aria-current');
       });
-      reset.hidden = !active();
+      panel.update(data.length > 1 || active(), mode || active());
       const pages = Math.max(1, Math.ceil(rows.length/20));
       page = Math.min(page,pages);
       const start = (page-1)*20;
@@ -116,11 +114,11 @@
       pager.innerHTML = `<button type="button" data-step="-1" ${page===1?'disabled':''}>前へ</button>
         <span>${page} / ${pages}</span><button type="button" data-step="1" ${page===pages?'disabled':''}>次へ</button>`;
       if (rows.length) {
-        list.innerHTML = rows.slice(start,start+20).map(r => row(r)).join('');
+        list.innerHTML = rows.slice(start,start+20).map((r,i,items) => row(r,start+i,items[i-1])).join('');
       } else {
         const text = active() ? 'この条件に合う'+(video?'動画':'教材')+'はありません。'
           : (mode || (video?'動画':'教材'))+'はまだ掲載されていません。';
-        list.innerHTML = `<div class="empty"><p>${text}</p>${mode || active() ? '<button type="button" data-clear>すべて表示</button>' : ''}</div>`;
+        list.innerHTML = `<div class="empty"><p>${text}</p></div>`;
       }
     }
     return {show};

@@ -11,13 +11,13 @@
   <link rel="preload" as="image" href="assets/rekishi-suru-ink.webp">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500&amp;display=swap" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="home.css?v=20261213h">
+  <link rel="stylesheet" href="home.css?v=20261213i">
   <script defer src="art-viewer.js?v=20261213d"></script>
   <script defer src="site-header.js?v=20261213h"></script>
   <script defer src="site-config.js?v=20261213a"></script>
   <script defer src="materials-data.js?v=20261213a"></script>
   <script defer src="miru-data.js?v=20261213a"></script>
-  <script defer src="catalog.js?v=20261213h"></script>
+  <script defer src="catalog.js?v=20261213i"></script>
   <script defer src="home.js?v=20261213f"></script>
   <script defer src="home-motion.js?v=20261213h"></script>
 </head>
@@ -83,75 +83,45 @@
     <div id="gates" role="region" aria-label="授業の目次">
       <section class="gateway manabu" aria-labelledby="gate-manabu">
         <img class="backdrop" src="assets/top-inline-17.jpg" loading="lazy" alt="">
-        <div class="gate-content">
-          <h2 id="gate-manabu"><a href="learn/"><img src="header-manabu.png" alt="学ぶ"></a></h2>
-          <nav aria-label="学ぶの項目">
-            <a href="learn/?kind=授業プリント#catalog">授業プリント</a>
-            <a href="learn/?kind=スライド#catalog">授業スライド</a>
-            <a href="learn/?kind=演習プリント#catalog">演習プリント</a>
-          </nav>
-          <a class="gate-target" href="learn/#catalog">授業の教材へ</a>
-        </div>
+        <a class="gate-content" href="learn/#catalog">
+          <h2 id="gate-manabu"><img src="header-manabu.png" alt="学ぶ"></h2>
+          <span class="gate-target">授業の教材へ</span>
+        </a>
       </section>
       <section class="gateway toku" aria-labelledby="gate-toku">
         <img class="backdrop" src="assets/top-inline-19.jpg" loading="lazy" alt="">
-        <div class="gate-content">
-          <h2 id="gate-toku"><a href="tou.html"><img src="header-toku.svg" alt="解く"></a></h2>
-          <nav aria-label="解くの項目">
-            <a href="tou.html#apps-title">一問一答</a>
-            <a href="tou.html?mode=一文論述#prints">一文論述</a>
-            <a href="tou.html?mode=年代整序#prints">年代整序</a>
-          </nav>
-          <a class="gate-target" href="tou.html#apps-title">演習アプリへ</a>
-        </div>
+        <a class="gate-content" href="tou.html#apps-title">
+          <h2 id="gate-toku"><img src="header-toku.svg" alt="解く"></h2>
+          <span class="gate-target">アプリとプリント</span>
+        </a>
       </section>
       <section class="gateway kitaeru" aria-labelledby="gate-kitaeru">
         <img class="backdrop" src="assets/top-inline-21.jpg" loading="lazy" alt="">
-        <div class="gate-content">
-          <h2 id="gate-kitaeru"><a href="kitaeru.html"><img src="header-kitaeru.png" alt="鍛える"></a></h2>
-          <nav aria-label="鍛えるの項目">
-            <a href="kitaeru.html?mode=演習プリント#materials">演習プリント</a>
-            <a href="kitaeru.html?mode=過去問演習#materials">過去問演習</a>
-            <a href="kitaeru.html?mode=模試過去問#materials">模試過去問</a>
-          </nav>
-          <a class="gate-target" href="kitaeru.html#practice-options">演習を選ぶ</a>
-        </div>
+        <a class="gate-content" href="kitaeru.html#practice-options">
+          <h2 id="gate-kitaeru"><img src="header-kitaeru.png" alt="鍛える"></h2>
+          <span class="gate-target">演習教材へ</span>
+        </a>
       </section>
       <section class="gateway miru" aria-labelledby="gate-miru">
         <img class="backdrop" src="assets/top-inline-23.jpg" loading="lazy" alt="">
-        <div class="gate-content">
-          <h2 id="gate-miru"><a href="miru.html"><img src="header-miru.png" alt="観る"></a></h2>
-          <nav aria-label="観るの項目">
-            <a href="miru.html?mode=授業動画#materials">授業動画</a>
-            <a href="miru.html?mode=おすすめ動画#materials">おすすめ動画</a>
-          </nav>
-          <a class="gate-target" href="miru.html#materials">動画一覧へ</a>
-        </div>
+        <a class="gate-content" href="miru.html#materials">
+          <h2 id="gate-miru"><img src="header-miru.png" alt="観る"></h2>
+          <span class="gate-target">動画一覧へ</span>
+        </a>
       </section>
       <section class="gateway shiraberu" aria-labelledby="gate-shiraberu">
         <img class="backdrop" src="assets/top-inline-25.jpg" loading="lazy" alt="">
-        <div class="gate-content">
-          <h2 id="gate-shiraberu"><a href="shiraberu.html"><img src="header-shiraberu.png" alt="調べる"></a></h2>
-          <nav aria-label="調べるの項目">
-            <a href="shiraberu.html?category=史料・公文書#content">史料・公文書</a>
-            <a href="shiraberu.html?category=画像・文化財#content">画像・文化財</a>
-            <a href="shiraberu.html?category=文献#content">文献</a>
-            <a href="shiraberu.html?category=地図#content">地図</a>
-          </nav>
-          <a class="gate-target" href="shiraberu.html#content">資料を探す</a>
-        </div>
+        <a class="gate-content" href="shiraberu.html#content">
+          <h2 id="gate-shiraberu"><img src="header-shiraberu.png" alt="調べる"></h2>
+          <span class="gate-target">資料を探す</span>
+        </a>
       </section>
       <section class="gateway meguru" aria-labelledby="gate-meguru">
         <img class="backdrop" src="assets/top-inline-27.jpg" loading="lazy" alt="">
-        <div class="gate-content">
-          <h2 id="gate-meguru"><a href="meguru.html"><img src="header-meguru.png" alt="巡る"></a></h2>
-          <nav aria-label="巡るの項目">
-            <a href="meguru.html#entry-walk">二年坂</a>
-            <a href="meguru.html#entry-class">空也上人</a>
-            <a href="meguru.html#entry-book">広重の夕立</a>
-          </nav>
-          <a class="gate-target" href="meguru.html#journal">読み物一覧へ</a>
-        </div>
+        <a class="gate-content" href="meguru.html#journal">
+          <h2 id="gate-meguru"><img src="header-meguru.png" alt="巡る"></h2>
+          <span class="gate-target">読み物一覧へ</span>
+        </a>
       </section>
     </div>
   </main>

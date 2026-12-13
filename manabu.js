@@ -9,6 +9,8 @@
   let kind = query.get('kind') === 'プリント' ? types[0] : query.get('kind');
   if (!types.includes(kind)) kind = '';
   const era = Catalog.eraFilter(query.get('era'), update);
+  function clear() { kind = ''; era.clear(); update(); }
+  const panel = Catalog.filterPanel(clear);
   options.add(new Option('全種類', ''));
   types.forEach(type => options.add(new Option(type, type)));
   function typeOf(row) {
@@ -18,6 +20,15 @@
     return row.kind || '資料';
   }
   function render() {
+    const byEra = era.populate(rows);
+    const present = new Set(rows.map(typeOf));
+    const commonType = present.size === 1 && !kind ? typeOf(rows[0]) : '';
+    document.querySelector('#title').textContent = commonType || '授業の教材';
+    for (const option of options.options) {
+      option.hidden = Boolean(option.value && option.value !== kind && !present.has(option.value));
+    }
+    options.parentElement.hidden = present.size < 2 && !kind;
+    panel.update(byEra || !options.parentElement.hidden, kind || era.value);
     options.value = kind;
     const selected = ordered(rows.filter(r => matchesEra(r, era.value) && (!kind || typeOf(r) === kind)));
     const groups = new Map();
@@ -27,18 +38,24 @@
       groups.get(id).push(row);
     }
     document.querySelector('#count').textContent = groups.size ? groups.size + '件' : '';
-    list.innerHTML = [...groups.values()].map(lessons => {
+    const lessonsByTitle = [...groups.values()];
+    // 同じ時代の図版が続くときは、授業番号を行頭にそろえる。
+    const compact = new Set(lessonsByTitle.map(([r]) => r.era)).size < groups.size;
+    list.innerHTML = lessonsByTitle.map(lessons => {
       const {title,era} = lessons[0];
       const number = title.match(/^([0-9０-９]+)[.．、\s]+(?=.)/);
+      const single = commonType && lessons.length === 1;
       const links = lessons.map(r => {
         const label = escape(typeOf(r));
-        return r.url ? `<a href="${escape(r.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escape(title)}　${label}">${label}<i class="external" aria-hidden="true"></i></a>`
-          : `<span class="pending">${label}　準備中</span>`;
+        return r.url ? `<a href="${escape(r.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escape(title)}　${label}">${single ? '' : label}<i class="external" aria-hidden="true"></i></a>`
+          : `<span class="pending">${single ? '' : label + '　'}準備中</span>`;
       }).join('');
-      return `<article class="lesson">
-        ${periodArt(lessons[0])}
+      const art = compact && !lessons[0].thumb ? '' : periodArt(lessons[0]);
+      const indexed = compact && !art && number;
+      return `<article class="lesson${single ? ' single' : ''}${indexed ? ' indexed' : ''}">
+        ${indexed ? `<span class="num">${escape(number[1])}</span>` : art}
         <div class="entry-text">
-          <div class="lesson-info"><span class="num">${number ? escape(number[1]) : ''}</span>
+          <div class="lesson-info"><span class="num">${number && !indexed ? escape(number[1]) : ''}</span>
             <span class="fine">${escape(era)}</span></div>
           <h3>${escape(number ? title.slice(number[0].length) : title)}</h3>
         </div>
@@ -49,16 +66,13 @@
     const label = [era.value,kind || '教材'].filter(Boolean).join('の');
     const related = era.value && films.filter(f => matchesEra(f, era.value)).length;
     const videoLink = related ? `<a href="../miru.html?era=${encodeURIComponent(era.value)}#materials">${escape(era.value)}の動画を見る（${related}本）</a>` : '';
-    list.innerHTML = `<div class="empty"><p>${escape(label)}はまだ掲載されていません。</p>${videoLink}${kind || era.value ? '<button type="button">教材をすべて見る</button>' : ''}</div>`;
+    list.innerHTML = `<div class="empty"><p>${escape(label)}はまだ掲載されていません。</p>${videoLink}</div>`;
   }
   function update() {
     setParams({kind, era:era.value});
     render();
   }
   options.addEventListener('change', () => { kind = options.value; update(); });
-  list.addEventListener('click', e => {
-    if (e.target.closest('button')) { kind = ''; era.clear(); update(); }
-  });
   render();
   Catalog.refresh(data => {
     rows = forPage(data,'学ぶ');

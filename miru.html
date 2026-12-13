@@ -10,14 +10,14 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500&amp;display=swap" media="print" onload="this.media='all'">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="common.css?v=20261213h">
-  <link rel="stylesheet" href="materials.css?v=20261213h">
+  <link rel="stylesheet" href="materials.css?v=20261213i">
   <script defer src="art-viewer.js?v=20261213d"></script>
   <script defer src="site-header.js?v=20261213h"></script>
   <script defer src="site-config.js?v=20261213a"></script>
   <script defer src="miru-data.js?v=20261213a"></script>
-  <script defer src="catalog.js?v=20261213h"></script>
-  <script defer src="materials-ui.js?v=20261213a"></script>
-  <script defer src="miru.js?v=20261213h"></script>
+  <script defer src="catalog.js?v=20261213i"></script>
+  <script defer src="materials-ui.js?v=20261213i"></script>
+  <script defer src="miru.js?v=20261213i"></script>
 </head>
 <body class="page-miru" data-root="" id="top">
   <a class="skip" href="#films">授業動画・おすすめ動画へ</a>
@@ -39,7 +39,7 @@
     <img class="cover-image" src="assets/rakuchu.webp" alt="金雲の合間に京の町と行き交う人々を描いた屏風" fetchpriority="high">
     <h1 id="page-title"><img src="assets/hero-title-miru.svg" alt="観る" width="512" height="768"></h1>
     <div class="cover-caption">
-      <div class="cover-jump"><a href="#films">授業動画</a><a href="#materials">動画一覧</a></div>
+      <div class="cover-jump"><a href="#materials">動画一覧</a></div>
       <button class="see-art" type="button" aria-haspopup="dialog" aria-controls="plate" aria-label="洛中洛外図屏風　左隻の全体と出典を見る">洛中洛外図屏風　左隻<span aria-hidden="true"></span></button>
     </div>
   </section>
@@ -51,26 +51,20 @@
     </figure>
   </dialog>
 <main class="sheet" id="films">
-    <section class="featured" aria-label="授業動画">
-      <div id="filmstrip"></div>
-      <div class="film-controls">
-        <button id="previous" aria-label="前の動画">前の動画</button>
-        <span id="slide-count" aria-live="polite"></span>
-        <button id="next" aria-label="次の動画">次の動画</button>
-      </div>
-    </section>
     <section class="video-library" id="materials" aria-labelledby="film-title">
-      <header class="section-title"><h2 id="film-title">動画一覧</h2><span id="count" aria-live="polite"></span></header>
-      <div class="tabline" id="modes" role="group" aria-label="動画の種類"></div>
-      <details class="filter-panel" id="catalogue-filter">
-        <summary>時代・キーワードで探す</summary>
-        <div class="filter-content">
-      <div class="period-filter">
-        <div class="tabline" id="eras" role="group" aria-label="時代"></div>
-        <div class="subline" id="era-detail" role="group" aria-label="時代の内訳" hidden></div>
-      </div>
+      <header class="section-title">
+        <h2 id="film-title">動画一覧</h2>
+        <span id="count" class="visually-hidden" aria-live="polite"></span>
+        <button type="button" class="filter-toggle" aria-expanded="false" aria-controls="catalogue-filter" hidden>絞り込み</button>
+      </header>
+      <div id="catalogue-filter" class="filter-panel" hidden>
+        <div class="tabline" id="modes" role="group" aria-label="動画の種類"></div>
+        <div class="period-filter">
+          <div class="tabline" id="eras" role="group" aria-label="時代"></div>
+          <div class="subline" id="era-detail" role="group" aria-label="時代の内訳" hidden></div>
         </div>
-      </details>
+        <div class="filter-content"></div>
+      </div>
       <div id="video-list"></div>
       <p class="data-status" id="data-status" role="status"></p>
       <noscript>教材一覧を表示するには、JavaScriptを有効にしてください。</noscript>

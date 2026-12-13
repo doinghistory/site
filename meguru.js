@@ -2,15 +2,11 @@
   'use strict';
   const journal = document.querySelector('#journal');
   const reader = document.querySelector('#reader');
-  const nav = document.querySelector('#journal-filters');
   const list = document.querySelector('#journal-list');
   const cover = document.querySelector('.cover');
   const skip = document.querySelector('.skip');
-  const categories = ['', ...new Set(ENTRIES.map(e => e.category))];
-  nav.innerHTML = categories.map(c => `<button type="button" data-filter="${c}">${c || 'すべて'}</button>`).join('');
-  function show(category = '') {
-    nav.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed',b.dataset.filter===category));
-    list.innerHTML = ENTRIES.filter(e => !category || e.category === category).map(e => `
+  function show() {
+    list.innerHTML = ENTRIES.map(e => `
       <a class="story story-${e.id}" href="#entry-${e.id}">
         <img loading="lazy" src="${e.image}" alt="${e.alt}">
         <div>
@@ -57,10 +53,6 @@
     window.scrollTo({top:0,behavior:'instant'});
     reader.focus({preventScroll:true});
   }
-  nav.addEventListener('click', e => {
-    const button = e.target.closest('button');
-    if (button) show(button.dataset.filter);
-  });
   // Keep the article URL intact when moving focus within the same article.
   for (const link of [skip, document.querySelector('.to-top')]) {
     link.addEventListener('click', event => {

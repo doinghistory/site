@@ -10,17 +10,17 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500&amp;display=swap" media="print" onload="this.media='all'">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="common.css?v=20261213h">
-  <link rel="stylesheet" href="materials.css?v=20261213h">
+  <link rel="stylesheet" href="materials.css?v=20261213i">
   <script defer src="art-viewer.js?v=20261213d"></script>
   <script defer src="site-header.js?v=20261213h"></script>
   <script defer src="site-config.js?v=20261213a"></script>
   <script defer src="kitaeru-data.js?v=20261213a"></script>
-  <script defer src="catalog.js?v=20261213h"></script>
-  <script defer src="materials-ui.js?v=20261213a"></script>
-  <script defer src="kitaeru.js?v=20261213a"></script>
+  <script defer src="catalog.js?v=20261213i"></script>
+  <script defer src="materials-ui.js?v=20261213i"></script>
+  <script defer src="kitaeru.js?v=20261213i"></script>
 </head>
 <body class="page-kitaeru" data-root="" id="top">
-  <a class="skip" href="#practice-options">演習を選ぶへ</a>
+  <a class="skip" href="#practice-options">演習教材へ</a>
   <header class="site-header">
     <div class="mast">
       <a class="site-brand" href="index.html" aria-label="歴史する トップへ"><img src="header-brand.png" alt="歴史する" width="382" height="95"></a>
@@ -39,7 +39,7 @@
     <img class="cover-image" src="assets/obusuma.webp" alt="馬上の人物と的のそばに座る二人を描いた絵巻の一場面" fetchpriority="high">
     <h1 id="page-title"><img src="assets/hero-title-kitaeru.svg" alt="鍛える" width="512" height="768"></h1>
     <div class="cover-caption">
-      <div class="cover-jump"><a href="#practice-options">演習を選ぶ</a><a href="#materials">教材一覧</a></div>
+      <div class="cover-jump"><a href="#practice-options">演習教材</a></div>
       <button class="see-art" type="button" aria-haspopup="dialog" aria-controls="plate" aria-label="男衾三郎絵詞　笠懸の場面の全体と出典を見る">男衾三郎絵詞　笠懸の場面<span aria-hidden="true"></span></button>
     </div>
   </section>
@@ -50,8 +50,8 @@
       <figcaption><h2>男衾三郎絵詞　笠懸の場面</h2><a href="https://commons.wikimedia.org/wiki/File:Kyujutsu07.jpg" target="_blank" rel="noopener noreferrer">東京国立博物館所蔵　鎌倉時代　／　Wikimedia Commons</a></figcaption>
     </figure>
   </dialog>
-<main class="sheet">
-    <section class="practice-menu" id="practice-options" aria-label="演習の種類">
+<main class="sheet" id="practice-options">
+    <section class="practice-menu" hidden aria-label="演習の種類">
       <a href="#materials" data-choose="演習プリント">
         <img src="kitaeru-section1.jpg" alt="" loading="lazy">
         <span>演習プリント</span>
@@ -66,14 +66,14 @@
       </a>
     </section>
     <section id="materials" aria-labelledby="catalogue-title">
-      <header class="section-title"><h2 id="catalogue-title">教材一覧</h2><span id="count" aria-live="polite"></span></header>
-      <div id="modes" class="tabline" role="group" aria-label="演習の種類"></div>
-      <details class="filter-panel" id="catalogue-filter">
-        <summary>絞り込み・並べ替え</summary>
-        <div class="filter-content">
-          <label class="select-era">時代<select id="era"><option value="">すべて</option></select></label>
-        </div>
-      </details>
+      <header class="section-title">
+        <h2 id="catalogue-title">教材一覧</h2>
+        <span id="count" class="visually-hidden" aria-live="polite"></span>
+        <button type="button" class="filter-toggle" aria-expanded="false" aria-controls="catalogue-filter" hidden>絞り込み</button>
+      </header>
+      <div id="catalogue-filter" class="filter-panel" hidden>
+        <div class="filter-content"><label class="select-era">時代<select id="era"><option value="">すべて</option></select></label></div>
+      </div>
       <div id="print-list"></div>
       <p class="data-status" id="data-status" role="status"></p>
       <noscript>教材一覧を表示するには、JavaScriptを有効にしてください。</noscript>

@@ -4,14 +4,7 @@
 #search-form { display: flex; align-items: stretch; justify-self: end; width: min(100%,510px); border-bottom: 1px solid var(--ink) }
 #query { min-width: 0; flex: 1; min-height: 48px; padding: 10px 0; border: 0; background: transparent; font-size: 16px }
 #query::placeholder { font-size: 14px; color: var(--sub) }
-#search-form button { letter-spacing: .11em; padding: 9px 4px 9px 18px; font-size: 14px }
-#search-form button:hover { color: var(--red) }
-#search-form button:focus-visible { outline-color: var(--ink) }
-.database { align-items: start; margin-top: 36px }
-#categories { display: grid }
-#categories button { position: relative; padding: 11px 0; text-align: left; letter-spacing: .04em; font-size: 15px }
-#categories button:hover, #categories button[aria-pressed=true], #reset:hover { color: var(--red) }
-#categories button[aria-pressed=true]::after { content: ""; height: 1px; width: 1.5em; background: currentColor; position: absolute; top: 50%; right: 7px }
+.database { align-items: start; margin-top: 22px; border-top: 1px solid var(--line) }
 .results-meta { font-size: 14px; display: flex; align-items: center; justify-content: space-between; min-height: 51px; border-bottom: 1px solid var(--line) }
 #reset { text-decoration: underline; text-underline-offset: .28em; padding: 7px 0 }
 .resource {
@@ -23,16 +16,11 @@
 .resource .fine { color: #73592f; letter-spacing: .045em }
 .resource > p { font-size: 14px; line-height: 1.95 }
 .resource:hover h3, .map-note a:hover { color: var(--red); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .32em }
-.map-note { margin-top: 46px; font-size: 13px }
+.map-note { margin-top: 32px; font-size: 13px }
 .map-note img { width: 100%; margin-bottom: 12px }
 .map-note .external { margin: 0 0 3px 8px; zoom: .83 }
 .no-results { color: var(--sub); padding: 32px 0; font-size: 15px }
 /* 読み物 */
-.journal-header, #journal-filters { display: flex; align-items: center; gap: 16px 30px; flex-wrap: wrap }
-.journal-header { justify-content: space-between; padding-bottom: 22px; border-bottom: 0 }
-#journal-filters button { position: relative; min-height: 44px; font-size: 14px }
-#journal-filters button[aria-pressed=true], #journal-filters button:hover { color: var(--red) }
-#journal-filters button[aria-pressed=true]::after { content: ""; position: absolute; inset: auto 0 1px; border-bottom: 1px solid }
 #journal-list { padding-top: 42px; display: grid; grid-template-columns: 1.34fr 1fr; gap: 48px 6% }
 .story { display: grid; grid-template-columns: 40% 1fr; gap: 7%; align-items: center; align-self: start }
 .story img { width: 100%; height: clamp(165px,18vw,240px); object-fit: cover }
@@ -76,17 +64,12 @@
   .research-top, .database { display: block }
   .research-top { border: 0; padding-bottom: 0 }
   #search-form { width: 100%; margin-top: 22px }
-  .database { margin-top: 14px }
-  #categories { display: flex; flex-wrap: wrap; gap: 0 20px; padding: 0 0 13px; border-bottom: 1px solid var(--ink) }
-  #categories button { min-height: 44px; padding: 7px 0; border: 0; font-size: 14px }
-  #categories button[aria-pressed=true]::after { width: 100%; left: 0; top: auto; bottom: 4px }
+  .database { margin-top: 0; border-top: none }
   .map-note { display: none }
   .results-meta { font-size: 13px; color: var(--sub) }
   .resource { gap: 10px 16px; padding-block: 26px }
   .resource h3 { font-size: 21px }
   .resource .fine { font-size: 12px }
-  .journal-header { display: block; padding-bottom: 4px }
-  #journal-filters { margin-top: 12px; gap: 0 21px }
   #journal-list { display: block; padding-top: 24px }
   .story, .story:only-child, .story:first-child { display: block }
   .story:not(:first-child) { margin-top: 44px }
@@ -104,14 +87,9 @@
   .reader-end a:last-child { gap: 6px }
   .prose > p:not(.source-note) { line-height: 2 }
 }
-@media(max-width:360px) {
-  #journal-filters { gap: 0 14px }
-  #journal-filters button { font-size: 13px }
-}
 
 /* 史料と読み物の索引 */
 #search-form:focus-within { border-color: var(--red) }
-#search-form:focus-within button { background: #79331e }
 .resource:focus-visible h3, .story:focus-visible h3 { color: var(--red) }
 .resource .external { color: #755e31 }
 .story-kind { color: #73592f; letter-spacing: .14em }
