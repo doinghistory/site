@@ -11,6 +11,28 @@
   for (const [id,url] of [['yamakawa',apps.yamakawa],['jidai',apps.jidaiToNagare]]) {
     if (Catalog.safeUrl(url)) document.getElementById(id).href = url;
   }
+  const titles = ['一問一答','時代と流れ'];
+  const publishers = ['山川出版社','文英堂'];
+  const volumes = [...document.querySelectorAll('.volume')];
+  const switches = [...document.querySelectorAll('[data-book]')];
+  function selectBook(index) {
+    volumes.forEach((book,i) => book.classList.toggle('active', i === index));
+    switches.forEach((button,i) => button.setAttribute('aria-pressed',String(i === index)));
+    document.querySelector('#apps-title').textContent = titles[index];
+    document.querySelector('#book-publisher').textContent = publishers[index];
+    document.querySelector('#book-open').href = volumes[index].href;
+  }
+  switches.forEach((button,index) => button.addEventListener('click', () => selectBook(index)));
+  volumes.forEach((book,index) => book.addEventListener('click',event => {
+    if (!book.classList.contains('active')) {event.preventDefault();selectBook(index);}
+  }));
+  document.querySelector('#choices').addEventListener('keydown',event => {
+    if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    const index = switches[0].getAttribute('aria-pressed') === 'true' ? 1 : 0;
+    selectBook(index);switches[index].focus();
+  });
+  selectBook(0);
   function clear() { mode = ''; era.clear(); change(); }
   const panel = Catalog.filterPanel(clear);
   tabs(picker,modes,mode);
