@@ -10,6 +10,7 @@
   }
   const series = /^(10分間テスト|地図・図解問題)([0-9０-９]+)\s+(.+)$/;
   function item(r, index, previous) {
+    if (r.sources) return OfficialSources.entry(r,previous);
     const match = r.title.match(series);
     if (!match || !r.url) return Catalog.printRow(r);
     const [,name,number,title] = match;
@@ -23,8 +24,20 @@
     </article>`;
   }
   function render() {
-    catalog.show(rows,type,item);
+    if(typeof OfficialSources==='undefined') return catalog.show(rows,type,item);
+    OfficialSources.remember(list);
+    catalog.show([...rows,...OfficialSources.rows],type,item);
   }
   render();
+  if (typeof OfficialSources!=='undefined') OfficialSources.connect().then(active=>{
+    if(!active) return;
+    const id = OfficialSources.focus?.id || OfficialSources.rows[0].sources[0].id;
+    const paper = document.getElementById('paper-'+id);
+    if(!paper) return;
+    paper.closest('details').open=true;
+    render();
+    requestAnimationFrame(()=>document.getElementById('paper-'+id)?.scrollIntoView({block:'start'}));
+  });
   Catalog.refresh(data => {rows=Catalog.forPage(data,'鍛える'); render();});
 })();
+
