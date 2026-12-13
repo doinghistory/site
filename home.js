@@ -4,6 +4,15 @@
   const publicLinks = document.querySelector('#available');
   const strip = document.querySelector('#eras-strip');
   const arrows = document.querySelectorAll('[data-direction]');
+  const index = document.querySelector('#era-index');
+  function revealIndex() {
+    if (location.hash === '#era-index') index.open = true;
+  }
+  revealIndex();
+  window.addEventListener('hashchange', revealIndex);
+  document.querySelectorAll('a[href$="#era-index"]').forEach(a => {
+    a.addEventListener('click', () => { index.open = true; });
+  });
   function updateArrows() {
     arrows[0].disabled = strip.scrollLeft <= 1;
     arrows[1].disabled = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 1;

@@ -7,13 +7,21 @@
   const art = document.querySelector('#plate');
   const menu = document.createElement('dialog');
   const entries = [
-    ['manabu', '学ぶ', '授業プリント・スライド', 'catalog'],
-    ['tou', '解く', '演習アプリ・一問一答', 'apps-title'],
-    ['kitaeru', '鍛える', '演習プリント・過去問', 'practice-options'],
-    ['miru', '観る', '授業動画・おすすめ動画', 'materials'],
-    ['shiraberu', '調べる', '史料・文献・地図', 'content'],
-    ['meguru', '巡る', '読み物', 'journal']
-  ];
+    ['manabu', '学ぶ', '授業プリント・スライド', 'catalog', 17],
+    ['tou', '解く', '演習アプリ・一問一答', 'apps-title', 19],
+    ['kitaeru', '鍛える', '演習プリント・過去問', 'practice-options', 21],
+    ['miru', '観る', '授業動画・おすすめ動画', 'materials', 23],
+    ['shiraberu', '調べる', '史料・文献・地図', 'content', 25],
+    ['meguru', '巡る', '読み物', 'journal', 27]
+  ].map(([id, label, text, anchor, image]) => {
+    const link = document.querySelector(`[data-nav="${id}"]`);
+    return {
+      id, label, text, url:link.href, shortcut:link.href + '#' + anchor,
+      picture:root + 'assets/top-inline-' + image + '.jpg',
+      active:link.hasAttribute('aria-current')
+    };
+  });
+  const current = entries.findIndex(item => item.active);
   menu.id = 'siteDrawer';
   menu.setAttribute('aria-labelledby', 'menu-title');
   menu.innerHTML = `
@@ -22,20 +30,44 @@
       <form method="dialog"><button class="close" aria-label="目次を閉じる" autofocus>閉じる</button></form>
     </div>
     <nav aria-label="目次">
-      ${entries.map(([id, label, text, anchor]) => {
-        const link = document.querySelector(`[data-nav="${id}"]`);
-        const current = link.hasAttribute('aria-current') ? ' aria-current="page"' : '';
-        return `<div class="menu-row">
-          <a href="${link.href}"${current}>${label}</a>
-          <a href="${link.href}#${anchor}">${text}</a>
-        </div>`;
-      }).join('')}
+      ${entries.map(item => `
+        <div class="menu-row" data-page="${item.id}">
+          <a href="${item.url}"${item.active ? ' aria-current="page"' : ''}>
+            <img src="${item.picture}" alt="" loading="lazy">${item.label}
+          </a>
+          <a href="${item.shortcut}">${item.text}</a>
+        </div>`).join('')}
     </nav>
-    <div class="menu-end"><a href="${root}index.html">トップページ</a><a href="${root}index.html#emaki">時代別索引</a></div>`;
+    <div class="menu-end"><a href="${root}index.html">トップページ</a><a href="${root}index.html#era-index">時代別索引</a></div>`;
+  const rows = menu.querySelectorAll('.menu-row');
+  function selectImage(row) {
+    rows.forEach(item => item.classList.toggle('selected',item === row));
+  }
+  rows.forEach(row => {
+    row.addEventListener('pointerenter',() => selectImage(row));
+    row.addEventListener('focusin',() => selectImage(row));
+  });
+
+  const footer = document.querySelector('.site-footer');
+  const next = entries[(current + 1) % entries.length];
+  if (current !== -1) {
+    footer.insertAdjacentHTML('afterbegin', `
+      <a class="next-section" href="${next.shortcut}">
+        <img src="${next.picture}" loading="lazy" alt="">
+        <div><span>${next.label}</span>${next.text}<i aria-hidden="true"></i></div>
+      </a>`);
+  }
+  footer.querySelector('.foot-inner').insertAdjacentHTML('beforebegin', `
+    <nav class="foot-index" aria-label="授業の目次">
+      ${entries.map(item => `<a href="${item.shortcut}"${item.active ? ' aria-current="page"' : ''}>${item.label}</a>`).join('')}
+    </nav>`);
+
   header.after(menu);
   opener.addEventListener('click', () => {
     opener.setAttribute('aria-expanded', 'true');
+    selectImage(rows[Math.max(current,0)]);
     menu.showModal();
+    menu.scrollTop = 0;
   });
   menu.addEventListener('close', () => opener.setAttribute('aria-expanded', 'false'));
   document.querySelectorAll('.see-art, [data-open-art]').forEach(button => {

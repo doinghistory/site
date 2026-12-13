@@ -1,5 +1,5 @@
 /* 縦組の扉 */
-.page-index { --book: "Shippori Mincho B1", var(--serif); --ivory: #f4eddb }
+.page-index { --book: var(--serif); --ivory: #f4eddb }
 .page-index .site-header { background: rgba(10,10,9,.8); backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px) }
 .page-index .site-header.solid { background: var(--dark) }
 .page-index .cover { min-height: 460px; color: var(--ivory) }
@@ -15,7 +15,7 @@
 }
 .front-title {
   position: absolute; display: flex; flex-direction: row-reverse; align-items: flex-start;
-  top: calc(50% + var(--head) * .31); left: 65.2%; transform: translate(-50%,-50%);
+  top: calc(50% + var(--head) * .31); left: 66.5%; transform: translate(-50%,-50%);
   gap: clamp(22px, 2.85vw, 54px); font-family: var(--book);
 }
 .page-index .front-title h1 { position: static; transform: none; flex: none; animation: appear 1.25s ease-out both }
@@ -24,10 +24,11 @@
   filter: invert(1) sepia(.2) brightness(.98);
 }
 .front-title .eyebrow {
-  writing-mode: vertical-rl; white-space: nowrap; font: 400 10px/1 var(--sans);
+  writing-mode: vertical-rl; white-space: nowrap; font: 500 14px/1.3 var(--book);
   color: #d2bb89; letter-spacing: .52em; word-spacing: .48em; margin: 8px 0 0 3px;
   animation: appear 1.1s .24s ease-out both;
 }
+.front-title .eyebrow::after { content: ""; display: inline-block; width: 1px; height: 70px; background: #c5a46e; margin-top: 20px; vertical-align: middle }
 .front-title .lead, .poem p {
   display: flex; flex-flow: row-reverse nowrap; align-items: start;
   flex: none; color: var(--ivory); font-family: var(--book); font-weight: 500;
@@ -42,76 +43,97 @@
 .lead rt { font-size: .5em; letter-spacing: 0 }
 .lead em { color: #e2c37e; font-style: normal }
 @keyframes appear { from { opacity: 0 } to { opacity: 1 } }
-.page-index .cover-caption {
-  left: 0; right: 0; display: flex; align-items: center; justify-content: center; bottom: max(13px,2.6svh);
+@media(max-width:660px) {
+  .page-index .cover-caption { flex-direction: row; align-items: center; gap: 6px }
+  .page-index .cover-jump { width: auto; padding: 0; border: 0 }
+  .page-index .cover-jump a { font-size: 13px }
+  .page-index .see-art { font-size: 11px; letter-spacing: .01em; gap: 8px }
 }
-.page-index .cover-jump { width: auto; border: none; padding: 0 }
-.page-index .cover-jump a { width: 50px; min-height: 50px; justify-content: center; overflow: hidden }
-.page-index .cover-jump a::before {
-  display: block; width: 1px; height: 43px; background: currentColor;
-  animation: cue 2.6s infinite ease-in-out;
+@media(max-width:360px) {
+  .page-index .cover-jump a { gap: 6px; letter-spacing: 0 }
+  .page-index .see-art { font-size: 10.5px }
 }
-@keyframes cue { 0% { clip-path: inset(0 0 100%) } 45% { clip-path: inset(0) } 90%,100% { clip-path: inset(100% 0 0) } }
-.page-index .see-art {
-  position: absolute; right: clamp(18px,3.4vw,64px); color: #e9e0cb; font-size: 12px; gap: 12px; padding: 0;
-}
-
 /* 時代をたどる */
-.emaki { padding: clamp(36px,4vw,65px) 0 clamp(44px,5vw,78px); background: #f7f8f5 }
-.era-head { display: flex; align-items: center; justify-content: center; gap: clamp(22px,4vw,60px); margin-bottom: 26px }
-.era-head h2 { font: 500 clamp(23px,2.4vw,34px)/1.45 var(--book); letter-spacing: .16em; padding-left: .16em }
-.era-head button { display: grid; place-content: center; width: 46px; height: 46px; color: #694c2a }
-.era-head button::before {
-  content: ""; display: block; width: 13px; height: 13px; border: solid currentColor;
-  border-width: 1px 1px 0 0; transform: rotate(45deg);
-}
-.era-head button[data-direction="-1"]::before { transform: rotate(-135deg) }
-.era-head button:disabled { opacity: .28 }
-.era-head button:hover:enabled { color: var(--red) }
+.emaki { --edge: max(5.5vw, (100vw - 1420px)/2); padding: clamp(42px,6.7vw,110px) 0 clamp(38px,5vw,84px); background: #f8f6ef }
+.era-head, .quick { margin-inline: var(--edge); display: flex; align-items: center }
+.era-head { gap: 16px; margin-bottom: clamp(30px,3vw,52px) }
+.era-head h2 { margin-right: auto; font: 500 clamp(28px,3.15vw,52px)/1.45 var(--book); letter-spacing: .13em }
+.era-head button { display: grid; place-items: center; width: 56px; height: 48px; color: #403427 }
+.era-head button::after { width: 38px; margin: 0 0 6px }
+.era-head button[data-direction="-1"] { transform: scaleX(-1) }
+.era-head button:disabled { opacity: .24 }
+.era-head button:hover:enabled::after { translate: 4px }
 #eras-strip {
-  --edge: clamp(20px,2.3vw,40px);
-  display: flex; gap: 16px; padding: 6px var(--edge) 18px;
+  display: flex; padding: 4px var(--edge) 12px;
   overflow-x: auto; scroll-padding-inline: var(--edge); scroll-snap-type: x mandatory;
-  scrollbar-width: thin; scrollbar-color: #b9ac95 transparent;
+  scrollbar-width: thin; scrollbar-color: #aa97785e transparent;
 }
 @media(prefers-reduced-motion: no-preference) { #eras-strip { scroll-behavior: smooth } }
 #eras-strip:focus-visible { outline-offset: -3px }
 .era {
-  flex: 0 0 clamp(212px,15.7vw,258px); position: relative; scroll-snap-align: start;
-  display: grid; grid-template: auto auto auto / 1fr auto; align-items: baseline;
-  border: 1px solid #cbd2cb; background: #f7f8f5; padding-bottom: 14px;
+  flex: 0 0 clamp(234px,21.7vw,370px); position: relative; scroll-snap-align: start;
+  display: grid; grid-template-columns: 1fr auto; align-items: center; padding-bottom: 12px;
 }
-.era > img {
-  grid-column: 1/-1; width: 100%; aspect-ratio: 1.88; object-fit: cover; margin-bottom: 12px;
-  filter: grayscale(.14) sepia(.12) contrast(.97);
+.era img {
+  grid-column: 1/-1; width: 100%; height: clamp(155px,15vw,254px); object-fit: cover; margin-bottom: 26px;
+  border-right: 2px solid #f8f6ef; filter: saturate(.82); transition: filter .35s;
 }
+.era:hover img, .era:focus-within img { filter: saturate(1.12) }
 .era:nth-child(11) img { object-position: center 29% }
-.era .serial {
-  position: absolute; top: 9px; left: 13px; font: 400 11px/1.6 var(--sans);
-  letter-spacing: .17em; color: white; text-shadow: 0 0 4px #000, 0 1px 3px #000;
+.era > a {
+  grid-column: 1/-1; font: 500 clamp(21px,1.7vw,30px)/1.6 var(--book);
+  padding-top: 17px; border-top: 1px solid #bda77f; letter-spacing: .09em;
 }
-.era > a { font: 500 18px/1.65 var(--book); margin-left: 16px; grid-column: 1/-1; letter-spacing: .09em }
+.era > a::before { content: ""; display: block; width: 7px; height: 7px; background: #a18b5d; transform: translate(2px,-21px) rotate(45deg) }
 .era > a::after { position: absolute; inset: 0; content: "" }
-.era:has(:focus-visible), .era:hover { border-color: #8a7048 }
-.era a:hover, .era a:focus-visible { color: var(--red) }
-.years { color: var(--sub); margin-left: 16px; font-size: 12px; letter-spacing: .05em; font-variant-numeric: tabular-nums }
-.era-split { z-index: 1; font-size: 12px; padding-right: 8px; margin: -8px 0 }
-.era-split a { display: inline-block; padding: 8px 6px; text-decoration: underline; text-underline-offset: .33em }
-.quick { width: min(89%,900px); margin: 21px auto 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 8px 42px }
-#available, .periods { display: flex; flex-wrap: wrap; gap: 0 30px; align-items: baseline }
-#available a, .periods a, .quick summary { display: inline-block; padding: 10px 0; font-size: 14px }
-#available:empty { display: none }
-#available .external { margin-left: 6px; transform: scale(.8) }
+.era a:is(:hover,:focus-visible) { color: var(--red) }
+.era > a:is(:hover,:focus-visible)::before { background: var(--red) }
+.years { color: #615749; font: 400 15px/2 Georgia,var(--serif); letter-spacing: .06em }
+.era-split { z-index: 1; font-size: 13px; padding-right: 16px; margin: -8px 0 }
+.era-split a { display: inline-block; padding: 10px 7px; text-decoration: underline; text-underline-offset: .33em }
+.quick { margin-top: clamp(22px,3vw,45px); display: grid; grid-template-columns: 1fr; align-items: start }
+#available, .periods { display: flex; flex-wrap: wrap; gap: 0 36px; align-items: baseline }
+#available a, .periods a, .quick summary { display: inline-flex; align-items: center; min-height: 46px; font-size: 14px }
+#available a { letter-spacing: .04em; gap: 13px; max-width: 100%; overflow-wrap: anywhere }
+#available a::before { content: ""; flex: none; width: 13px; height: 17px; border: 1px solid #7b6133; background: repeating-linear-gradient(#7b6133 0 1px,transparent 1px 4px) center/7px 9px no-repeat }
+#available a[href^="miru"] { position: relative }
+#available a[href^="miru"]::before { width: 18px; height: 14px; background: none }
+#available a[href^="miru"]::after { content: ""; width: 0; height: 0; border-block: 4px solid transparent; border-left: 6px solid #7b6133; order: -1; margin-right: -26px; margin-left: 8px }
+#available .external { transform: scale(.8) }
 .quick a:hover, .quick summary:hover { color: var(--red); text-decoration: underline; text-underline-offset: .36em }
-.quick summary { cursor: pointer; list-style: none }
+.quick summary { cursor: pointer; list-style: none; gap: 19px }
 .quick summary::-webkit-details-marker { display: none }
-.quick summary::after { content: "＋"; margin-left: 8px }
-.quick details[open] { width: 100% }
-.quick details[open] summary { display: block; margin: 0 auto; width: max-content }
+.quick summary::after { content: "＋"; color: #7b6133; font-size: 17px }
+.quick details, #available { grid-area: 1/1 }
+.quick summary { display: flex; margin-left: auto; width: max-content }
 .quick details[open] summary::after { content: "−" }
-#era-links { margin-top: 16px; border-top: 1px solid var(--ink) }
+#available { position: relative; z-index: 1; margin-right: 145px }
+@media(min-width:761px) {
+  .quick details[open] { grid-area: 2/1; scroll-margin-top: 46px }
+  .quick details[open] summary { margin-top: -46px }
+}
+#era-links { margin-top: 18px; border-top: 1px solid var(--ink) }
 #era-links > div { display: grid; grid-template-columns: 9em 1fr; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--line) }
 #era-links > div > a { font: 500 19px/2 var(--book); letter-spacing: .09em }
+@media(max-width: 760px) {
+  .era-head { gap: 6px; margin-bottom: 20px }
+  .era-head button { width: 44px }
+  .era-head button::after { width: 29px; height: 7px }
+  .era { flex-basis: min(57vw,250px) }
+  .era img { height: clamp(136px,40vw,182px); margin-bottom: 21px }
+  .years { font-size: 13px }
+  .era-split { padding-right: 8px }
+  .era-split a { padding: 12px 4px; font-size: 12px }
+  .quick { display: flex; flex-direction: column; align-items: stretch; gap: 8px }
+  #available { margin: 0 }
+  #available { gap: 0 22px; justify-content: space-between }
+  #available a, .quick summary { font-size: 13px }
+  .quick summary { width: 100%; justify-content: space-between; border-block: 1px solid var(--line) }
+  #era-links { margin: 0; border: 0 }
+  #era-links > div { grid-template-columns: 1fr; padding: 13px 0 7px }
+  #era-links > div > a { font-size: 18px }
+  .periods { column-gap: 1.35em }
+}
 
 /* 空也上人と六つの入口 */
 .poem, .gateway {
@@ -149,11 +171,11 @@
 }
 .gate-content nav a:is(:hover,:focus-visible) { color: #ebcf90; text-decoration: underline; text-underline-offset: .34em }
 .gate-target {
-  min-width: 218px; display: flex; align-items: center; justify-content: center; gap: 20px;
-  padding: 15px 24px; font-weight: 500; font-size: 14px; letter-spacing: .16em; border: 1px solid #f2ebdb99;
+  min-width: 192px; display: flex; align-items: center; justify-content: center; gap: 33px;
+  padding: 12px 0; font-weight: 500; font-size: 15px; letter-spacing: .16em; border-bottom: 1px solid #f2ebdb90;
 }
-.gate-target::after { content: ""; display: block; width: 33px; height: 1px; background: currentColor }
-.gate-target:hover { border-color: currentColor; background: #fff1 }
+.gate-target::after { width: 38px; height: 7px }
+.gate-target:hover { border-color: currentColor; color: #f4d49b }
 
 @media(max-aspect-ratio: 6/5) {
   .front-title { left: 69%; gap: 3vw }
@@ -164,36 +186,23 @@
 @media(max-width: 760px), (max-aspect-ratio: 2/3) {
   .front-title { left: auto; right: 5vw; gap: 4.9vw; transform: translateY(-50%); top: 52% }
   .front-title .eyebrow { display: none }
-  .page-index .front-title h1 img { height: min(56svh,92vw,500px) }
-  .page-index .cover-image { object-position: 53% center; transform: none; animation: none }
+  .page-index .front-title h1 img { height: min(54svh,83vw,500px) }
+  .page-index .cover-image { object-position: 54% center; transform: none; animation: none }
   .page-index .cover::before {
     background: linear-gradient(90deg,#100d0b18,#140f0a63 40%,#140e0961 82%,#140e0922),
       linear-gradient(0deg,#0d0907b0,transparent 27%);
   }
   .front-title .lead { font-size: clamp(13px,3.65vw,16px); gap: 1.13em; letter-spacing: .14em }
-  .page-index .see-art { font-size: 11px; gap: 9px }
-  .page-index .see-art span { width: 13px; height: 13px }
-  .era-head { margin-bottom: 16px }
-  #eras-strip { gap: 12px }
-  .era { flex-basis: 190px }
-  .era > a { font-size: 17px; margin-left: 12px }
-  .years { margin-left: 12px; font-size: 11px }
-  .era-split a { padding-inline: 3px }
-  #available { gap: 0 18px; justify-content: center }
-  #available a, .quick summary { font-size: 13px }
-  .quick { margin-top: 13px; gap: 0 15px }
-  #era-links > div { grid-template-columns: 1fr; padding: 13px 0 7px }
-  #era-links > div > a { font-size: 18px }
-  .periods { column-gap: 1.35em }
   .poem .next-mark { font-size: 12px }
   .gateway { min-height: max(460px,76svh); justify-content: center }
   .gateway::before { background: linear-gradient(0deg,#100d09bd,#100d0985 50%,#100d0960) }
-  .gate-content { gap: 15px }
+  .gate-content { gap: 15px; padding-inline: 14px }
   .gate-content h2 img { height: clamp(82px,21.5vw,116px) }
   .gate-content nav a { letter-spacing: .14em }
   .gate-target { min-width: 200px; padding-block: 13px }
   .toku .backdrop { object-position: 51% center }
   .toku .gate-content { margin-left: 32%; padding-inline: 0 }
+  .toku .gate-target { min-width: 165px; gap: 12px; font-size: 14px }
   .toku::before { background: linear-gradient(270deg,#100d09ca,#100d0990 44%,#100d0915 82%) }
   .miru .backdrop { object-position: 35% center }
   .meguru .backdrop { object-position: 24% center }
@@ -219,12 +228,40 @@
   .front-title .eyebrow { display: none }
   .page-index .front-title h1 img { height: min(60svh,44vw) }
   .page-index .cover-caption { bottom: 3px }
-  .page-index .cover-jump a::before { height: 26px }
   .poem { min-height: 494px }
   .poem p { font-size: 14px }
   .gateway { min-height: 394px }
   .gate-content { gap: 10px; padding-block: 26px }
   .gate-content h2 img { height: 84px }
   .gate-content nav a { font-size: 14px }
-  .gate-target { padding: 10px 18px }
+  .gate-target { padding: 10px 0 }
+}
+
+/* 絵巻の各場面を、スクロール位置に応じて少しずつ見せる。 */
+@media(min-width: 961px) {
+  .gateway:is(.kitaeru,.shiraberu) { justify-content: flex-start }
+  .gateway:is(.kitaeru,.shiraberu)::before { transform: scaleX(-1) }
+  .gateway .gate-content { min-width: 43%; padding-inline: 4vw }
+  .gateway.miru .backdrop { object-position: center 37% }
+}
+@media(prefers-reduced-motion: no-preference) {
+  @supports(animation-timeline: view()) {
+    .gateway { view-timeline: --scene }
+    .gateway .backdrop {
+      animation: pass-by linear both; animation-timeline: --scene;
+      animation-range: entry 0% exit 100%;
+    }
+    .gate-content {
+      animation: show-title linear both; animation-timeline: --scene;
+      animation-range: entry 0% entry 48%;
+    }
+    @keyframes pass-by {
+      from { transform: translateY(-4%) scale(1.09) }
+      to { transform: translateY(4%) scale(1.09) }
+    }
+    @keyframes show-title {
+      from { opacity: .3; transform: translateY(26px) }
+      to { opacity: 1; transform: translateY(0) }
+    }
+  }
 }

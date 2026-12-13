@@ -167,3 +167,47 @@
   #eras { gap: 0 6px }
   .kinds button, .page-kitaeru #modes button { font-size: 12px }
 }
+
+/* 教材番号と配布先 */
+.lesson-info .fine { border-left: 1px solid var(--line); padding-left: 1.1em }
+.lesson-info { gap: 0 }
+.lesson-info .num:not(:empty) { min-width: 1.85em; padding-right: .45em; font-variant-numeric: lining-nums }
+.lesson-links a { background: var(--dark); color: var(--paper); padding-inline: 18px; border-bottom: 0; gap: 24px }
+.lesson-links .external { color: #dbc388 }
+.lesson-links a:only-child::after { content: ""; position: absolute; inset: 0 }
+.lesson:has(a:only-child:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px }
+.lesson-links a:focus-visible { outline-color: var(--red) }
+.lesson-links a:is(:hover,:focus-visible) { background: #79331e; color: white }
+.lesson:has(a:only-child:hover) h3, .empty a { color: var(--red) }
+#era-detail { background: #efede4; padding-inline: 1.15em }
+.practice-menu a[aria-current] { box-shadow: none }
+.practice-menu a[aria-current] span { font-weight: 600 }
+.film-lead .film-image > i { width: clamp(46px,5vw,65px); height: clamp(38px,4vw,52px); background: #101112ee }
+.film-lead .film-image > i::after { border-block-width: 7px; border-left-width: 11px }
+.film-lead:hover .film-image > i { background: var(--red) }
+.film-controls { justify-content: space-between; border-bottom: 1px solid var(--line); padding: 6px 0 }
+.film-controls button { display: flex; align-items: center; gap: 12px; min-height: 44px }
+.film-controls button::after {
+  content: ""; width: 27px; height: 7px; border: solid; border-width: 0 1px 1px 0;
+  transform: skewX(42deg); margin: 0 3px 5px 0;
+}
+.film-controls #previous::after { order: -1; transform: scaleX(-1) skewX(42deg); margin-inline: 3px 0 }
+@media(max-width:740px) {
+  .lesson-info .num:empty + .fine { padding: 0; border: none }
+  .lesson-links a { padding-inline: 14px; gap: 15px }
+  .lesson-links { row-gap: 8px }
+  .lesson-links:has(a) { margin-block: 8px 1px }
+  .film-controls { gap: 8px }
+  .film-controls button { font-size: 13px; gap: 8px }
+}
+@media(max-width:350px) {
+  .film-controls button::after { width: 16px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .film-image img, .lesson-links .external, .practice-menu img { transition: transform .5s, filter .4s }
+  .film-lead:hover img, .film-row:hover img { transform: scale(1.035) }
+  .lesson-links a:hover .external { transform: translate(2px,-2px) }
+  .practice-menu a:is(:hover,:focus-visible) img { filter: brightness(.85) }
+  .tabline [aria-pressed=true]::after, .subline [aria-pressed=true]::after { animation: underline-enter .24s ease-out }
+  @keyframes underline-enter { from { transform: scaleX(0) } }
+}

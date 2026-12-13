@@ -103,3 +103,23 @@
   #journal-filters { gap: 0 14px }
   #journal-filters button { font-size: 13px }
 }
+
+/* 史料と読み物の索引 */
+#search-form:focus-within { border-color: var(--red) }
+#search-form:focus-within button { background: #79331e }
+.resource:focus-visible h3, .story:focus-visible h3 { color: var(--red) }
+.resource .external { color: #755e31 }
+.story-kind { display: flex; align-items: center; gap: 14px }
+.story-kind::after { content: ""; border-top: 1px solid var(--brass); width: 34px }
+.story h3 { text-wrap: balance }
+.reader-heading h1 { line-height: 1.6 }
+.prose > p:not(.source-note) { line-break: strict; text-align: justify }
+@media(min-width:761px) and (min-height:680px) {
+  .database aside { position: sticky; top: calc(var(--head) + 32px) }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .resource .external, .story-kind::after, .story img { transition: transform .35s, width .35s, filter .35s }
+  .resource:is(:hover,:focus-visible) .external { transform: translate(3px,-3px) }
+  .story:is(:hover,:focus-visible) .story-kind::after { width: 64px }
+  .story:is(:hover,:focus-visible) img { filter: brightness(.88) }
+}

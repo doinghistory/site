@@ -5,6 +5,7 @@
   const options = document.querySelector('#kinds');
   const list = document.querySelector('#list');
   let rows = window.MATERIALS_SNAPSHOT;
+  let films = window.MIRU_SNAPSHOT || [];
   let kind = query.get('kind') === 'プリント' ? types[0] : query.get('kind');
   if (!types.includes(kind)) kind = '';
   const era = Catalog.eraFilter(query.get('era'), update);
@@ -42,7 +43,9 @@
     }).join('');
     if (groups.size) return;
     const label = [era.value,kind || '教材'].filter(Boolean).join('の');
-    list.innerHTML = `<div class="empty"><p>${escape(label)}はまだ掲載されていません。</p>${kind || era.value ? '<button type="button">教材をすべて見る</button>' : ''}</div>`;
+    const related = era.value && films.filter(f => matchesEra(f, era.value)).length;
+    const videoLink = related ? `<a href="../miru.html?era=${encodeURIComponent(era.value)}#materials">${escape(era.value)}の動画を見る（${related}本）</a>` : '';
+    list.innerHTML = `<div class="empty"><p>${escape(label)}はまだ掲載されていません。</p>${videoLink}${kind || era.value ? '<button type="button">教材をすべて見る</button>' : ''}</div>`;
   }
   function update() {
     setParams({kind, era:era.value});
@@ -56,5 +59,9 @@
     if (e.target.closest('button')) { kind = ''; era.clear(); update(); }
   });
   render();
-  Catalog.refresh(data => { rows = forPage(data,'学ぶ'); render(); });
+  Catalog.refresh(data => {
+    rows = forPage(data,'学ぶ');
+    films = forPage(data,'観る').map(Catalog.movie).filter(Boolean);
+    render();
+  });
 })();
