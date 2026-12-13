@@ -55,8 +55,7 @@
     header.classList.toggle('solid', !entry.isIntersecting);
   }, {rootMargin: '-70px 0px 0px'}).observe(cover);
 
-  // The brush lettering is also available as a local image while the typeface loads.
-  const title = document.querySelector('.main-title');
+  // Only the navigation uses the web font. The homepage title is a single local artwork.
   const script = document.createElement('script');
   script.src = 'https://use.typekit.net/iro6lgt.js';
   script.async = true;
@@ -70,7 +69,6 @@
     window.Typekit.load({async:true, active: () => {
       if (!Array.from(document.fonts).some(f => f.family.replace(/['"]/g,'') === 'kokuryu' && f.status === 'loaded')) return;
       document.documentElement.classList.add('has-brush');
-      title?.classList.add('typeset');
     }});
   };
   document.head.append(script);

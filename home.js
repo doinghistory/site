@@ -2,13 +2,35 @@
   const {groups, escape, forPage, movie, matchesEra, ordered} = Catalog;
   const links = document.querySelector('#era-links');
   const publicLinks = document.querySelector('#available');
+  const strip = document.querySelector('#eras-strip');
+  const arrows = document.querySelectorAll('[data-direction]');
+  function updateArrows() {
+    arrows[0].disabled = strip.scrollLeft <= 1;
+    arrows[1].disabled = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 1;
+  }
+  for (const button of arrows) {
+    button.addEventListener('click', () => {
+      const step = strip.children[1].offsetLeft - strip.children[0].offsetLeft;
+      const count = Math.max(1, Math.floor(strip.clientWidth / step) - 1);
+      strip.scrollBy({left: Number(button.dataset.direction) * count * step});
+    });
+  }
+  strip.addEventListener('scroll', updateArrows, {passive:true});
+  new ResizeObserver(updateArrows).observe(strip);
+  updateArrows();
   function render(materials, videos) {
     const movies = videos.map(movie).filter(Boolean);
     const ready = ordered(materials).filter(r => r.url);
-    function link(era) {
+    function targetFor(era) {
       const filmsOnly = !ready.some(r => matchesEra(r, era)) && movies.some(r => matchesEra(r, era));
       const target = filmsOnly ? 'miru.html' : 'learn/';
-      return `<a href="${target}?era=${era}#${filmsOnly ? 'materials' : 'catalog'}">${era}</a>`;
+      return `${target}?era=${era}#${filmsOnly ? 'materials' : 'catalog'}`;
+    }
+    const link = era => `<a href="${targetFor(era)}">${era}</a>`;
+    for (const a of strip.querySelectorAll('a')) {
+      const periods = (a.dataset.periods || a.dataset.period).split(' ');
+      const live = periods.find(era => ready.some(r => matchesEra(r,era)) || movies.some(r => matchesEra(r,era)));
+      a.href = targetFor(live || periods[0]);
     }
     links.innerHTML = Object.entries(groups).map(([name,periods]) =>
       `<div>${link(name)}<div class="periods">${periods.map(link).join('')}</div></div>`

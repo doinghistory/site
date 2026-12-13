@@ -7,14 +7,17 @@
   <meta name="robots" content="noindex,nofollow">
   <title>歴史する｜高校日本史</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="common.css?v=20261213a">
-  <link rel="stylesheet" href="home.css?v=20261213a">
-  <script defer src="site-header.js?v=20261213a"></script>
+  <link rel="stylesheet" href="common.css?v=20261213b">
+  <link rel="preload" as="image" href="assets/rekishi-suru.webp">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500&amp;display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="home.css?v=20261213b">
+  <script defer src="site-header.js?v=20261213b"></script>
   <script defer src="site-config.js?v=20261213a"></script>
   <script defer src="materials-data.js?v=20261213a"></script>
   <script defer src="miru-data.js?v=20261213a"></script>
   <script defer src="catalog.js?v=20261213a"></script>
-  <script defer src="home.js?v=20261213a"></script>
+  <script defer src="home.js?v=20261213b"></script>
 </head>
 <body class="page-index" data-root="" id="top">
   <a class="skip" href="#gates">授業の目次へ</a>
@@ -34,9 +37,13 @@
   </header>
   <section class="cover" aria-labelledby="page-title">
     <img class="cover-image" src="assets/top-inline-01.jpg" alt="奈良・中宮寺の菩薩半跏像。右手の指を頬に寄せている" fetchpriority="high">
-    <h1 id="page-title"><span class="main-title" aria-label="歴史する"><span aria-hidden="true">歴</span><span aria-hidden="true">史</span><span aria-hidden="true">す</span><span aria-hidden="true">る</span></span><span class="course">高校日本史</span></h1>
+    <div class="front-title">
+      <h1 id="page-title"><img src="assets/rekishi-suru.webp" width="768" height="2048" alt="歴史する" fetchpriority="high"></h1>
+      <p class="eyebrow" lang="en">DOING JAPANESE HISTORY</p>
+      <p class="lead"><span><ruby>史<rt>ふみ</rt></ruby>は、<em>誰かが</em>のこした言葉。</span><span>なぜそう書かれたのかを問うとき、</span><span>歴史は暗記から探究へ変わる。</span></p>
+    </div>
     <div class="cover-caption">
-      <div class="cover-jump"><a href="#gates">授業の目次</a><a class="cover-secondary" href="#emaki">時代から探す</a></div>
+      <div class="cover-jump"><a href="#emaki" aria-label="時代をたどる"></a></div>
       <button class="see-art" type="button" aria-haspopup="dialog" aria-controls="plate" aria-label="中宮寺　菩薩半跏像の全体と出典を見る">中宮寺　菩薩半跏像<span aria-hidden="true"></span></button>
     </div>
   </section>
@@ -44,61 +51,185 @@
     <form method="dialog"><button class="close" aria-label="図版を閉じる" autofocus>閉じる</button></form>
     <figure>
       <img src="assets/top-inline-01.jpg" alt="奈良・中宮寺の菩薩半跏像。右手の指を頬に寄せている" loading="lazy">
-      <figcaption><h2>中宮寺　菩薩半跏像</h2><a href="https://www.chuguji.jp/archaic-smile/" target="_blank" rel="noopener noreferrer">中宮寺「本尊」</a><br>題字　黒龍・衡山毛筆フォント（青柳衡山）</figcaption>
+      <figcaption><h2>中宮寺　菩薩半跏像</h2><a href="https://www.chuguji.jp/archaic-smile/" target="_blank" rel="noopener noreferrer">中宮寺「本尊」</a><br>ナビゲーションの書体　黒龍・衡山毛筆フォント（青柳衡山）</figcaption>
     </figure>
   </dialog>
-<main>
-    <section class="directory sheet" id="gates" aria-labelledby="directory-title">
-      <div class="school">
-        <h2 id="directory-title">授業の目次</h2>
-        <figure>
-          <img src="assets/top-inline-17.jpg" width="1280" height="789" alt="向きもまちまちな机で、手習いをする子も遊んでいる子もいる寺子屋" loading="lazy">
-          <figcaption class="credit"><a href="https://www.library.metro.tokyo.lg.jp/portals/0/edo/tokyo_library/modal/index.html?d=5375" target="_blank" rel="noopener">一寸子花里「文学万代の宝」</a>　弘化年間頃</figcaption>
-        </figure>
+  <main>
+    <section class="emaki" id="emaki" aria-labelledby="eras-title">
+      <div class="era-head">
+        <button type="button" data-direction="-1" aria-controls="eras-strip" aria-label="前の時代へ" disabled></button>
+        <h2 id="eras-title">時代をたどる</h2>
+        <button type="button" data-direction="1" aria-controls="eras-strip" aria-label="次の時代へ"></button>
       </div>
-      <nav class="subjects" aria-label="教材と読み物">
-        <div>
-          <a href="learn/">学ぶ</a>
-          <div><a href="learn/?kind=授業プリント#catalog">授業プリント</a><a href="learn/?kind=スライド#catalog">スライド</a><a href="learn/?kind=演習プリント#catalog">演習プリント</a></div>
+      <nav id="eras-strip" aria-label="時代別の教材" tabindex="0">
+        <div class="era">
+          <img src="assets/top-inline-04.jpg" alt="" loading="lazy">
+          <span class="serial" aria-hidden="true">01</span>
+          <a href="learn/?era=縄文#catalog" data-periods="縄文 弥生">縄文・弥生</a>
+          <span class="years">〜3世紀ごろ</span>
+          <div class="era-split"><a href="learn/?era=縄文#catalog" data-period="縄文">縄文</a><a href="learn/?era=弥生#catalog" data-period="弥生">弥生</a></div>
         </div>
-        <div>
-          <a href="tou.html">解く</a>
-          <div><a href="tou.html#apps-title">演習アプリ</a><a href="tou.html?mode=一問一答#prints">一問一答</a><a href="tou.html?mode=一文論述#prints">一文論述</a><a href="tou.html?mode=年代整序#prints">年代整序</a></div>
+        <div class="era">
+          <img src="assets/top-inline-05.jpg" alt="" loading="lazy">
+          <span class="serial" aria-hidden="true">02</span>
+          <a href="learn/?era=古墳#catalog" data-periods="古墳">古墳</a>
+          <span class="years">3〜7世紀ごろ</span>
         </div>
-        <div>
-          <a href="kitaeru.html">鍛える</a>
-          <div><a href="kitaeru.html?mode=演習プリント#materials">演習プリント</a><a href="kitaeru.html?mode=過去問演習#materials">過去問演習</a><a href="kitaeru.html?mode=模試過去問#materials">模試過去問</a></div>
+        <div class="era">
+          <img src="assets/top-inline-06.jpg" alt="" loading="lazy">
+          <span class="serial" aria-hidden="true">03</span>
+          <a href="learn/?era=飛鳥#catalog" data-periods="飛鳥">飛鳥</a>
+          <span class="years">592〜710</span>
         </div>
-        <div>
-          <a href="miru.html">観る</a>
-          <div><a href="miru.html?mode=授業動画#materials">授業動画</a><a href="miru.html?mode=おすすめ動画#materials">おすすめ動画</a></div>
+        <div class="era">
+          <img src="assets/top-inline-07.jpg" alt="" loading="lazy">
+          <span class="serial" aria-hidden="true">04</span>
+          <a href="learn/?era=奈良#catalog" data-periods="奈良">奈良</a>
+          <span class="years">710〜794</span>
         </div>
-        <div>
-          <a href="shiraberu.html">調べる</a>
-          <div><a href="shiraberu.html?category=史料・公文書#content">史料・公文書</a><a href="shiraberu.html?category=画像・文化財#content">画像・文化財</a><a href="shiraberu.html?category=文献#content">文献</a><a href="shiraberu.html?category=地図#content">地図</a></div>
+        <div class="era">
+          <img src="assets/top-inline-08.jpg" alt="" loading="lazy">
+          <span class="serial" aria-hidden="true">05</span>
+          <a href="learn/?era=平安#catalog" data-periods="平安">平安</a>
+          <span class="years">794〜1185</span>
         </div>
-        <div>
-          <a href="meguru.html">巡る</a>
-          <div><a href="meguru.html#entry-walk">二年坂</a><a href="meguru.html#entry-class">空也上人</a><a href="meguru.html#entry-book">広重の夕立</a></div>
+        <div class="era">
+          <img src="assets/top-inline-09.jpg" alt="" loading="lazy">
+          <span class="serial" aria-hidden="true">06</span>
+          <a href="learn/?era=鎌倉#catalog" data-periods="鎌倉">鎌倉</a>
+          <span class="years">1185〜1333</span>
+        </div>
+        <div class="era">
+          <img src="assets/top-inline-10.jpg" alt="" loading="lazy">
+          <span class="serial" aria-hidden="true">07</span>
+          <a href="learn/?era=室町#catalog" data-periods="室町">室町</a>
+          <span class="years">1336〜1573</span>
+        </div>
+        <div class="era">
+          <img src="assets/top-inline-11.jpg" alt="" loading="lazy">
+          <span class="serial" aria-hidden="true">08</span>
+          <a href="learn/?era=安土桃山#catalog" data-periods="安土桃山">安土桃山</a>
+          <span class="years">1573〜1603</span>
+        </div>
+        <div class="era">
+          <img src="assets/top-inline-12.jpg" alt="" loading="lazy">
+          <span class="serial" aria-hidden="true">09</span>
+          <a href="learn/?era=江戸#catalog" data-periods="江戸">江戸</a>
+          <span class="years">1603〜1868</span>
+        </div>
+        <div class="era">
+          <img src="assets/top-inline-13.jpg" alt="" loading="lazy">
+          <span class="serial" aria-hidden="true">10</span>
+          <a href="learn/?era=明治#catalog" data-periods="明治">明治</a>
+          <span class="years">1868〜1912</span>
+        </div>
+        <div class="era">
+          <img src="assets/top-inline-14.jpg" alt="" loading="lazy">
+          <span class="serial" aria-hidden="true">11</span>
+          <a href="learn/?era=大正#catalog" data-periods="大正">大正</a>
+          <span class="years">1912〜1926</span>
+        </div>
+        <div class="era">
+          <img src="assets/top-inline-15.jpg" alt="" loading="lazy">
+          <span class="serial" aria-hidden="true">12</span>
+          <a href="learn/?era=昭和戦前#catalog" data-periods="昭和戦前 戦後">昭和</a>
+          <span class="years">1926〜1989</span>
+          <div class="era-split"><a href="learn/?era=昭和戦前#catalog" data-period="昭和戦前">戦前</a><a href="learn/?era=戦後#catalog" data-period="戦後">戦後</a></div>
+        </div>
+        <div class="era">
+          <img src="assets/top-inline-16.jpg" alt="" loading="lazy">
+          <span class="serial" aria-hidden="true">13</span>
+          <a href="learn/?era=平成#catalog" data-periods="平成">平成</a>
+          <span class="years">1989〜2019</span>
         </div>
       </nav>
-    </section>
-    <section class="voice" aria-labelledby="kuya-title">
-      <img src="assets/top-inline-02.jpg" alt="口もとから小さな仏が一列に並ぶ空也上人立像" width="1900" height="1100" loading="lazy">
-      <div>
-        <p>六波羅蜜寺　空也上人立像</p>
-        <h2 id="kuya-title">仏はなぜ、六体なのか。</h2>
-        <a class="next-mark" href="meguru.html#entry-class">口もとを読む</a>
-      </div>
-    </section>
-    <section class="era-index sheet" id="emaki" aria-labelledby="era-title">
-      <h2 id="era-title">時代別索引</h2>
-      <div>
-        <nav id="era-links" aria-label="時代別の授業教材"></nav>
+      <div class="quick">
         <nav id="available" aria-label="公開中の教材"></nav>
-        <noscript><a href="learn/#catalog">授業の教材</a>　<a href="miru.html#materials">動画一覧</a></noscript>
+        <details id="era-index">
+          <summary>時代別索引</summary>
+          <nav id="era-links" aria-label="すべての時代"></nav>
+        </details>
       </div>
     </section>
+    <section class="poem" id="poem" aria-label="空也上人立像">
+      <img src="assets/top-inline-02.jpg" width="1900" height="1100" loading="lazy" alt="口もとから小さな仏が一列に並ぶ空也上人立像">
+      <p><span>千年前にも、悩みがあり、恋があり、政があった。</span><span>ひとは、それほど変わらない。</span><span>だから歴史は、他人事ではない。</span></p>
+      <a href="meguru.html#entry-class" class="next-mark">六波羅蜜寺　空也上人立像</a>
+    </section>
+    <div id="gates" role="region" aria-label="授業の目次">
+      <section class="gateway manabu" aria-labelledby="gate-manabu">
+        <img class="backdrop" src="assets/top-inline-17.jpg" loading="lazy" alt="">
+        <div class="gate-content">
+          <h2 id="gate-manabu"><a href="learn/"><img src="header-manabu.png" alt="学ぶ"></a></h2>
+          <nav aria-label="学ぶの項目">
+            <a href="learn/?kind=授業プリント#catalog">授業プリント</a>
+            <a href="learn/?kind=スライド#catalog">授業スライド</a>
+            <a href="learn/?kind=演習プリント#catalog">演習プリント</a>
+          </nav>
+          <a class="gate-target" href="learn/#catalog">授業の教材へ</a>
+        </div>
+      </section>
+      <section class="gateway toku" aria-labelledby="gate-toku">
+        <img class="backdrop" src="assets/top-inline-19.jpg" loading="lazy" alt="">
+        <div class="gate-content">
+          <h2 id="gate-toku"><a href="tou.html"><img src="header-toku.svg" alt="解く"></a></h2>
+          <nav aria-label="解くの項目">
+            <a href="tou.html?mode=一問一答#prints">一問一答</a>
+            <a href="tou.html?mode=一文論述#prints">一文論述</a>
+            <a href="tou.html?mode=年代整序#prints">年代整序</a>
+          </nav>
+          <a class="gate-target" href="tou.html#apps-title">演習アプリへ</a>
+        </div>
+      </section>
+      <section class="gateway kitaeru" aria-labelledby="gate-kitaeru">
+        <img class="backdrop" src="assets/top-inline-21.jpg" loading="lazy" alt="">
+        <div class="gate-content">
+          <h2 id="gate-kitaeru"><a href="kitaeru.html"><img src="header-kitaeru.png" alt="鍛える"></a></h2>
+          <nav aria-label="鍛えるの項目">
+            <a href="kitaeru.html?mode=演習プリント#materials">演習プリント</a>
+            <a href="kitaeru.html?mode=過去問演習#materials">過去問演習</a>
+            <a href="kitaeru.html?mode=模試過去問#materials">模試過去問</a>
+          </nav>
+          <a class="gate-target" href="kitaeru.html#practice-options">演習を選ぶ</a>
+        </div>
+      </section>
+      <section class="gateway miru" aria-labelledby="gate-miru">
+        <img class="backdrop" src="assets/top-inline-23.jpg" loading="lazy" alt="">
+        <div class="gate-content">
+          <h2 id="gate-miru"><a href="miru.html"><img src="header-miru.png" alt="観る"></a></h2>
+          <nav aria-label="観るの項目">
+            <a href="miru.html?mode=授業動画#materials">授業動画</a>
+            <a href="miru.html?mode=おすすめ動画#materials">おすすめ動画</a>
+          </nav>
+          <a class="gate-target" href="miru.html#materials">動画一覧へ</a>
+        </div>
+      </section>
+      <section class="gateway shiraberu" aria-labelledby="gate-shiraberu">
+        <img class="backdrop" src="assets/top-inline-25.jpg" loading="lazy" alt="">
+        <div class="gate-content">
+          <h2 id="gate-shiraberu"><a href="shiraberu.html"><img src="header-shiraberu.png" alt="調べる"></a></h2>
+          <nav aria-label="調べるの項目">
+            <a href="shiraberu.html?category=史料・公文書#content">史料・公文書</a>
+            <a href="shiraberu.html?category=画像・文化財#content">画像・文化財</a>
+            <a href="shiraberu.html?category=文献#content">文献</a>
+            <a href="shiraberu.html?category=地図#content">地図</a>
+          </nav>
+          <a class="gate-target" href="shiraberu.html#content">資料を探す</a>
+        </div>
+      </section>
+      <section class="gateway meguru" aria-labelledby="gate-meguru">
+        <img class="backdrop" src="assets/top-inline-27.jpg" loading="lazy" alt="">
+        <div class="gate-content">
+          <h2 id="gate-meguru"><a href="meguru.html"><img src="header-meguru.png" alt="巡る"></a></h2>
+          <nav aria-label="巡るの項目">
+            <a href="meguru.html#entry-walk">二年坂</a>
+            <a href="meguru.html#entry-class">空也上人</a>
+            <a href="meguru.html#entry-book">広重の夕立</a>
+          </nav>
+          <a class="gate-target" href="meguru.html#journal">読み物一覧へ</a>
+        </div>
+      </section>
+    </div>
   </main>
   <footer class="site-footer">
     <div class="foot-inner">
