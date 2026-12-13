@@ -2,31 +2,36 @@
   const {groups, escape, forPage, movie, matchesEra, ordered} = Catalog;
   const links = document.querySelector('#era-links');
   const publicLinks = document.querySelector('#available');
-  const strip = document.querySelector('#eras-strip');
-  const arrows = document.querySelectorAll('[data-direction]');
   const index = document.querySelector('#era-index');
-  function revealIndex() {
-    if (location.hash === '#era-index') index.open = true;
+  const isIndexLink = () => ['#era-index', '#emaki'].includes(location.hash);
+  function openIndex() {
+    if (!index.open) index.showModal();
+    index.scrollTop = 0;
   }
-  revealIndex();
-  window.addEventListener('hashchange', revealIndex);
-  document.querySelectorAll('a[href$="#era-index"]').forEach(a => {
-    a.addEventListener('click', () => { index.open = true; });
+  // Keep bookmarks to the former timeline usable.
+  if (isIndexLink()) openIndex();
+  window.addEventListener('hashchange', () => {
+    if (isIndexLink()) openIndex();
+    else index.close();
   });
-  function updateArrows() {
-    arrows[0].disabled = strip.scrollLeft <= 1;
-    arrows[1].disabled = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 1;
-  }
-  for (const button of arrows) {
-    button.addEventListener('click', () => {
-      const step = strip.children[1].offsetLeft - strip.children[0].offsetLeft;
-      const count = Math.max(1, Math.floor(strip.clientWidth / step) - 1);
-      strip.scrollBy({left: Number(button.dataset.direction) * count * step});
+  index.addEventListener('close', () => {
+    if (isIndexLink()) history.replaceState(history.state, '', location.pathname + location.search);
+  });
+  index.addEventListener('click', e => {
+    if (e.target !== index) return;
+    const rect = index.getBoundingClientRect();
+    if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) index.close();
+  });
+  document.querySelectorAll('a[href$="#era-index"]').forEach(a => {
+    a.setAttribute('aria-haspopup', 'dialog');
+    a.setAttribute('aria-controls', 'era-index');
+    a.addEventListener('click', e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      document.getElementById('siteDrawer')?.close();
+      openIndex();
     });
-  }
-  strip.addEventListener('scroll', updateArrows, {passive:true});
-  new ResizeObserver(updateArrows).observe(strip);
-  updateArrows();
+  });
   function render(materials, videos) {
     const movies = videos.map(movie).filter(Boolean);
     const ready = ordered(materials).filter(r => r.url);
@@ -36,11 +41,6 @@
       return `${target}?era=${era}#${filmsOnly ? 'materials' : 'catalog'}`;
     }
     const link = era => `<a href="${targetFor(era)}">${era}</a>`;
-    for (const a of strip.querySelectorAll('a')) {
-      const periods = (a.dataset.periods || a.dataset.period).split(' ');
-      const live = periods.find(era => ready.some(r => matchesEra(r,era)) || movies.some(r => matchesEra(r,era)));
-      a.href = targetFor(live || periods[0]);
-    }
     links.innerHTML = Object.entries(groups).map(([name,periods]) =>
       `<div>${link(name)}<div class="periods">${periods.map(link).join('')}</div></div>`
     ).join('');

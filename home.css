@@ -50,86 +50,33 @@
   .page-index .cover-jump a { gap: 6px; letter-spacing: 0 }
   .page-index .see-art { font-size: 10.5px }
 }
-/* 時代をたどる */
-.emaki { --edge: max(5.5vw, (100vw - 1420px)/2); padding: clamp(42px,6.7vw,110px) 0 clamp(38px,5vw,84px); background: #f8f6ef }
-.era-head, .quick { margin-inline: var(--edge); display: flex; align-items: center }
-.era-head { gap: 16px; margin-bottom: clamp(30px,3vw,52px) }
-.era-head h2 { margin-right: auto; font: 500 clamp(28px,3.15vw,52px)/1.45 var(--book); letter-spacing: .13em }
-.era-head button { display: grid; place-items: center; width: 56px; height: 48px; color: #403427 }
-.era-head button[data-direction]::after { width: 38px; margin: 0 0 6px }
-.era-head button[data-direction="-1"] { transform: scaleX(-1) }
-.era-head button:disabled { opacity: .24 }
-.era-head button[data-direction]:hover:enabled::after { translate: 4px }
-#eras-strip {
-  display: flex; padding: 4px var(--edge) 12px;
-  overflow-x: auto; scroll-padding-inline: var(--edge); scroll-snap-type: x mandatory;
-  scrollbar-width: thin; scrollbar-color: #aa97785e transparent;
+/* 目次から開く時代別索引 */
+#era-index {
+  width: min(880px, 94%); max-width: none; max-height: 90dvh;
+  margin: auto; padding: 0 clamp(20px, 4vw, 58px) 26px;
 }
-@media(prefers-reduced-motion: no-preference) { #eras-strip { scroll-behavior: smooth } }
-#eras-strip:focus-visible { outline-offset: -3px }
-.era {
-  flex: 0 0 clamp(234px,21.7vw,370px); position: relative; scroll-snap-align: start;
-  display: grid; grid-template-columns: 1fr auto; align-items: center; padding-bottom: 12px;
+#era-index .menu-top {
+  height: clamp(76px, 12svh, 112px); position: sticky; top: 0;
+  background: var(--paper); z-index: 1;
 }
-.era img {
-  grid-column: 1/-1; width: 100%; height: clamp(155px,15vw,254px); object-fit: cover; margin-bottom: 26px;
-  border-right: 2px solid #f8f6ef; filter: saturate(.82); transition: filter .35s;
-}
-.era:hover img, .era:focus-within img { filter: saturate(1.12) }
-.era:nth-child(11) img { object-position: center 29% }
-.era > a {
-  grid-column: 1/-1; font: 500 clamp(21px,1.7vw,30px)/1.6 var(--book);
-  padding-top: 17px; border-top: 1px solid #bda77f; letter-spacing: .09em;
-}
-.era > a::before { content: ""; display: block; width: 7px; height: 7px; background: #a18b5d; transform: translate(2px,-21px) rotate(45deg) }
-.era > a::after { position: absolute; inset: 0; content: "" }
-.era a:is(:hover,:focus-visible) { color: var(--red) }
-.era > a:is(:hover,:focus-visible)::before { background: var(--red) }
-.years { color: #615749; font: 400 15px/2 Georgia,var(--serif); letter-spacing: .06em }
-.era-split { z-index: 1; font-size: 13px; padding-right: 16px; margin: -8px 0 }
-.era-split a { display: inline-block; padding: 10px 7px; text-decoration: underline; text-underline-offset: .33em }
-.quick { margin-top: clamp(22px,3vw,45px); display: grid; grid-template-columns: 1fr; align-items: start }
-#available, .periods { display: flex; flex-wrap: wrap; gap: 0 36px; align-items: baseline }
-#available a, .periods a, .quick summary { display: inline-flex; align-items: center; min-height: 46px; font-size: 14px }
+#era-links > div { display: grid; grid-template-columns: 9em 1fr; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--line) }
+#era-links > div > a { font: 500 19px/2 var(--book); letter-spacing: .09em }
+#era-index a { display: inline-flex; align-items: center; min-height: 44px }
+#era-index a:is(:hover,:focus-visible) { color: var(--red); text-decoration: underline; text-underline-offset: .35em }
+#available, .periods { display: flex; flex-wrap: wrap; gap: 0 26px; font-size: 14px }
+#available { margin-top: 18px }
 #available a { letter-spacing: .04em; gap: 13px; max-width: 100%; overflow-wrap: anywhere }
 #available a::before { content: ""; flex: none; width: 13px; height: 17px; border: 1px solid #7b6133; background: repeating-linear-gradient(#7b6133 0 1px,transparent 1px 4px) center/7px 9px no-repeat }
 #available a[href^="miru"] { position: relative }
 #available a[href^="miru"]::before { width: 18px; height: 14px; background: none }
 #available a[href^="miru"]::after { content: ""; width: 0; height: 0; border-block: 4px solid transparent; border-left: 6px solid #7b6133; order: -1; margin-right: -26px; margin-left: 8px }
 #available .external { transform: scale(.8) }
-.quick a:hover, .quick summary:hover { color: var(--red); text-decoration: underline; text-underline-offset: .36em }
-.quick summary { cursor: pointer; list-style: none; gap: 19px }
-.quick summary::-webkit-details-marker { display: none }
-.quick summary::after { content: "＋"; color: #7b6133; font-size: 17px }
-.quick details, #available { grid-area: 1/1 }
-.quick summary { display: flex; margin-left: auto; width: max-content }
-.quick details[open] summary::after { content: "−" }
-#available { position: relative; z-index: 1; margin-right: 145px }
-@media(min-width:761px) {
-  .quick details[open] { grid-area: 2/1; scroll-margin-top: 46px }
-  .quick details[open] summary { margin-top: -46px }
-}
-#era-links { margin-top: 18px; border-top: 1px solid var(--ink) }
-#era-links > div { display: grid; grid-template-columns: 9em 1fr; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--line) }
-#era-links > div > a { font: 500 19px/2 var(--book); letter-spacing: .09em }
-@media(max-width: 760px) {
-  .era-head { gap: 6px; margin-bottom: 20px }
-  .era-head button { width: 44px }
-  .era-head button[data-direction]::after { width: 29px; height: 7px }
-  .era { flex-basis: min(57vw,250px) }
-  .era img { height: clamp(136px,40vw,182px); margin-bottom: 21px }
-  .years { font-size: 13px }
-  .era-split { padding-right: 8px }
-  .era-split a { padding: 12px 4px; font-size: 12px }
-  .quick { display: flex; flex-direction: column; align-items: stretch; gap: 8px }
-  #available { margin: 0 }
-  #available { gap: 0 22px; justify-content: space-between }
-  #available a, .quick summary { font-size: 13px }
-  .quick summary { width: 100%; justify-content: space-between; border-block: 1px solid var(--line) }
-  #era-links { margin: 0; border: 0 }
-  #era-links > div { grid-template-columns: 1fr; padding: 13px 0 7px }
+@media(max-width:700px) {
+  #era-index { width: 100%; height: 100dvh; max-height: 100dvh; padding-inline: 6% }
+  #era-links > div { grid-template-columns: 1fr; padding: 6px 0 9px }
   #era-links > div > a { font-size: 18px }
-  .periods { column-gap: 1.35em }
+  .periods { gap: 0 1.4em }
+  #available { font-size: 13px }
 }
 
 /* 空也上人と六つの入口 */
@@ -259,22 +206,10 @@
     from { opacity: 0; translate: 0 -8px }
     to { opacity: 1; translate: 0 0 }
   }
-  #era-index[open] #era-links { animation: art-credit .24s var(--ease-paper) }
-  .quick summary::after { transition: rotate .28s var(--ease-paper) }
-  .quick details[open] summary::after { rotate: 180deg }
+  #era-index[open] { animation: open-sheet .24s ease-out }
 
   /* スクロール量で進む区間。未対応のブラウザでは全体をそのまま表示。 */
   @supports (animation-timeline: view()) and (animation-range: entry 5% entry 50%) {
-    .emaki { view-timeline: --eras }
-    .era > a::before {
-      animation: mark-era ease-out backwards; animation-timeline: --eras;
-      animation-range: entry 40% entry 72%;
-    }
-    .era:nth-child(2) > a::before { animation-range: entry 46% entry 78% }
-    .era:nth-child(3) > a::before { animation-range: entry 52% entry 84% }
-    .era:nth-child(n+4) > a::before { animation-range: entry 58% entry 90% }
-    @keyframes mark-era { from { scale: .4; opacity: .25 } to { scale: 1; opacity: 1 } }
-
     .poem { view-timeline: --kuya }
     .poem > img {
       animation: light-statue linear both; animation-timeline: --kuya;
@@ -332,10 +267,9 @@
   position: absolute; left: 50%; translate: -50% 0;
   display: flex; align-items: center; color: var(--ivory);
 }
-#scenes button, .era-head .play-toggle {
+#scenes button {
   display: grid; place-items: center; width: 44px; height: 44px;
 }
-.era-head .play-toggle::after { content: none }
 .play-toggle::before {
   content: ""; width: 10px; height: 13px;
   border-inline: 2px solid currentColor;
@@ -355,12 +289,6 @@
 @media(max-width:760px) {
   #scenes { bottom: calc(100% + 5px) }
   .page-index .cover-caption { flex-direction: row; align-items: center }
-  .era-head { gap: 2px }
-  .era-head h2 { font-size: clamp(22px,6.9vw,28px); letter-spacing: .08em }
-}
-@media(max-width:359px) {
-  .era-head button, .era-head .play-toggle { width: 40px }
-  .era-head button[data-direction]::after { width: 23px }
 }
 @media(max-height:540px) and (max-width:760px) {
   #scenes { bottom: auto }

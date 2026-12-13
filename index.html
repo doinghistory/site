@@ -11,15 +11,15 @@
   <link rel="preload" as="image" href="assets/rekishi-suru-ink.webp">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500&amp;display=swap" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="home.css?v=20261213e">
+  <link rel="stylesheet" href="home.css?v=20261213f">
   <script defer src="art-viewer.js?v=20261213d"></script>
   <script defer src="site-header.js?v=20261213d"></script>
   <script defer src="site-config.js?v=20261213a"></script>
   <script defer src="materials-data.js?v=20261213a"></script>
   <script defer src="miru-data.js?v=20261213a"></script>
   <script defer src="catalog.js?v=20261213a"></script>
-  <script defer src="home.js?v=20261213d"></script>
-  <script defer src="home-motion.js?v=20261213e"></script>
+  <script defer src="home.js?v=20261213f"></script>
+  <script defer src="home-motion.js?v=20261213f"></script>
 </head>
 <body class="page-index" data-root="" id="top">
   <a class="skip" href="#gates">授業の目次へ</a>
@@ -55,7 +55,7 @@
       <p class="lead"><span><ruby>史<rt>ふみ</rt></ruby>は、<em>誰かが</em>のこした言葉。</span><span>なぜそう書かれたのかを問うとき、</span><span>歴史は暗記から探究へ変わる。</span></p>
     </div>
     <div class="cover-caption">
-      <div class="cover-jump"><a href="#emaki">時代をたどる</a></div>
+      <div class="cover-jump"><a href="#gates">授業の目次</a></div>
       <div id="scenes" role="group" aria-label="背景の切り替え" hidden>
         <button class="play-toggle" type="button" aria-label="背景の動きを止める"></button>
       </div>
@@ -69,91 +69,15 @@
       <figcaption><h2>中宮寺　菩薩半跏像</h2><a href="https://www.chuguji.jp/archaic-smile/" target="_blank" rel="noopener noreferrer">中宮寺「本尊」</a><br>ナビゲーションの書体　黒龍・衡山毛筆フォント（青柳衡山）</figcaption>
     </figure>
   </dialog>
+  <dialog id="era-index" aria-labelledby="index-heading">
+    <div class="menu-top">
+      <h2 id="index-heading">時代別索引</h2>
+      <form method="dialog"><button class="close" autofocus aria-label="時代別索引を閉じる">閉じる</button></form>
+    </div>
+    <nav id="era-links" aria-label="すべての時代"></nav>
+    <nav id="available" aria-label="公開中の教材"></nav>
+  </dialog>
   <main>
-    <section class="emaki" id="emaki" aria-labelledby="eras-title">
-      <div class="era-head">
-        <h2 id="eras-title">時代をたどる</h2>
-        <button type="button" data-direction="-1" aria-controls="eras-strip" aria-label="前の時代へ" disabled></button>
-        <button id="era-play" class="play-toggle" type="button" aria-controls="eras-strip" aria-label="年表の自動送りを止める" hidden></button>
-        <button type="button" data-direction="1" aria-controls="eras-strip" aria-label="次の時代へ"></button>
-      </div>
-      <nav id="eras-strip" aria-label="時代別の教材" tabindex="0">
-        <div class="era">
-          <img src="assets/top-inline-04.jpg" alt="" loading="lazy">
-          <a href="learn/?era=縄文#catalog" data-periods="縄文 弥生">縄文・弥生</a>
-          <span class="years">〜3世紀ごろ</span>
-          <div class="era-split"><a href="learn/?era=縄文#catalog" data-period="縄文">縄文</a><a href="learn/?era=弥生#catalog" data-period="弥生">弥生</a></div>
-        </div>
-        <div class="era">
-          <img src="assets/top-inline-05.jpg" alt="" loading="lazy">
-          <a href="learn/?era=古墳#catalog" data-periods="古墳">古墳</a>
-          <span class="years">3〜7世紀ごろ</span>
-        </div>
-        <div class="era">
-          <img src="assets/top-inline-06.jpg" alt="" loading="lazy">
-          <a href="learn/?era=飛鳥#catalog" data-periods="飛鳥">飛鳥</a>
-          <span class="years">592〜710</span>
-        </div>
-        <div class="era">
-          <img src="assets/top-inline-07.jpg" alt="" loading="lazy">
-          <a href="learn/?era=奈良#catalog" data-periods="奈良">奈良</a>
-          <span class="years">710〜794</span>
-        </div>
-        <div class="era">
-          <img src="assets/top-inline-08.jpg" alt="" loading="lazy">
-          <a href="learn/?era=平安#catalog" data-periods="平安">平安</a>
-          <span class="years">794〜1185</span>
-        </div>
-        <div class="era">
-          <img src="assets/top-inline-09.jpg" alt="" loading="lazy">
-          <a href="learn/?era=鎌倉#catalog" data-periods="鎌倉">鎌倉</a>
-          <span class="years">1185〜1333</span>
-        </div>
-        <div class="era">
-          <img src="assets/top-inline-10.jpg" alt="" loading="lazy">
-          <a href="learn/?era=室町#catalog" data-periods="室町">室町</a>
-          <span class="years">1336〜1573</span>
-        </div>
-        <div class="era">
-          <img src="assets/top-inline-11.jpg" alt="" loading="lazy">
-          <a href="learn/?era=安土桃山#catalog" data-periods="安土桃山">安土桃山</a>
-          <span class="years">1573〜1603</span>
-        </div>
-        <div class="era">
-          <img src="assets/top-inline-12.jpg" alt="" loading="lazy">
-          <a href="learn/?era=江戸#catalog" data-periods="江戸">江戸</a>
-          <span class="years">1603〜1868</span>
-        </div>
-        <div class="era">
-          <img src="assets/top-inline-13.jpg" alt="" loading="lazy">
-          <a href="learn/?era=明治#catalog" data-periods="明治">明治</a>
-          <span class="years">1868〜1912</span>
-        </div>
-        <div class="era">
-          <img src="assets/top-inline-14.jpg" alt="" loading="lazy">
-          <a href="learn/?era=大正#catalog" data-periods="大正">大正</a>
-          <span class="years">1912〜1926</span>
-        </div>
-        <div class="era">
-          <img src="assets/top-inline-15.jpg" alt="" loading="lazy">
-          <a href="learn/?era=昭和戦前#catalog" data-periods="昭和戦前 戦後">昭和</a>
-          <span class="years">1926〜1989</span>
-          <div class="era-split"><a href="learn/?era=昭和戦前#catalog" data-period="昭和戦前">戦前</a><a href="learn/?era=戦後#catalog" data-period="戦後">戦後</a></div>
-        </div>
-        <div class="era">
-          <img src="assets/top-inline-16.jpg" alt="" loading="lazy">
-          <a href="learn/?era=平成#catalog" data-periods="平成">平成</a>
-          <span class="years">1989〜2019</span>
-        </div>
-      </nav>
-      <div class="quick">
-        <nav id="available" aria-label="公開中の教材"></nav>
-        <details id="era-index">
-          <summary>時代別索引</summary>
-          <nav id="era-links" aria-label="すべての時代"></nav>
-        </details>
-      </div>
-    </section>
     <section class="poem" id="poem" aria-label="空也上人立像">
       <img src="assets/top-inline-02.jpg" width="1900" height="1100" loading="lazy" alt="口もとから小さな仏が一列に並ぶ空也上人立像">
       <p><span>千年前にも、悩みがあり、恋があり、政があった。</span><span>ひとは、それほど変わらない。</span><span>だから歴史は、他人事ではない。</span></p>

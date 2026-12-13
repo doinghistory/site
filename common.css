@@ -297,7 +297,7 @@ dialog::backdrop { background: #0f100f99 }
 .next-section div { width: var(--page); display: flex; align-items: center; gap: 2.6vw; font-size: clamp(16px,1.4vw,21px); text-shadow: 0 1px 8px #181610 }
 .next-section span { display: flex; align-items: center; gap: 2.6vw; font-size: clamp(32px,3.8vw,65px); letter-spacing: .12em }
 .next-section span::after { content: ""; width: clamp(28px,5vw,95px); height: 1px; background: #d7c397 }
-.next-section i, .gate-target::after, .era-head button::after {
+.next-section i, .gate-target::after {
   content: ""; display: block; width: 58px; height: 9px; transform: skew(46deg);
   border: solid currentColor; border-width: 0 1px 1px 0; margin: 0 8px 5px auto; transition: translate .3s;
 }

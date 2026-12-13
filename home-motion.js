@@ -3,8 +3,6 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const cover = document.querySelector('.cover');
   const scenes = document.querySelector('#scenes');
-  const strip = document.querySelector('#eras-strip');
-  const index = document.querySelector('#era-index');
   const plate = document.querySelector('#plate');
   const caption = plate.querySelector('figcaption');
   const image = plate.querySelector('img');
@@ -17,15 +15,14 @@
       credit: figure.querySelector('figcaption').innerHTML
     }));
 
-  // Each section has its own timer. Time spent off screen does not advance it.
+  // Pause the cover while it is off screen or a dialog is open.
   function autoplay(element, button, name, delay, next, onState = () => {}) {
     let enabled = !reduced.matches;
     let visible = false;
     let timer = 0;
-    let held = false;
     function update() {
       clearTimeout(timer);
-      const playing = enabled && visible && !held && !document.hidden && !document.querySelector('dialog[open]');
+      const playing = enabled && visible && !document.hidden && !document.querySelector('dialog[open]');
       button.classList.toggle('stopped', !enabled);
       const label = name + (enabled ? 'を止める' : 'を再開する');
       button.setAttribute('aria-label', label);
@@ -43,7 +40,7 @@
     new MutationObserver(update).observe(document.body, {subtree:true, attributes:true, attributeFilter:['open']});
     document.addEventListener('visibilitychange', update);
     update();
-    return {restart:update, hold(value) { held = value; update(); }};
+    return {restart:update};
   }
 
   let current = 0;
@@ -155,41 +152,4 @@
         }
       }
     });
-
-  // Advance one period at a time, leaving the names stationary between moves.
-  const eras = [...strip.children];
-  const timeline = autoplay(strip, document.querySelector('#era-play'), '年表の自動送り', 4800, () => {
-    const step = eras[1].getBoundingClientRect().left - eras[0].getBoundingClientRect().left;
-    const atEnd = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 2;
-    if (atEnd) {
-      strip.scrollTo({left:0, behavior:'instant'});
-      if (!reduced.matches) strip.animate?.([{opacity:.35},{opacity:1}], {duration:500});
-    } else {
-      const next = (Math.floor(strip.scrollLeft / step + .05) + 1) * step;
-      strip.scrollTo({left:next, behavior:reduced.matches ? 'instant' : 'smooth'});
-    }
-  });
-
-  let hover = false;
-  let touching = false;
-  function hold() {
-    timeline.hold(hover || touching || index.open || strip.matches(':focus-within'));
-  }
-  strip.addEventListener('pointermove', e => {
-    if (!hover && e.pointerType === 'mouse') { hover = true; hold(); }
-  });
-  strip.addEventListener('pointerleave', () => { hover = false; hold(); });
-  strip.addEventListener('touchstart', () => { touching = true; hold(); }, {passive:true});
-  for (const type of ['touchend','touchcancel']) {
-    strip.addEventListener(type, () => { touching = false; hold(); }, {passive:true});
-  }
-  strip.addEventListener('focusin', hold);
-  strip.addEventListener('focusout', () => queueMicrotask(hold));
-  strip.addEventListener('scrollend', timeline.restart);
-  strip.addEventListener('wheel', timeline.restart, {passive:true});
-  index.addEventListener('toggle', hold);
-  document.querySelectorAll('.era-head [data-direction]').forEach(button => {
-    button.addEventListener('click', timeline.restart);
-  });
-  hold();
 })();
