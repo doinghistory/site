@@ -158,18 +158,34 @@
     }
     return {get value(){return era;}, clear(){update('');}};
   }
+  // 授業ごとのサムネイルがない場合は、時代を示す図版を使う。
+  const illustrations = new Map(Object.entries({
+    縄文:'04', 古墳:'05', 飛鳥:'06', 奈良:'07', 平安:'08', 鎌倉:'09', 室町:'10',
+    安土桃山:'11', 江戸:'12', 明治:'13', 大正:'14', 戦後:'15', 平成:'16'
+  }));
+  function periodArt(row) {
+    const id = illustrations.get(normalizeEra(row.era));
+    const src = safeUrl(row.thumb) || (id && `${document.body.dataset.root}assets/top-inline-${id}.jpg`);
+    return src ? `<img class="period-art" loading="lazy" src="${escape(src)}" alt="">` : '';
+  }
+  document.addEventListener('error', event => {
+    if (event.target.matches?.('.period-art')) event.target.remove();
+  }, true);
   function printRow(r) {
     const title = escape(r.title);
     const link = safeUrl(r.url);
     const meta = [r.era,r.kind,r.format].filter(Boolean).map(escape).join('　');
     return `<article class="print-item">
-      <div class="fine">${meta}</div>
-      <h3>${link ? `<a href="${escape(link)}" target="_blank" rel="noopener noreferrer">${title}</a>` : title}</h3>
-      ${link && r.desc ? `<p>${escape(r.desc)}</p>` : ''}
+      ${periodArt(r)}
+      <div class="entry-text">
+        <div class="fine">${meta}</div>
+        <h3>${link ? `<a href="${escape(link)}" target="_blank" rel="noopener noreferrer">${title}</a>` : title}</h3>
+        ${link && r.desc ? `<p>${escape(r.desc)}</p>` : ''}
+      </div>
       <div class="print-side">${link
         ? `<time>${escape(r.date)}</time><i class="external" aria-hidden="true"></i>`
         : '<span class="pending">準備中</span>'}</div>
     </article>`;
   }
-  window.Catalog = {printRow, escape, safeUrl, normalizeEra, groups, matchesEra, forPage, movie, ordered, setParams, refresh, eraFilter, tabs};
+  window.Catalog = {periodArt, printRow, escape, safeUrl, normalizeEra, groups, matchesEra, forPage, movie, ordered, setParams, refresh, eraFilter, tabs};
 })();

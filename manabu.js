@@ -1,5 +1,5 @@
 (() => {
-  const {escape, matchesEra, ordered, forPage, setParams, tabs} = Catalog;
+  const {escape, matchesEra, ordered, forPage, setParams, periodArt} = Catalog;
   const query = new URLSearchParams(location.search);
   const types = ['授業プリント','スライド','演習プリント'];
   const options = document.querySelector('#kinds');
@@ -9,7 +9,8 @@
   let kind = query.get('kind') === 'プリント' ? types[0] : query.get('kind');
   if (!types.includes(kind)) kind = '';
   const era = Catalog.eraFilter(query.get('era'), update);
-  tabs(options, types, kind, '全種類');
+  options.add(new Option('全種類', ''));
+  types.forEach(type => options.add(new Option(type, type)));
   function typeOf(row) {
     if (row.kind.includes('スライド')) return 'スライド';
     if (/演習|ワークシート/.test(row.kind)) return '演習プリント';
@@ -17,7 +18,7 @@
     return row.kind || '資料';
   }
   function render() {
-    options.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === kind));
+    options.value = kind;
     const selected = ordered(rows.filter(r => matchesEra(r, era.value) && (!kind || typeOf(r) === kind)));
     const groups = new Map();
     for (const row of selected) {
@@ -31,13 +32,16 @@
       const number = title.match(/^([0-9０-９]+)[.．、\s]+(?=.)/);
       const links = lessons.map(r => {
         const label = escape(typeOf(r));
-        return r.url ? `<a href="${escape(r.url)}" target="_blank" rel="noopener noreferrer">${label}<i class="external" aria-hidden="true"></i></a>`
-          : `<span class="pending">${label}（準備中）</span>`;
+        return r.url ? `<a href="${escape(r.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escape(title)}　${label}">${label}<i class="external" aria-hidden="true"></i></a>`
+          : `<span class="pending">${label}　準備中</span>`;
       }).join('');
       return `<article class="lesson">
-        <div class="lesson-info"><span class="num">${number ? escape(number[1]) : ''}</span>
-          <span class="fine">${escape(era)}</span></div>
-        <h3>${escape(number ? title.slice(number[0].length) : title)}</h3>
+        ${periodArt(lessons[0])}
+        <div class="entry-text">
+          <div class="lesson-info"><span class="num">${number ? escape(number[1]) : ''}</span>
+            <span class="fine">${escape(era)}</span></div>
+          <h3>${escape(number ? title.slice(number[0].length) : title)}</h3>
+        </div>
         <div class="lesson-links">${links}</div>
       </article>`;
     }).join('');
@@ -51,10 +55,7 @@
     setParams({kind, era:era.value});
     render();
   }
-  options.addEventListener('click', e => {
-    const button = e.target.closest('button');
-    if (button) { kind = button.dataset.value; update(); }
-  });
+  options.addEventListener('change', () => { kind = options.value; update(); });
   list.addEventListener('click', e => {
     if (e.target.closest('button')) { kind = ''; era.clear(); update(); }
   });

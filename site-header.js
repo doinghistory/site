@@ -38,8 +38,8 @@
   menu.setAttribute('aria-labelledby', 'menu-title');
   menu.innerHTML = `
     <div class="menu-top">
-      <h2 id="menu-title">目次</h2>
-      <form method="dialog"><button class="close" aria-label="目次を閉じる" autofocus>閉じる</button></form>
+      <h2 id="menu-title">歴史する</h2>
+      <form method="dialog"><button class="close" aria-label="メニューを閉じる" autofocus>閉じる</button></form>
     </div>
     <nav aria-label="目次">
       ${entries.map(item => `

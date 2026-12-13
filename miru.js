@@ -35,7 +35,7 @@
   function item(r) {
     return `<article><a class="film-row" href="${escape(r.url)}" target="_blank" rel="noopener noreferrer">
       ${thumbnail(r)}
-      <div><p class="fine">${escape([r.era,type(r),r.format].filter(Boolean).join('　'))}</p>
+      <div><p class="fine">${escape([r.era,type(r)].filter(Boolean).join('　'))}</p>
         <h3>${escape(r.title)}</h3>
         <p class="fine source">${escape(r.provider)}</p>
       </div>

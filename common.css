@@ -66,7 +66,7 @@ main { display: block }
   padding-inline: clamp(18px, 3.4vw, 64px); column-gap: clamp(16px, 2.2vw, 38px);
 }
 .mast .site-brand { grid-column: 1; justify-self: start; margin: 0 }
-.mast .site-menu-button { grid-column: 3; justify-self: end }
+.mast .site-menu-button { grid-column: 3; justify-self: end; min-width: 46px; justify-content: flex-end }
 .mast .site-nav { grid-column: 2; justify-self: end; justify-content: flex-end }
 
 .site-brand { margin-right: auto; flex-shrink: 0 }
@@ -82,7 +82,7 @@ main { display: block }
 .has-brush .nav-ink { opacity: 1 }
 .has-brush [data-nav=tou] img { opacity: 0 }
 .site-menu-button, .close { display: inline-flex; align-items: center; justify-content: center; gap: 15px; min-height: 46px; font-size: 14px; letter-spacing: .12em }
-.site-menu-button span { width: 27px; height: 8px; border-block: 1px solid currentColor }
+.site-menu-button span { width: 30px; height: 10px; border-block: 1px solid currentColor }
 .site-menu-button:hover { color: #e5ce9c }
 .close::after, .close::before { content: ""; background: currentColor; width: 24px; height: 1px; transform: rotate(45deg) }
 .close::before { position: absolute; right: 0; transform: rotate(-45deg) }
@@ -328,13 +328,6 @@ dialog::backdrop { background: #0f100f99 }
 @media(prefers-reduced-motion:no-preference) {
   .site-menu-button span { transition: height .25s }
   .site-menu-button:hover span { height: 12px }
-  @supports (animation-timeline: scroll()) {
-    .site-header::after {
-      content: ""; position: absolute; inset: auto 0 0; height: 1px; background: #e1c180; transform-origin: left;
-      animation: reading-progress linear both; animation-timeline: scroll(root);
-    }
-    @keyframes reading-progress { from { transform: scaleX(0) } to { transform: scaleX(1) } }
-  }
 }
 
 @media(max-width: 930px) {
@@ -366,7 +359,7 @@ dialog::backdrop { background: #0f100f99 }
   :root { --head: 62px; --gap: 44px }
   .site-brand img { width: 103px }
   .site-menu-button, .close { font-size: 13px; gap: 11px }
-  .site-menu-button span { width: 23px }
+  .site-menu-button span { width: 27px }
   .cover h1 img { width: clamp(137px,37vw,195px) }
   .cover::before, .page-kitaeru .cover::before, .page-shiraberu .cover::before {
     background: linear-gradient(0deg, #080806de, transparent 31%),
