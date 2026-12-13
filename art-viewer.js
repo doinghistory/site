@@ -24,6 +24,7 @@
   let x = 0;
   let y = 0;
   let moved = false;
+  let tapScale = 1;
   const clamp = (v, min, max) => Math.max(min, Math.min(v, max));
 
   function paint() {
@@ -38,6 +39,8 @@
     bar.lastElementChild.disabled = scale === 8;
   }
   function zoom(value, focusX = 0, focusY = 0) {
+    // A finger or pointer must track the image one-to-one during a gesture.
+    image.classList.toggle('zoom-step', dialog.open && !pointers.size);
     const next = clamp(value, 1, 8);
     x = focusX + (x - focusX) * next / scale;
     y = focusY + (y - focusY) * next / scale;
@@ -55,6 +58,16 @@
   }
   viewport.addEventListener('pointerdown', e => {
     if (e.button !== 0 || pointers.size >= 2) return;
+    tapScale = scale === 1 ? 2.5 : 1;
+    if (image.classList.contains('zoom-step')) {
+      // Catch the image where it is if a drag interrupts a zoom.
+      const frame = new DOMMatrixReadOnly(getComputedStyle(image).transform);
+      scale = clamp(frame.a, 1, 8);
+      x = frame.e;
+      y = frame.f;
+      image.classList.remove('zoom-step');
+      paint();
+    }
     moved = pointers.size > 0;
     pointers.set(e.pointerId,point(e));
     viewport.setPointerCapture(e.pointerId);
@@ -74,7 +87,7 @@
   viewport.addEventListener('pointerup', e => {
     if (!pointers.delete(e.pointerId) || moved) return;
     const position = point(e);
-    zoom(scale === 1 ? 2.5 : 1, position.x, position.y);
+    zoom(tapScale, position.x, position.y);
   });
   viewport.addEventListener('lostpointercapture', e => pointers.delete(e.pointerId));
   viewport.addEventListener('keydown', e => {

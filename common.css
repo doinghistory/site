@@ -15,7 +15,6 @@
   --page: min(88%, 1200px);
   color-scheme: light;
   scroll-padding-top: calc(var(--head) + 15px);
-  scroll-behavior: smooth;
   font-family: var(--sans);
   line-height: 1.8;
   color: var(--ink);
@@ -113,8 +112,9 @@ dialog::backdrop { background: #0f100f99 }
     position: fixed; inset: 0 auto 0 0; width: 46%; height: 100dvh; pointer-events: none;
   }
   #siteDrawer::before { content: ""; background: var(--dark) }
-  .menu-row img { opacity: 0; transition: opacity .56s ease }
-  .menu-row.selected img { opacity: 1 }
+  .menu-row img { opacity: 0 }
+  .menu-row.previous img { opacity: 1; z-index: 1 }
+  .menu-row.selected img { opacity: 1; z-index: 2; transition: opacity .38s ease-out }
   .menu-row a:last-child::after { transition: transform .3s }
   .menu-row a:last-child:hover::after { transform: translateX(4px) rotate(45deg) }
   .menu-row[data-page="miru"] img { object-position: 30% center }
@@ -137,9 +137,60 @@ dialog::backdrop { background: #0f100f99 }
   .menu-top { height: 82px }
   .menu-end { margin-top: 14px }
 }
-@media(prefers-reduced-motion:no-preference) {
-  #siteDrawer[open] { animation: show-menu .35s ease-out }
-  @keyframes show-menu { from { opacity: 0 } }
+/* 扉の題字。画像自体には手を加えず、上から下へ柔らかく見せる。 */
+@media (prefers-reduced-motion: no-preference) {
+  :root.short-jump { scroll-behavior: smooth }
+  :root { --ease-paper: cubic-bezier(.22,.65,.25,1) }
+  :root:not(.skip-entrance) .cover-image {
+    animation: settle-photo 3.6s cubic-bezier(.18,.62,.17,1) backwards;
+  }
+  @keyframes settle-photo {
+    from { scale: 1.026; opacity: .78 }
+    to { scale: 1; opacity: 1 }
+  }
+  :root:not(.skip-entrance) .cover h1 img {
+    animation: title-light .76s var(--ease-paper) backwards;
+  }
+  @keyframes title-light { from { opacity: .1 } }
+  @supports (mask-image: linear-gradient(black, transparent)) {
+    :root:not(.skip-entrance) .cover h1 img {
+      animation: title-ink .84s cubic-bezier(.27,.48,.27,1) backwards;
+    }
+    :root:not(.skip-entrance) .front-title h1 img { animation-duration: 1.18s }
+    @keyframes title-ink {
+      from, to { mask-image: linear-gradient(174deg, #000 39%, transparent 61%); mask-size: 100% 265%; mask-repeat: no-repeat }
+      from { mask-position: 0 100% }
+      to { mask-position: 0 0% }
+    }
+  }
+  :root:not(.skip-entrance) .cover-jump a:first-child::before {
+    animation: cue-down 1.1s .95s var(--ease-paper) 2;
+  }
+  @keyframes cue-down {
+    0%,100% { translate: 0 0 }
+    38% { translate: 0 4px; border-color: #f6dfaa }
+  }
+
+  /* 目次と図版の操作部は、開いた時点から操作できる。 */
+  #siteDrawer[open], #plate[open] { animation: open-sheet .24s ease-out }
+  @keyframes open-sheet { from { opacity: .25 } }
+  #siteDrawer[open] .menu-row a:last-child { animation: menu-label .32s var(--ease-paper) backwards }
+  #siteDrawer[open] .menu-row:nth-child(2) a:last-child { animation-delay: .025s }
+  #siteDrawer[open] .menu-row:nth-child(3) a:last-child { animation-delay: .05s }
+  #siteDrawer[open] .menu-row:nth-child(4) a:last-child { animation-delay: .075s }
+  #siteDrawer[open] .menu-row:nth-child(5) a:last-child { animation-delay: .1s }
+  #siteDrawer[open] .menu-row:nth-child(6) a:last-child { animation-delay: .125s }
+  @keyframes menu-label { from { opacity: .5; translate: 9px 0 } }
+  #siteDrawer[open] .menu-row a:last-child:focus-visible { animation: none }
+  @media(max-width:520px) {
+    #siteDrawer[open] .menu-row a:last-child { animation-name: mobile-label }
+    @keyframes mobile-label { from { opacity: .3 } }
+  }
+  #plate[open] figcaption { animation: art-credit .36s var(--ease-paper) }
+  @keyframes art-credit { from { opacity: .4; translate: 0 6px } }
+  .plate-view img.zoom-step { transition: transform .24s var(--ease-paper) }
+  .filter-panel summary::after { transition: transform .22s var(--ease-paper) }
+  .filter-panel[open] .filter-content { animation: art-credit .2s var(--ease-paper) }
 }
 
 /* Frontispieces */
@@ -195,7 +246,7 @@ dialog::backdrop { background: #0f100f99 }
   clip-path: polygon(0 0,29% 0,29% 100%,71% 100%,71% 0,100% 0,100% 100%,0 100%);
 }
 .see-art span::after { transform: rotate(90deg) }
-.see-art:hover span { transform: scale(1.22) }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) { .see-art:hover span { transform: scale(1.16) } }
 @media(max-width: 660px) {
   .cover-caption { flex-direction: column; align-items: start; gap: 12px; bottom: max(14px,env(safe-area-inset-bottom)) }
   .cover-jump { width: 100%; border-bottom: 1px solid #fff5; padding-bottom: 12px }

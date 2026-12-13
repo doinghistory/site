@@ -123,3 +123,10 @@
   .story:is(:hover,:focus-visible) .story-kind::after { width: 64px }
   .story:is(:hover,:focus-visible) img { filter: brightness(.88) }
 }
+
+@media (prefers-reduced-motion:no-preference) {
+  .reader-heading h1 { animation: open-article .45s var(--ease-paper) }
+  #reader figure img { animation: article-photo .55s ease-out }
+  @keyframes open-article { from { opacity: .45; translate: 0 7px } }
+  @keyframes article-photo { from { opacity: .45 } }
+}

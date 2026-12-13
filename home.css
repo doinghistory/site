@@ -5,9 +5,8 @@
 .page-index .cover { min-height: 460px; color: var(--ivory) }
 .page-index .cover-image {
   inset: 0; height: 100%; object-position: 54% 47%; filter: grayscale(.15) sepia(.14) contrast(.98);
-  transform: scale(1.09); animation: settle 16s ease-out both;
+  transform: scale(1.09);
 }
-@keyframes settle { from { transform: scale(1.15) } to { transform: scale(1.09) } }
 .page-index .cover::before {
   inset: 0;
   background: linear-gradient(90deg,#1610086e, #17120c38 45%, #0b07036b 63%, #130f070d 100%),
@@ -18,7 +17,7 @@
   top: calc(50% + var(--head) * .31); left: 66.5%; transform: translate(-50%,-50%);
   gap: clamp(22px, 2.85vw, 54px); font-family: var(--book);
 }
-.page-index .front-title h1 { position: static; transform: none; flex: none; animation: appear 1.25s ease-out both }
+.page-index .front-title h1 { position: static; transform: none; flex: none }
 .page-index .front-title h1 img {
   width: auto; height: min(66svh,650px,47vw); max-height: none; max-width: none;
   filter: invert(1) sepia(.2) brightness(.98);
@@ -26,7 +25,6 @@
 .front-title .eyebrow {
   writing-mode: vertical-rl; white-space: nowrap; font: 500 14px/1.3 var(--book);
   color: #d2bb89; letter-spacing: .52em; word-spacing: .48em; margin: 8px 0 0 3px;
-  animation: appear 1.1s .24s ease-out both;
 }
 .front-title .eyebrow::after { content: ""; display: inline-block; width: 1px; height: 70px; background: #c5a46e; margin-top: 20px; vertical-align: middle }
 .front-title .lead, .poem p {
@@ -37,12 +35,11 @@
 .lead span, .poem p span { writing-mode: vertical-rl; white-space: nowrap; line-height: 1.25 }
 .front-title .lead {
   font-size: clamp(15px, 2.05svh, 20px); letter-spacing: .2em; gap: 1.55em;
-  margin-top: 3px; animation: appear 1.15s .38s ease-out both;
+  margin-top: 3px;
 }
 .lead ruby { ruby-align: center }
 .lead rt { font-size: .5em; letter-spacing: 0 }
 .lead em { color: #e2c37e; font-style: normal }
-@keyframes appear { from { opacity: 0 } to { opacity: 1 } }
 @media(max-width:660px) {
   .page-index .cover-caption { flex-direction: row; align-items: center; gap: 6px }
   .page-index .cover-jump { width: auto; padding: 0; border: 0 }
@@ -187,7 +184,7 @@
   .front-title { left: auto; right: 5vw; gap: 4.9vw; transform: translateY(-50%); top: 52% }
   .front-title .eyebrow { display: none }
   .page-index .front-title h1 img { height: min(54svh,83vw,500px) }
-  .page-index .cover-image { object-position: 54% center; transform: none; animation: none }
+  .page-index .cover-image { object-position: 54% center; transform: none }
   .page-index .cover::before {
     background: linear-gradient(90deg,#100d0b18,#140f0a63 40%,#140e0961 82%,#140e0922),
       linear-gradient(0deg,#0d0907b0,transparent 27%);
@@ -244,24 +241,76 @@
   .gateway .gate-content { min-width: 43%; padding-inline: 4vw }
   .gateway.miru .backdrop { object-position: center 37% }
 }
-@media(prefers-reduced-motion: no-preference) {
-  @supports(animation-timeline: view()) {
+@media (prefers-reduced-motion: no-preference) {
+  :root:not(.skip-entrance) .front-title .eyebrow {
+    animation: verse .65s .3s var(--ease-paper) backwards;
+  }
+  :root:not(.skip-entrance) .front-title .eyebrow::after {
+    transform-origin: top;
+    animation: gold-rule .68s .45s var(--ease-paper) backwards;
+  }
+  @keyframes gold-rule { from { transform: scaleY(0) } }
+  :root:not(.skip-entrance) .front-title .lead span {
+    animation: verse .7s .42s var(--ease-paper) backwards;
+  }
+  :root:not(.skip-entrance) .front-title .lead span:nth-child(2) { animation-delay: .56s }
+  :root:not(.skip-entrance) .front-title .lead span:nth-child(3) { animation-delay: .70s }
+  @keyframes verse {
+    from { opacity: 0; translate: 0 -8px }
+    to { opacity: 1; translate: 0 0 }
+  }
+  #era-index[open] #era-links { animation: art-credit .24s var(--ease-paper) }
+  .quick summary::after { transition: rotate .28s var(--ease-paper) }
+  .quick details[open] summary::after { rotate: 180deg }
+
+  /* スクロール量で進む区間。未対応のブラウザでは全体をそのまま表示。 */
+  @supports (animation-timeline: view()) and (animation-range: entry 5% entry 50%) {
+    .emaki { view-timeline: --eras }
+    .era > a::before {
+      animation: mark-era ease-out backwards; animation-timeline: --eras;
+      animation-range: entry 40% entry 72%;
+    }
+    .era:nth-child(2) > a::before { animation-range: entry 46% entry 78% }
+    .era:nth-child(3) > a::before { animation-range: entry 52% entry 84% }
+    .era:nth-child(n+4) > a::before { animation-range: entry 58% entry 90% }
+    @keyframes mark-era { from { scale: .4; opacity: .25 } to { scale: 1; opacity: 1 } }
+
+    .poem { view-timeline: --kuya }
+    .poem > img {
+      animation: light-statue linear both; animation-timeline: --kuya;
+      animation-range: entry 5% entry 85%;
+    }
+    @keyframes light-statue { from { opacity: .34 } to { opacity: 1 } }
+    .poem p span {
+      animation: poem-column var(--ease-paper) both; animation-timeline: --kuya;
+      animation-range: entry 3% entry 37%;
+    }
+    .poem p span:nth-child(2) { animation-range: entry 13% entry 47% }
+    .poem p span:nth-child(3) { animation-range: entry 23% entry 57% }
+    @keyframes poem-column {
+      from { opacity: .08; translate: 0 -12px }
+      to { opacity: 1; translate: 0 0 }
+    }
+
     .gateway { view-timeline: --scene }
     .gateway .backdrop {
       animation: pass-by linear both; animation-timeline: --scene;
       animation-range: entry 0% exit 100%;
     }
-    .gate-content {
-      animation: show-title linear both; animation-timeline: --scene;
-      animation-range: entry 0% entry 48%;
-    }
     @keyframes pass-by {
-      from { transform: translateY(-4%) scale(1.09) }
-      to { transform: translateY(4%) scale(1.09) }
+      from { transform: translateY(-2.5%) scale(1.055) }
+      to { transform: translateY(2.5%) scale(1.055) }
     }
-    @keyframes show-title {
-      from { opacity: .3; transform: translateY(26px) }
-      to { opacity: 1; transform: translateY(0) }
+    .gate-content h2, .gate-content nav, .gate-content .gate-target {
+      animation: gate-arrival var(--ease-paper) both; animation-timeline: --scene;
+      animation-range: entry 4% entry 37%;
+    }
+    .gate-content nav { animation-range: entry 15% entry 48% }
+    .gate-content .gate-target { animation-range: entry 28% entry 58% }
+    .gate-content:focus-within > * { animation: none }
+    @keyframes gate-arrival {
+      from { opacity: .42; translate: 0 14px }
+      to { opacity: 1; translate: 0 0 }
     }
   }
 }

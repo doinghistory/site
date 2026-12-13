@@ -13,7 +13,8 @@
         <i aria-hidden="true"></i>${r.duration ? `<time>${escape(r.duration)}</time>` : ''}
       </div>`;
   }
-  function feature() {
+  function feature(direction = 0) {
+    slide += direction;
     const lessons = rows.filter(r => type(r) === '授業動画');
     const picks = lessons.length ? lessons : rows;
     $('.featured').hidden = !picks.length;
@@ -27,6 +28,7 @@
         ${r.desc ? `<p>${escape(r.desc)}</p>` : ''}
         <span class="watch">${r.id ? 'YouTubeで見る' : '動画を開く'} <i class="external" aria-hidden="true"></i></span>
       </div></a>`;
+    if (direction) $('.film-lead').classList.add(direction > 0 ? 'forward' : 'backward');
     $('.film-controls').hidden = picks.length < 2;
     $('#slide-count').textContent = (slide+1)+' / '+picks.length;
   }
@@ -44,8 +46,8 @@
   document.addEventListener('error', e => {
     if (e.target.matches?.('.film-image img')) e.target.remove();
   },true);
-  $('#previous').addEventListener('click', () => { slide--; feature(); });
-  $('#next').addEventListener('click', () => { slide++; feature(); });
+  $('#previous').addEventListener('click', () => feature(-1));
+  $('#next').addEventListener('click', () => feature(1));
   render();
   feature();
   Catalog.refresh(data => {

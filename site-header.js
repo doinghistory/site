@@ -1,6 +1,18 @@
 (() => {
   'use strict';
   const root = document.body.dataset.root;
+  const page = document.documentElement;
+  if (location.hash || performance.getEntriesByType('navigation')[0]?.type === 'back_forward') {
+    page.classList.add('skip-entrance');
+  }
+  // Keep deep links and long jumps instant. Animate only short moves within a page.
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    if (!link?.hash || link.origin !== location.origin || link.pathname !== location.pathname) return;
+    const target = document.getElementById(link.hash.slice(1));
+    page.classList.toggle('short-jump', !!target && Math.abs(target.getBoundingClientRect().top) < 2 * innerHeight);
+  }, true);
+
   const header = document.querySelector('.site-header');
   const cover = document.querySelector('.cover');
   const opener = document.querySelector('.site-menu-button');
@@ -41,7 +53,11 @@
     <div class="menu-end"><a href="${root}index.html">トップページ</a><a href="${root}index.html#era-index">時代別索引</a></div>`;
   const rows = menu.querySelectorAll('.menu-row');
   function selectImage(row) {
-    rows.forEach(item => item.classList.toggle('selected',item === row));
+    if (row.classList.contains('selected')) return;
+    for (const item of rows) {
+      item.classList.toggle('previous', menu.open && item.classList.contains('selected'));
+      item.classList.toggle('selected', item === row);
+    }
   }
   rows.forEach(row => {
     row.addEventListener('pointerenter',() => selectImage(row));

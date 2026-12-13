@@ -40,7 +40,7 @@
 .books small { display: block; font-size: 13px; color: var(--sub); letter-spacing: .08em; margin-bottom: 8px }
 .books strong { font: 500 clamp(23px,2.3vw,38px)/1.5 var(--serif); letter-spacing: .045em }
 .books a:hover strong { color: var(--red) }
-.books a:hover img { transform: translateY(-4px) }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) { .books a:hover img { transform: translateY(-4px) } }
 /* The choice of practice materials */
 .practice-menu { display: grid; grid-template-columns: repeat(3,1fr); gap: 3% }
 .practice-menu a { position: relative; display: flex; align-items: stretch; justify-content: space-between; gap: 18px; border-block: 1px solid var(--ink); padding-block: 16px }
@@ -210,4 +210,15 @@
   .practice-menu a:is(:hover,:focus-visible) img { filter: brightness(.85) }
   .tabline [aria-pressed=true]::after, .subline [aria-pressed=true]::after { animation: underline-enter .24s ease-out }
   @keyframes underline-enter { from { transform: scaleX(0) } }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .film-lead.forward { --step: 14px }
+  .film-lead.backward { --step: -14px }
+  .film-lead:is(.forward,.backward) .film-image img,
+  .film-lead:is(.forward,.backward) > div:last-child {
+    animation: next-film .32s var(--ease-paper) backwards;
+  }
+  .film-lead:is(.forward,.backward) > div:last-child { animation-delay: .04s }
+  @keyframes next-film { from { opacity: .4; translate: var(--step) 0 } }
 }
