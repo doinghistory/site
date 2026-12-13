@@ -15,6 +15,34 @@
       credit: figure.querySelector('figcaption').innerHTML
     }));
 
+  // The outgoing frame keeps travelling until it is completely covered.
+  const interval = 8600;
+  const overlap = 2500;
+  const travel = interval + overlap + 700;
+  const paths = [
+    // 中宮寺 — 顔から光背へ、少しずつ引く
+    ['translate3d(-3.6%, 2.1%, 0) scale(1.225)', 'translate3d(1.6%, -1%, 0) scale(1.055)'],
+    // 洛中洛外図 — 金雲に沿って横にたどる
+    ['translate3d(-8.5%, -1.6%, 0) scale(1.23)', 'translate3d(8.5%, 1.6%, 0) scale(1.2)'],
+    // 瑠璃光院 — 庭とその映り込みへ寄る
+    ['translate3d(-1%, -.6%, 0) scale(1.04)', 'translate3d(4.5%, -4.7%, 0) scale(1.24)']
+  ];
+
+  // Decode just the next work before the transition. A slow connection
+  // never interrupts the movement of the picture already on screen.
+  let preload;
+  function prepare(i) {
+    if (preload?.index === i) return preload;
+    const photo = new Image();
+    photo.alt = art[i].alt;
+    photo.className = 'cover-image';
+    photo.dataset.scene = i;
+    photo.src = art[i].src;
+    const ready = photo.decode().then(() => photo, () => null);
+    preload = {index:i, ready};
+    return preload;
+  }
+
   // Pause the cover while it is off screen or a dialog is open.
   function autoplay(element, button, name, delay, next, onState = () => {}) {
     let enabled = !reduced.matches;
@@ -67,11 +95,16 @@
 
   function pan() {
     drift = null;
-    if (!picture.animate || !moving) return;
-    const frames = current === 1
-      ? [{scale:'1.09',translate:'-2% 0'}, {scale:'1.045',translate:'1.8% 0'}]
-      : [{scale:'1.062',translate:'.65% .35%'}, {scale:'1.005',translate:'0 0'}];
-    drift = picture.animate(frames, {duration:15500, direction:'alternate', iterations:Infinity, easing:'linear'});
+    if (!picture.animate || (reduced.matches && !moving)) return;
+    // Keep the face in the frame on narrow portrait screens.
+    const portrait = current === 0 && cover.clientWidth < cover.clientHeight;
+    const frames = portrait
+      ? ['translate3d(5.8%, 2.6%, 0) scale(1.18)', 'translate3d(1.8%, -1.6%, 0) scale(1.05)']
+      : paths[current];
+    drift = picture.animate({transform:frames}, {
+      duration:travel, easing:'linear', iterations:Infinity, direction:'alternate'
+    });
+    if (!moving) drift.pause();
   }
   function setCaption(i) {
     const entry = art[i];
@@ -88,19 +121,18 @@
   async function show(i, manual) {
     const id = ++request;
     if (i === current) return;
-    const next = new Image();
-    next.src = art[i].src;
-    next.alt = art[i].alt;
-    next.className = 'cover-image';
-    next.dataset.scene = i;
-    try { await next.decode(); }
-    catch {
+    const pending = prepare(i);
+    const next = await pending.ready;
+    if (id !== request) return;
+    if (!next) {
+      if (preload === pending) preload = null;
       unavailable.add(i);
-      if (id === request && !manual && moving) advanceScene();
+      if (!manual && moving) advanceScene();
       return;
     }
     unavailable.delete(i);
-    if (id !== request || plate.open || (!manual && !moving)) return;
+    if (plate.open || (!manual && !moving)) return;
+    preload = null;
     clearTimeout(captionTimer);
     dissolve?.finish();
     const previous = picture;
@@ -113,12 +145,13 @@
     function clear() {
       oldDrift?.cancel();
       previous.remove();
+      if (moving && picture === next) prepare((i + 1) % art.length);
     }
     if (reduced.matches || !next.animate) {
       setCaption(i);
       return clear();
     }
-    const duration = manual ? 650 : 2100;
+    const duration = manual ? 650 : overlap;
     captionTimer = setTimeout(() => { if (!plate.open) setCaption(i); }, duration / 2);
     dissolve = next.animate([{opacity:0},{opacity:1}], {duration, easing:'ease-in-out'});
     dissolve.finished.then(clear);
@@ -139,11 +172,15 @@
   picture.dataset.scene = '0';
   keys[0].setAttribute('aria-current','true');
   scenes.hidden = false;
-  const background = autoplay(cover, scenes.querySelector('.play-toggle'), '背景の動き', 10500,
+  const background = autoplay(cover, scenes.querySelector('.play-toggle'), '背景の動き', interval,
     advanceScene, playing => {
+      if (moving === playing) return;
       moving = playing;
-      if (playing) { if (drift) drift.play(); else pan(); }
-      else {
+      if (playing) {
+        if (drift) drift.play();
+        else pan();
+        if (!preload) prepare((current + 1) % art.length);
+      } else {
         drift?.pause();
         if (dissolve?.playState === 'running' && !plate.open) {
           clearTimeout(captionTimer);
