@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>学ぶ｜6つの試作</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#191914;font:16px "Yu Mincho","Hiragino Mincho ProN",serif}
+header,nav,form,footer{display:flex;align-items:center;justify-content:space-between}
+header{background:#141512;color:white;height:56px;padding:0 5vw}
+header img{width:94px;filter:brightness(0) invert(1)}
+button,input,select{color:inherit;background:transparent;border:0;font:inherit;padding:0;cursor:pointer}
+select{max-width:59vw;font:15px Georgia;padding:10px 0}
+option{color:black}
+main{max-width:1150px;margin:auto;padding:0 4vw;text-align:center}
+form{margin:12px auto;width:min(100%,510px);border-bottom:1px solid #999}
+input{min-width:0;flex:1;padding:11px 0;cursor:text}
+form button{padding:10px;color:#94321d}
+nav{max-width:530px;margin:auto}
+nav button{font-size:14px;padding:12px 2px}
+[aria-pressed=true]{color:#992e18;text-decoration:underline;text-underline-offset:7px}
+section{height:clamp(320px,60svh,700px);position:relative;overflow:hidden;isolation:isolate;touch-action:none}
+.tile{position:absolute;background-size:cover;background-position:center;display:flex;align-items:end;text-align:left;color:white;overflow:hidden}
+.tile span{width:100%;padding:16px 6px 6px;background:linear-gradient(transparent,#000b);font-size:14px}
+.tile:hover,.tile:focus-visible{outline:2px solid #ba4626;outline-offset:-2px;z-index:150!important}
+.wall{perspective:900px}
+.wall .tile:hover,.wall .tile:focus-visible{scale:1.32}
+.ink{overflow:auto;touch-action:pan-y;text-align:left}
+.ink button{position:relative;width:100%;min-height:78px;padding:14px 4%;font-size:clamp(20px,4vw,36px);text-align:left;border-bottom:1px solid #ccc}
+.ink i{position:absolute;inset:0;background-size:cover;background-position:center;z-index:-1;clip-path:circle(0 at 75% 50%);transition:clip-path .55s;mask-image:linear-gradient(90deg,transparent 15%,black 90%)}
+.ink button:is(:hover,:focus,.active) i{clip-path:circle(100% at 75% 50%)}
+.ink b{font-weight:400;text-shadow:0 0 6px white,0 0 12px white}
+.look .tile{transition:transform .55s}
+.look span{padding:55px 20px 23px;font-size:clamp(22px,4vw,46px)}
+.desk{background:#f6f5ef}
+.desk .tile{box-shadow:0 8px 18px #28170126;border:4px solid white}
+footer{max-width:520px;margin:auto;font-size:13px}
+footer button{font-size:24px;padding:12px}
+dialog{padding:0;width:min(92vw,600px);border:0;color:inherit}
+dialog::backdrop{background:#10100ec9}
+dialog img{width:100%;height:35svh;object-fit:cover}
+article{padding:24px 8% 40px}
+article button{float:right}
+h1{font-weight:400}
+small,a{color:#92341d}
+#note{font-size:12px;color:#766e63;margin:4px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<header><a href="../"><img src="../header-brand.png" alt="歴史する"></a><select aria-label="試作を選ぶ"></select></header>
+<main>
+<form><input aria-label="授業番号・題名" placeholder="授業番号・題名" required list="titles"><datalist id="titles"></datalist><button>開く ↗</button></form>
+<nav></nav><section></section>
+<footer><button aria-label="前へ">←</button><output></output><button aria-label="次へ">→</button></footer>
+<p id="note">比較用サンプル　全100回</p>
+</main>
+<dialog><img alt=""><article><button autofocus>閉じる ×</button><small></small><h1></h1><p></p><a target="_blank" rel="noopener">配布プリントを開く ↗</a></article></dialog>
+<script src="../materials-data.js"></script>
+<script>
+const $=s=>document.querySelector(s)
+const stage=$('section'), menu=$('select'), sheet=$('dialog'), field=$('input')
+const groups=[
+ '旧石器時代 縄文文化 弥生文化 邪馬台国 古墳文化 ヤマト政権 仏教伝来 飛鳥文化 大化の改新 律令国家 平城京 天平文化 平安京 摂関政治 国風文化 荘園の発達 院政 平氏政権',
+ '鎌倉幕府 御恩と奉公 承久の乱 執権政治 鎌倉文化 蒙古襲来 建武の新政 南北朝 室町幕府 日明貿易 室町文化 惣村 一揆 応仁の乱 戦国大名',
+ '鉄砲伝来 キリスト教 織田信長 豊臣秀吉 太閤検地 桃山文化 江戸幕府 幕藩体制 参勤交代 朱印船貿易 海禁政策 琉球と蝦夷地 三都の発達 元禄文化 享保の改革 田沼政治 寛政の改革 化政文化 天保の改革 蘭学 海防',
+ '開国 明治維新 中央集権化 地租改正 文明開化 殖産興業 自由民権運動 大日本帝国憲法 条約改正 日清戦争 日露戦争 産業革命 社会運動 明治文化 第一次世界大戦 米騒動 政党内閣 関東大震災 普通選挙 大衆文化 昭和恐慌 満州事変 日中戦争 総力戦体制 太平洋戦争 終戦',
+ '占領政策 日本国憲法 農地改革 冷戦 講和条約 高度経済成長 安保闘争 東京五輪 公害問題 沖縄返還 石油危機 日中国交正常化 バブル経済 冷戦の終結 阪神・淡路大震災 地方分権 少子高齢化 東日本大震災 グローバル化 現代の日本'
+]
+const sources=[[5,6,7,8,1],[9,10,11,17],[27,21,10,19],[12,13,14,15],[23,4,15,16]]
+const lessons=groups.flatMap((line,g)=>line.split(' ').map((title,j)=>{
+ const pic=sources[g][j%sources[g].length]
+ return {title,g,url:'../assets/top-inline-'+String(pic).padStart(2,'0')+'.jpg'}
+}))
+lessons.forEach((l,i)=>{l.n=i+1; l.label=l.n+'　'+l.title; $('#titles').append(new Option(l.label,l.label))})
+const names=['History Gallery','Orbit Sphere','Ink Reveal','Infinite Gallery','Runway Lookbook','Interactive Portfolio']
+const hints=['図版を選択・時代で拡大','左右に回して選択','授業名を選択','上下左右にドラッグ','左右にスワイプ','写真を動かす・タップで開く']
+names.forEach((name,i)=>menu.add(new Option((i+1)+' / '+name,i)))
+let mode=0, era=0, list=lessons, offset=0, x=0,y=0, drag=null, moved=false
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const wrap=(n,m)=>((n%m)+m)%m
+function openLesson(l,origin){
+ const file=window.MATERIALS_SNAPSHOT?.find(row=>row.url&&row.title.includes(l.title)&&parseInt(row.title)===l.n)
+ $('dialog img').src=l.url
+ $('small').textContent='第'+l.n+'回　／　試作'
+ $('h1').textContent=l.title
+ $('article p').textContent=file?.desc||'教材の選択を試すためのサンプルです。'
+ $('article a').hidden=!file
+ if(file)$('article a').href=file.url
+ sheet.showModal()
+ if(!reduced.matches){
+ const r=origin.getBoundingClientRect()
+ sheet.animate([{transform:'translate('+(r.x+r.width/2-innerWidth/2)+'px,'+(r.y+r.height/2-innerHeight/2)+'px) scale(.15)'},{transform:'none'}],{duration:430,easing:'cubic-bezier(.2,.8,.2,1)'})
+ }
+}
+$('article button').onclick=()=>sheet.close()
+field.oninput=()=>field.setCustomValidity('')
+$('form').onsubmit=e=>{
+ e.preventDefault()
+ const q=field.value.normalize('NFKC').trim()
+ const match=lessons.find(l=>l.n===Number(q)||l.label.normalize('NFKC')===q||l.title===q)
+ if(match){field.blur();openLesson(match,field)}
+ else{field.setCustomValidity('1〜100の番号か候補の授業名を選んでください');field.reportValidity()}
+}
+const eras=['全体','原始・古代','中世','近世','近代','現代']
+eras.forEach((name,i)=>{
+ const btn=document.createElement('button')
+ btn.textContent=name
+ btn.onclick=()=>{era=i;reset()}
+ $('nav').append(btn)
+})
+function tile(l){
+ const b=document.createElement('button')
+ b.setAttribute('aria-label',l.label)
+ b.title=l.label
+ b.onclick=e=>{if(!moved||!e.detail)openLesson(l,b)}
+ if(mode===2){
+ b.innerHTML='<i></i><b>'+l.label+'</b>'
+ b.firstChild.style.backgroundImage='url('+l.url+')'
+ if(!stage.children.length)b.className='active'
+ b.onpointerenter=()=>{stage.querySelector(".active")?.classList.remove("active");b.classList.add("active")}
+ }else{
+ b.className='tile'
+ b.style.backgroundImage='url('+l.url+')'
+ b.style.backgroundPosition=(20+l.n*17%61)+'% '+(15+l.n*31%71)+'%'
+ if(mode>=3||mode===0&&era)b.innerHTML='<span>'+l.label+'</span>'
+ }
+ stage.append(b)
+ return b
+}
+function place(b,left,top,w,h,transform='',z=1){
+ Object.assign(b.style,{left:left+'px',top:top+'px',width:w+'px',height:h+'px',transform,zIndex:z})
+}
+function layout(){
+ const W=stage.clientWidth,H=stage.clientHeight,N=list.length
+ if(mode===2)return
+ const nodes=stage.children
+ if(mode===0){
+ const cols=era?(W<550?3:5):10
+ const w=W/cols,h=H/Math.ceil(N/cols)
+ list.forEach((l,i)=>{
+ const col=i%cols,row=Math.floor(i/cols),bend=(col-(cols-1)/2)/cols
+ const scale=era?1:.76+.83*bend*bend
+ place(nodes[i],col*w+2,H/2+(row*h-H/2)*scale+1,w-4,h*scale-3,'rotateY('+(-bend*50)+'deg)')
+ })
+ }else if(mode===1){
+ const R=Math.min(W,H)*.408
+ list.forEach((l,i)=>{
+ const v=1-2*(i+.5)/N, angle=i*2.39996+x
+ const ring=Math.sqrt(1-v*v),depth=Math.cos(angle)*ring
+ const size=R*(N>30?.26:.47)*(1+depth*.37)
+ const b=nodes[i]
+ place(b,W/2+R*Math.sin(angle)*ring-size/2,H/2+R*v-size*.37,size,size*.74,'rotateY('+Math.sin(angle)*42+'deg)',Math.round(60+depth*50))
+ b.style.opacity=depth<0?.22:1
+ })
+ }else if(mode===3){
+ const w=Math.min(239,W*.46),h=w*.85,cols=Math.ceil(W/w)+2,rows=Math.ceil(H/h)+2
+ for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+ const col=i-1-Math.floor(x/w),row=j-1-Math.floor(y/h)
+ const l=list[wrap(row*10+col,N)],k=j*cols+i
+ let b=nodes[k]
+ if(!b||b.title!==l.label){
+ const next=tile(l)
+ if(b)b.replaceWith(next)
+ b=next
+ }
+ place(b,(i-1)*w+wrap(x,w),(j-1)*h+wrap(y,h),w-10,h-10)
+ }
+ while(nodes.length>cols*rows)stage.lastChild.remove()
+ }else if(mode===4){
+ const w=Math.min(W*.71,H*.83)
+ for(let j=0;j<5;j++){
+ const i=wrap(offset+j-2,N),b=nodes[i]
+ b.hidden=false
+ place(b,(W-w)/2,H*.04,w,H*.92,'translateX('+((j-2)*104)+'%) scale('+(j===2?1:.79)+')',4-Math.abs(j-2))
+ }
+ }else{
+ const cols=W<600?2:3,w=W/(cols+.22),h=H/3.5
+ Array.from(nodes).forEach((b,i)=>place(b,(i%cols+.1)*W/cols,(Math.floor(i/cols)+.21)*H/3,w,h,'rotate('+[4,-7,2,-4,6,-2,3,-3,4][i]+'deg)',i+1))
+ }
+}
+function render(){
+ stage.replaceChildren()
+ stage.className=['wall','orbit','ink','plane','look','desk'][mode]
+ stage.scrollTop=0
+ drag=null
+ if(mode!==3){
+ const count=mode===5?(stage.clientWidth<600?6:9):list.length
+ for(let i=0;i<count;i++){
+ const b=tile(list[wrap(i+(mode===5?offset:0),list.length)])
+ if(mode===4)b.hidden=true
+ }
+ }
+ layout()
+ if(!reduced.matches)stage.animate([{opacity:.3,transform:'scale(.96)'},{opacity:1,transform:'none'}],350)
+}
+function reset(){
+ list=lessons.filter(l=>!era||l.g===era-1)
+ Array.from($('nav').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===era))
+ offset=x=y=0
+ $('output').textContent=hints[mode]
+ render()
+}
+function step(d){
+ if(mode===0){era=wrap(era+d,6);reset()}
+ if(mode===1){x+=d*.7;layout()}
+ if(mode===2)stage.scrollBy({top:d*stage.clientHeight*.8,behavior:reduced.matches?'instant':'smooth'})
+ if(mode===3){x-=d*Math.min(239,stage.clientWidth*.46);layout()}
+ if(mode===4){
+ offset=wrap(offset+d,list.length)
+ Array.from(stage.children).forEach((b,i)=>b.hidden=Math.min(wrap(i-offset,list.length),wrap(offset-i,list.length))>2)
+ layout()
+ }
+ if(mode===5){offset=wrap(offset+d*stage.children.length,list.length);render()}
+}
+document.querySelectorAll('footer button').forEach((b,i)=>b.onclick=()=>step(i?1:-1))
+stage.onpointerdown=e=>{
+ moved=false
+ if(mode===0)return
+ const b=e.target.closest('button')||stage
+ if(mode!==2)b.setPointerCapture(e.pointerId)
+ drag={b,start:e.clientX,last:e.clientX,top:e.clientY}
+}
+stage.onpointermove=e=>{
+ if(!drag)return
+ const dx=e.clientX-drag.last,dy=e.clientY-drag.top
+ if(!moved&&Math.hypot(dx,dy)<6)return
+ if(mode===3&&!moved)stage.setPointerCapture(e.pointerId)
+ moved=true
+ drag.last=e.clientX;drag.top=e.clientY
+ if(mode===1){x+=dx*.012;layout()}
+ if(mode===3){x+=dx;y+=dy;layout()}
+ if(mode===5&&drag.b!==stage){
+ const b=drag.b
+ b.style.left=Math.max(0,Math.min(stage.clientWidth-b.offsetWidth,b.offsetLeft+dx))+'px'
+ b.style.top=Math.max(0,Math.min(stage.clientHeight-b.offsetHeight,b.offsetTop+dy))+'px'
+ stage.querySelectorAll('button').forEach(el=>el.style.zIndex=1)
+ b.style.zIndex=10
+ }
+}
+stage.onpointerup=e=>{
+ if(drag&&mode===4&&Math.abs(e.clientX-drag.start)>30)step(e.clientX<drag.start?1:-1)
+ drag=null
+}
+stage.onpointercancel=()=>drag=null
+window.addEventListener("pointerup",()=>drag=null)
+function route(){
+ mode=Math.max(0,Math.min(5,parseInt(location.hash.slice(1))-1||0))
+ menu.selectedIndex=mode
+ reset()
+}
+menu.onchange=()=>location.hash=menu.selectedIndex+1
+window.onhashchange=route
+window.onresize=()=>{if(document.activeElement!==field)render()}
+route()
+</script>
+</html>
