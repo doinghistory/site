@@ -46,12 +46,33 @@ h1{font-weight:400}
 small,a{color:#92341d}
 #note{font-size:12px;color:#766e63;margin:4px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+[hidden]{display:none!important}
+#tools{display:flex;align-items:center;margin:auto;max-width:680px;border-bottom:1px solid #ddd}
+#tools strong{margin-right:auto;font-weight:400;letter-spacing:.12em}
+#tools button{min-width:46px;height:48px;font-size:14px}
+#tools svg{vertical-align:middle;width:21px;fill:none;stroke:currentColor;stroke-width:1.6}
+.catalog{overflow:auto;touch-action:pan-y}
+.catalog button{display:flex;align-items:center;width:100%;gap:18px;text-align:left;border-bottom:1px solid #ddd;padding:9px 0;font-size:18px}
+.catalog button:hover{color:#963622}
+.catalog i{width:76px;height:54px;background-size:cover;background-position:center}
+.catalog button:after{content:"↗";margin-left:auto;padding-right:10px}
+.catalog,.zoom{max-width:680px;margin:auto}
+.zoom{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;overflow:auto;touch-action:pan-y;align-content:start}
+.zoom .tile{position:relative;min-height:105px}
+.zoom span{font-size:14px;line-height:1.35;overflow-wrap:anywhere;background:linear-gradient(transparent,#000e)}
+.wall .picked{scale:1.42;z-index:160!important;outline:2px solid white;outline-offset:-2px}
+#preview{color:#872c1b;font-size:17px;min-height:44px}
+@media(max-width:370px){.zoom{grid-template-columns:repeat(2,1fr)}}
 </style>
 <header><a href="../"><img src="../header-brand.png" alt="歴史する"></a><select aria-label="試作を選ぶ"></select></header>
 <main>
+<div id="tools" hidden><strong>授業プリント</strong>
+<button id="view">☰　一覧</button>
+<button id="search" aria-label="教材を検索" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg></button></div>
 <form><input aria-label="授業番号・題名" placeholder="授業番号・題名" required list="titles"><datalist id="titles"></datalist><button>開く ↗</button></form>
 <nav></nav><section></section>
-<footer><button aria-label="前へ">←</button><output></output><button aria-label="次へ">→</button></footer>
+<footer><button aria-label="前へ">←</button><output></output><button hidden id="preview"></button><button aria-label="次へ">→</button></footer>
 <p id="note">比較用サンプル　全100回</p>
 </main>
 <dialog><img alt=""><article><button autofocus>閉じる ×</button><small></small><h1></h1><p></p><a target="_blank" rel="noopener">配布プリントを開く ↗</a></article></dialog>
@@ -108,12 +129,41 @@ eras.forEach((name,i)=>{
  btn.onclick=()=>{era=i;reset()}
  $('nav').append(btn)
 })
+let catalog=false
+const view=$('#view'), search=$('#search'), preview=$('#preview')
+search.onclick=()=>{
+ $('form').hidden=!$('form').hidden
+ search.setAttribute('aria-expanded',String(!$('form').hidden))
+ if(!$('form').hidden)field.focus()
+}
+view.onclick=()=>{
+ catalog=!catalog
+ view.textContent=catalog?'▦　図版':'☰　一覧'
+ render()
+}
+function inspect(b){
+ if(!b||!stage.contains(b))return
+ stage.querySelector('.picked')?.classList.remove('picked')
+ b.classList.add('picked')
+ preview.hidden=false
+ $('output').hidden=true
+ preview.textContent=b.title+' ↗'
+ preview.onclick=()=>openLesson(lessons[Number(b.dataset.n)-1],preview)
+}
 function tile(l){
  const b=document.createElement('button')
  b.setAttribute('aria-label',l.label)
  b.title=l.label
+ b.dataset.n=l.n
+ if(!mode){
+ b.onfocus=()=>inspect(b)
+ b.onpointerenter=e=>{if(e.pointerType==='mouse')inspect(b)}
+ }
  b.onclick=e=>{if(!moved||!e.detail)openLesson(l,b)}
- if(mode===2){
+ if(!mode&&catalog){
+ b.innerHTML='<i></i>'+l.label
+ b.firstChild.style.backgroundImage='url('+l.url+')'
+ }else if(mode===2){
  b.innerHTML='<i></i><b>'+l.label+'</b>'
  b.firstChild.style.backgroundImage='url('+l.url+')'
  if(!stage.children.length)b.className='active'
@@ -132,7 +182,7 @@ function place(b,left,top,w,h,transform='',z=1){
 }
 function layout(){
  const W=stage.clientWidth,H=stage.clientHeight,N=list.length
- if(mode===2)return
+ if(mode===2||(!mode&&(era||catalog)))return
  const nodes=stage.children
  if(mode===0){
  const cols=era?(W<550?3:5):10
@@ -179,8 +229,18 @@ function layout(){
  }
 }
 function render(){
+ const old=new Map()
+ if(!mode&&!reduced.matches){
+ for(const b of stage.children)old.set(b.dataset.n,b.getBoundingClientRect())
+ }
+ preview.hidden=true
+ $('output').hidden=false
+ if(!mode)$('output').textContent=catalog?'授業名を選択':era?'図版をタップして開く':'なぞって授業名を確認'
+
  stage.replaceChildren()
  stage.className=['wall','orbit','ink','plane','look','desk'][mode]
+ if(!mode&&catalog)stage.className='catalog'
+ else if(!mode&&era)stage.className='zoom'
  stage.scrollTop=0
  drag=null
  if(mode!==3){
@@ -191,7 +251,15 @@ function render(){
  }
  }
  layout()
- if(!reduced.matches)stage.animate([{opacity:.3,transform:'scale(.96)'},{opacity:1,transform:'none'}],350)
+ if(old.size){
+ for(const b of stage.children){
+ const from=old.get(b.dataset.n),to=b.getBoundingClientRect()
+ if(!from||to.top>stage.getBoundingClientRect().bottom)continue
+ const pic=catalog?b.firstChild:b
+ const target=pic.getBoundingClientRect()
+ pic.animate([{translate:(from.x-target.x+(from.width-target.width)/2)+'px '+(from.y-target.y+(from.height-target.height)/2)+'px',scale:from.width/target.width+' '+from.height/target.height},{translate:'0px',scale:'1'}],{duration:470,easing:'cubic-bezier(.2,.8,.2,1)'})
+ }
+ }else if(!reduced.matches)stage.animate([{opacity:.3,transform:'scale(.96)'},{opacity:1,transform:'none'}],350)
 }
 function reset(){
  list=lessons.filter(l=>!era||l.g===era-1)
@@ -215,7 +283,7 @@ function step(d){
 document.querySelectorAll('footer button').forEach((b,i)=>b.onclick=()=>step(i?1:-1))
 stage.onpointerdown=e=>{
  moved=false
- if(mode===0)return
+ if(!mode&&(era||catalog))return
  const b=e.target.closest('button')||stage
  if(mode!==2)b.setPointerCapture(e.pointerId)
  drag={b,start:e.clientX,last:e.clientX,top:e.clientY}
@@ -227,6 +295,7 @@ stage.onpointermove=e=>{
  if(mode===3&&!moved)stage.setPointerCapture(e.pointerId)
  moved=true
  drag.last=e.clientX;drag.top=e.clientY
+ if(!mode)inspect(document.elementFromPoint(e.clientX,e.clientY)?.closest('.tile'))
  if(mode===1){x+=dx*.012;layout()}
  if(mode===3){x+=dx;y+=dy;layout()}
  if(mode===5&&drag.b!==stage){
@@ -246,11 +315,14 @@ window.addEventListener("pointerup",()=>drag=null)
 function route(){
  mode=Math.max(0,Math.min(5,parseInt(location.hash.slice(1))-1||0))
  menu.selectedIndex=mode
+ $('#tools').hidden=mode!==0
+ $('form').hidden=mode===0
+ search.setAttribute('aria-expanded','false')
  reset()
 }
 menu.onchange=()=>location.hash=menu.selectedIndex+1
 window.onhashchange=route
-window.onresize=()=>{if(document.activeElement!==field)render()}
+new ResizeObserver(()=>layout()).observe(stage)
 route()
 </script>
 </html>
