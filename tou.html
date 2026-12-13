@@ -11,13 +11,14 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="common.css?v=20261213h">
   <link rel="stylesheet" href="materials.css?v=20261213i">
-  <link rel="stylesheet" href="book-showcase.css?v=20261213j">
+  <link rel="stylesheet" href="book-showcase.css?v=20261213k">
   <script defer src="art-viewer.js?v=20261213d"></script>
   <script defer src="site-header.js?v=20261213h"></script>
   <script defer src="site-config.js?v=20261213a"></script>
   <script defer src="tou-data.js?v=20261213a"></script>
   <script defer src="catalog.js?v=20261213i"></script>
-  <script defer src="tou.js?v=20261213j"></script>
+  <script defer src="workbook-data.js?v=1"></script>
+  <script defer src="tou.js?v=20261213k"></script>
 </head>
 <body class="page-tou" data-root="" id="top">
   <a class="skip" href="#apps-title">演習アプリ・プリントへ</a>
@@ -52,13 +53,14 @@
   </dialog>
 <main class="sheet">
     <section id="choices" aria-labelledby="apps-title">
-      <div class="book-copy"><p class="book-kicker">解く</p><h2 id="apps-title">一問一答</h2><p id="book-publisher">山川出版社</p><a class="book-open" id="book-open" href="https://doinghistory.github.io/nihonshi-q-a/" target="_blank" rel="noopener noreferrer">演習を始める <span aria-hidden="true">⟶</span></a><div class="book-switch" role="group" aria-label="参考書を選ぶ"><button type="button" data-book="0" aria-pressed="true">一問一答</button><button type="button" data-book="1" aria-pressed="false">時代と流れ</button></div></div>
+      <div class="book-copy"><p class="book-kicker">解く</p><h2 id="apps-title">一問一答</h2><p id="book-publisher">山川出版社</p><a class="book-open" id="book-open" href="https://doinghistory.github.io/nihonshi-q-a/" target="_blank" rel="noopener noreferrer">演習を始める <span aria-hidden="true">⟶</span></a><div class="book-switch" role="group" aria-label="参考書を選ぶ"><button type="button" data-book="0" aria-pressed="true">一問一答</button><button type="button" data-book="1" aria-pressed="false">時代と流れ</button><button type="button" data-book="2" aria-pressed="false">10分間テスト</button><button type="button" data-book="3" aria-pressed="false">図版読解</button></div></div>
       <div class="book-stage" aria-label="参考書">
         <a id="yamakawa" class="volume active" data-volume="0" href="https://doinghistory.github.io/nihonshi-q-a/" target="_blank" rel="noopener noreferrer" aria-label="一問一答の演習を開く"><span class="volume-front"><img src="assets/yamakawa-ichimondai.jpg" alt="山川一問一答 日本史" width="600" height="869"></span><span class="volume-pages" aria-hidden="true"></span><span class="volume-back" aria-hidden="true"></span></a>
         <a id="jidai" class="volume" data-volume="1" href="https://doinghistory.github.io/nihonshi-exercise/" target="_blank" rel="noopener noreferrer" aria-label="時代と流れの演習を開く"><span class="volume-front"><img src="app-jidai-cover.jpg" alt="時代と流れで覚える！日本史用語" width="1132" height="1604"></span><span class="volume-pages" aria-hidden="true"></span><span class="volume-back" aria-hidden="true"></span></a>
-      </div>
+<button type="button" class="volume school v2" aria-label="10分間テストを開く"><span class="volume-front"><small>日本史演習</small><b>10分間テスト</b></span><span class="volume-pages"></span></button><button type="button" class="volume school v3" aria-label="図版読解を開く"><span class="volume-front"><small>日本史演習</small><b>図版読解</b></span><span class="volume-pages"></span></button>      </div>
       <noscript><p><a href="https://doinghistory.github.io/nihonshi-exercise/">時代と流れの演習を開く</a></p></noscript>
     </section>
+    <dialog id="workbook" aria-labelledby="workbook-title"><header><h2 id="workbook-title"></h2><button type="button" autofocus>本を閉じる ×</button></header><label>時代 <select></select></label><div class="pages"></div></dialog>
     <section id="prints" aria-labelledby="print-title">
       <header class="section-title">
         <h2 id="print-title">プリント教材</h2>
