@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>鍛える｜歴史する・試作</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d1523;color:#faf7ed;font:16px "Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif}
+header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:#10120f}
+header img{width:108px;display:block;filter:brightness(0) invert(1)}
+a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+header a{font-size:14px}
+main{min-height:calc(100svh - 68px);display:grid;grid-template-columns:46% 54%;align-items:center;overflow:hidden;background:radial-gradient(ellipse at 74% 50%,#293953,transparent 58%)}
+nav{padding-left:7vw;position:relative;z-index:2}
+h1{font-size:19px;letter-spacing:.3em;font-weight:400;color:#e2c88c;margin:0 0 4vh}
+button{display:block;border:none;background:none;text-align:left;font-size:clamp(32px,4.5vw,86px);padding:.14em 0;letter-spacing:.025em;line-height:1.35;color:#a2aab6;transition:padding .46s,color .3s;position:relative;white-space:nowrap}
+button:before{content:"→";position:absolute;left:0;opacity:0;transform:translateX(-.65em);color:#dfbf7f;transition:.4s}
+button[aria-pressed=true]{padding-left:1.36em;color:#fffaf0}
+button[aria-pressed=true]:before{opacity:1;transform:none}
+#go{display:inline-flex;align-items:center;gap:1.7em;border-bottom:1px solid #b39b6c;padding:14px 0;margin-top:4vh;font-size:17px}
+#go:after{content:"⟶";color:#e6c789}
+figure{margin:0;position:relative;width:min(52vw,76vh);aspect-ratio:1;justify-self:center;perspective:1250px;touch-action:pan-y;user-select:none}
+#art{position:absolute;inset:0;transform-style:preserve-3d}
+figure img{position:absolute;width:25%;height:32%;left:37.5%;top:34%;object-fit:cover;box-shadow:0 8px 18px #01061655;pointer-events:none}
+@media(max-width:760px){
+header{height:54px}
+main{min-height:calc(100svh - 54px);grid-template-columns:100%;align-content:center;padding:12px 0 26px;background:radial-gradient(ellipse at 50% 28%,#293953,transparent 60%)}
+figure{grid-row:1;width:min(91vw,46svh)}
+nav{padding-left:9vw}
+button{font-size:clamp(28px,min(8.4vw,4.6svh),43px);min-height:48px}
+h1{font-size:15px;margin:0 0 12px}
+#go{margin-top:14px;font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){button,button:before{transition:none}}
+</style>
+<header><a href="./"><img src="header-brand.png" alt="歴史する"></a><a href="kitaeru.html">鍛えるに戻る</a></header>
+<main>
+<nav aria-label="教材を選ぶ">
+<h1>鍛える</h1>
+<button aria-pressed="true">演習プリント</button>
+<button>過去問演習</button>
+<button>模試過去問</button>
+<a id="go" href="kitaeru.html?mode=演習プリント#materials" aria-live="polite">演習プリントを開く</a>
+</nav>
+<figure aria-hidden="true"><div id="art"></div></figure>
+</main>
+<script>
+const buttons=[...document.querySelectorAll('button')]
+const link=document.querySelector('#go')
+const figure=document.querySelector('figure')
+const art=document.querySelector('#art')
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const pictures=[10,6,27,12,8,17,9,7,21,13,11,1].map(n=>{
+ const img=new Image()
+ img.alt=''
+ img.src='assets/top-inline-'+String(n).padStart(2,'0')+'.jpg'
+ art.append(img)
+ return img
+})
+let selected=0, phase=0, previous=0, frame, resumeAt=0
+function draw(){
+ const size=art.clientWidth
+ art.style.transform=['rotateX(-17deg) rotateZ(-10deg)','rotateY(-19deg) rotateZ(8deg)','rotateZ(-13deg)'][selected]
+ pictures.forEach((img,i)=>{
+  const angle=i*Math.PI/6+phase
+  const offset=i-5.5
+  const column=i%4-1.5
+  const row=Math.floor(i/4)-1
+  const layouts=[
+   [.39*Math.sin(angle),0,.39*Math.cos(angle),angle,0,.77],
+   [column*.215,row*.28+.02*Math.sin(phase*3+column),0,0,0,.81],
+   [offset*.063,offset*-.045+.051*Math.sin(phase*4+i*.53),-offset*.065,-.46,offset*.036,1.05]
+  ]
+  const [x,y,z,turn,tilt,scale]=layouts[selected]
+  img.style.transform='translate3d('+x*size+'px,'+y*size+'px,'+z*size+'px) rotateY('+turn+'rad) rotateZ('+tilt+'rad) scale('+scale+')'
+  img.style.filter='brightness('+Math.min(1, .88+z*.72)+')'
+ })
+}
+function tick(time){
+ if(time>=resumeAt)phase+=Math.min(50,time-previous)*.00024
+ previous=time
+ draw()
+ frame=requestAnimationFrame(tick)
+}
+function sync(){
+ cancelAnimationFrame(frame)
+ draw()
+ if(!reduced.matches&&!document.hidden)frame=requestAnimationFrame(tick)
+}
+function choose(index){
+ buttons.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(index===i)))
+ const title=buttons[index].textContent
+ link.href='kitaeru.html?mode='+encodeURIComponent(title)+'#materials'
+ link.textContent=title+'を開く'
+ if(selected===index)return
+ const items=[art,...pictures]
+ const before=items.map(el=>getComputedStyle(el).transform)
+ selected=index
+ resumeAt=performance.now()+805
+ draw()
+ items.forEach((el,i)=>{
+  el.getAnimations().forEach(a=>a.cancel())
+  if(!reduced.matches)el.animate([{transform:before[i]},{transform:el.style.transform}],{
+    duration:620,delay:i*15,easing:'cubic-bezier(.22,.75,.18,1)',fill:'backwards'})
+ })
+}
+buttons.forEach((btn,i)=>{
+ btn.onclick=btn.onfocus=()=>choose(i)
+ btn.onpointerenter=e=>{if(e.pointerType==='mouse')choose(i)}
+})
+let start
+figure.onpointerdown=e=>{start=e.clientX;figure.setPointerCapture(e.pointerId)}
+figure.onpointerup=e=>{
+ const distance=e.clientX-start
+ if(Math.abs(distance)>32)choose((selected+(distance<0?1:2))%3)
+}
+reduced.onchange=sync
+document.onvisibilitychange=sync
+window.onresize=draw
+choose(0)
+sync()
+</script>
+</html>
