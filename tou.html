@@ -18,13 +18,23 @@
   <script defer src="tou-data.js?v=20261213a"></script>
   <script defer src="catalog.js?v=20261213i"></script>
   <script defer src="workbook-data.js?v=20261214b"></script>
-  <script defer src="tou.js?v=20261214b"></script>
+  <script defer src="tou.js?v=20261214c"></script>
   <style>
     .exercise-directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,365px),1fr));column-gap:40px;margin-bottom:36px}
     .exercise-directory button{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;padding:18px 0;border-bottom:1px solid var(--line);font:500 clamp(16px,2vw,20px)/1.6 var(--serif)}
     .exercise-directory small{white-space:nowrap;font:13px var(--sans);color:var(--sub)}
     .exercise-directory button:hover{color:var(--red)}
     #workbook .shelf-row a{overflow-wrap:anywhere}
+    #choices [hidden]{display:none!important}
+    #choices #apps-title{white-space:normal;word-break:keep-all;overflow-wrap:anywhere;font-size:clamp(30px,3.7vw,62px)}
+    .book-kicker{display:flex;align-items:center;gap:6px}
+    .turn-book{width:44px;height:44px;font-size:22px}
+    .turn-book:first-child{margin-left:16px}
+    #choices .book-switch{margin-top:28px;gap:0 16px}
+    #choices .school{container-type:inline-size}
+    #choices .school b{font-size:11cqw;line-height:1.4;max-height:91cqw;margin:8cqw auto 0;word-break:keep-all;overflow-wrap:anywhere}
+    #choices .school small{font-size:5cqw}
+    @media(max-width:740px){#choices .book-switch{margin-top:18px}}
   </style>
 </head>
 <body class="page-tou" data-root="" id="top">
