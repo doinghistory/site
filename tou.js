@@ -11,10 +11,30 @@
   for (const [id,url] of [['yamakawa',apps.yamakawa],['jidai',apps.jidaiToNagare]]) {
     if (Catalog.safeUrl(url)) document.getElementById(id).href = url;
   }
-  const titles = ['一問一答','時代と流れ','10分間テスト','図版読解'];
-  const publishers = ['山川出版社','文英堂','日本史演習','日本史演習'];
+  const series = ['10分間テスト','地図・図解問題','地図・図解問題 入試演習編',
+    '地図・図解問題 入試演習編Ⅱ','準拠テスト','読み解く日本史','日本史年表問題','入試論述'];
+  const prefixes = [...series].sort((a,b)=>b.length-a.length);
+  const titles = ['一問一答','時代と流れ','10分間テスト','図版読解','図版読解 入試演習編',
+    '図版読解 入試演習編Ⅱ',...series.slice(4),'その他の演習'];
+  const publishers = ['山川出版社','文英堂'];
   const volumes = [...document.querySelectorAll('.volume')];
   const switches = [...document.querySelectorAll('[data-book]')];
+  const colors = ['#253d43','#6a433a','#404964','#544262','#375344','#76352e','#36495a','#534731','#363635'];
+  for (let i=4; i<titles.length; i++) {
+    const book = volumes[2].cloneNode(true);
+    book.setAttribute('aria-label',titles[i]+'を開く');
+    book.querySelector('b').textContent=titles[i];
+    book.querySelector('.volume-front').style.backgroundColor=colors[i-2];
+    volumes[2].parentElement.append(book);
+    volumes.push(book);
+    const tab = document.createElement('button');
+    tab.type='button';
+    tab.dataset.book=i;
+    tab.textContent=titles[i];
+    switches[0].parentElement.append(tab);
+    switches.push(tab);
+  }
+  let bookCount = titles.length-1;
   const dialog = document.querySelector('#workbook');
   const periods = dialog.querySelector('select');
   let exercises = window.WORKBOOK_ROWS;
@@ -23,11 +43,9 @@
   directory.id = 'exercises';
   directory.className = 'exercise-directory';
   list.before(directory);
-  const series = ['10分間テスト','地図・図解問題 入試演習編Ⅱ','地図・図解問題 入試演習編',
-    '地図・図解問題','準拠テスト','読み解く日本史','日本史年表問題','入試論述'];
   let activeSeries = '';
   function category(entry) {
-    return series.find(name => entry.title.startsWith(name)) || 'その他の演習';
+    return prefixes.find(name => entry.title.startsWith(name)) || 'その他の演習';
   }
   function showDirectory() {
     const counts = new Map();
@@ -36,6 +54,9 @@
       const name = category(entry);
       counts.set(name,(counts.get(name) || 0)+1);
     }
+    bookCount = counts.has('その他の演習') ? titles.length : titles.length-1;
+    switches.at(-1).hidden = bookCount < titles.length;
+    selectBook(current % bookCount);
     directory.replaceChildren();
     for (const [name,count] of counts) {
       const button = document.createElement('button');
@@ -44,13 +65,16 @@
       const total = document.createElement('small');
       total.textContent = count+'件　→';
       button.append(total);
-      button.onclick = () => openWorkbook(name);
+      button.onclick = () => {
+        selectBook(name==='その他の演習' ? titles.length-1 : series.indexOf(name)+2);
+        openWorkbook();
+      };
       directory.append(button);
     }
   }
   function drawPages() {
     const entries = exercises.filter(entry => Catalog.safeUrl(entry.url) &&
-      (activeSeries ? category(entry) === activeSeries : entry.title.startsWith('地図・図解問題')))
+      category(entry) === activeSeries)
       .sort((a,b) => a.title.localeCompare(b.title,'ja',{numeric:true}));
     const selected = periods.value;
     periods.replaceChildren(new Option('すべて',''), ...[...new Set(entries.map(r=>r.era))].map(e=>new Option(e,e)));
@@ -87,7 +111,7 @@
   }
   periods.onchange=drawPages;
   dialog.querySelector('button').onclick=()=>dialog.close();
-  function openWorkbook(name = current === 2 ? '10分間テスト' : '') {
+  function openWorkbook(name = series[current-2] || 'その他の演習') {
     activeSeries = name;
     periods.value=''; drawPages(); dialog.querySelector('h2').textContent=name || titles[current];
     dialog.showModal(); dialog.scrollTop=0;
@@ -95,10 +119,15 @@
   document.querySelector('#book-open').onclick=e=>{if(current>=2){e.preventDefault();openWorkbook();}};
   function selectBook(index) {
     current=index;
-    volumes.forEach((book,i) => { book.classList.toggle('active',i===index); book.dataset.position=(i-index+4)%4; });
+    volumes.forEach((book,i) => {
+      const position=(i-index+bookCount)%bookCount;
+      book.hidden=i>=bookCount || position>3;
+      book.classList.toggle('active',i===index);
+      book.dataset.position=position;
+    });
     switches.forEach((button,i) => button.setAttribute('aria-pressed',String(i === index)));
     document.querySelector('#apps-title').textContent = titles[index];
-    document.querySelector('#book-publisher').textContent = publishers[index];
+    document.querySelector('#book-publisher').textContent = publishers[index] || '日本史演習';
     document.querySelector('#book-open').href = volumes[index].href || '#workbook';
     document.querySelector('#book-open').firstChild.textContent=index>=2?'目次を開く ':'演習を始める ';
   }
@@ -110,9 +139,18 @@
   document.querySelector('#choices').addEventListener('keydown',event => {
     if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
     event.preventDefault();
-    const index = (current+(event.key==='ArrowRight'?1:3))%4;
+    const index = (current+(event.key==='ArrowRight'?1:-1)+bookCount)%bookCount;
     selectBook(index);switches[index].focus();
   });
+  for (const delta of [-1,1]) {
+    const arrow=document.createElement('button');
+    arrow.type='button';
+    arrow.className='turn-book';
+    arrow.textContent=delta===1?'→':'←';
+    arrow.setAttribute('aria-label',delta===1?'次の本':'前の本');
+    arrow.onclick=()=>selectBook((current+delta+bookCount)%bookCount);
+    document.querySelector('.book-kicker').append(arrow);
+  }
   selectBook(0);
   function clear() { mode = ''; era.clear(); change(); }
   const panel = Catalog.filterPanel(clear);
