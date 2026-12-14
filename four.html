@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>歴史する｜四つの入口</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#191b1b;background:#fff;font:16px "Yu Mincho","Hiragino Mincho ProN",serif}
+header,nav,.bar,.row,.actions{display:flex;align-items:center;justify-content:space-between}
+header{height:58px;padding:0 4vw;color:white;background:#121412}
+header img{width:clamp(70px,19vw,110px);display:block;filter:brightness(0) invert(1)}
+nav{gap:4vw}
+a,button,input{color:inherit;font:inherit;background:none;cursor:pointer;border:none;text-decoration:none;padding:0}
+nav a,.bar button,.actions button{padding:11px 0;border-bottom:1px solid transparent}
+[aria-current=true]{color:#ac4526;border-bottom:1px solid currentColor!important}
+header [aria-current=true],.dark [aria-current=true]{color:#ebcb91}
+.bar{justify-content:center;gap:5vw;background:#f6f5f1;font-size:14px;height:48px}
+main{min-height:calc(100svh - 106px);padding:4vh 5vw;overflow:hidden}
+main.dark{color:#fffaf1;background:#101b2a}
+.wrap{max-width:950px;margin:auto}
+.actions{gap:15px;justify-content:center;flex-wrap:wrap}
+.row{width:100%;text-align:left;padding:15px 0;border-bottom:1px solid #86878755;gap:16px;font-size:clamp(16px,2vw,23px)}
+.row span{flex:1}
+.row:hover,.row:focus{color:#b68539}
+small{font:13px/1.6 sans-serif;opacity:.75}
+h1,h2{font-weight:400;margin:12px 0}
+h1{font-size:clamp(26px,4vw,56px)}
+img{object-fit:cover;user-select:none;pointer-events:none}
+dialog{width:min(94vw,730px);padding:0;border:none;color:#1c201f;max-height:88svh}
+dialog::backdrop{background:#030708bb}
+dialog header{position:sticky;top:0;z-index:1;gap:12px;height:auto;min-height:58px;padding:12px 5%}
+dialog header button{white-space:nowrap;padding:8px}
+article{padding:0 5% 26px}
+article img,iframe{width:100%;display:block;aspect-ratio:16/9;border:0}
+input{width:100%;padding:14px 4px;border-bottom:1px solid #888;cursor:text}
+.hero{position:relative;height:clamp(145px,30svh,340px);overflow:hidden;background:#151614;color:white}
+.hero img{width:100%;height:100%;opacity:.75}
+.hero strong{position:absolute;bottom:12%;left:6%;font-size:clamp(36px,7vw,92px);font-weight:400;text-shadow:0 1px 12px #0008}
+.ribbon{display:flex;height:clamp(140px,27vh,315px);gap:3px;margin:22px 0}
+.ribbon button{position:relative;flex:1;transition:flex .6s;overflow:hidden}
+.ribbon img{position:absolute;inset:0;width:100%;height:100%;filter:brightness(.65)}
+.ribbon button:hover,.ribbon [aria-current=true]{flex:8}
+.ribbon [aria-current=true] img{filter:none}
+.ribbon span{position:absolute;bottom:5%;left:50%;translate:-50% 0;color:white;font:13px Georgia;text-shadow:0 1px 3px black}
+.shelf{display:flex;align-items:end;justify-content:center;gap:.4%;height:clamp(220px,41vh,455px);border-bottom:6px solid #ac9370;box-shadow:0 18px 17px -18px #0007;margin-bottom:32px}
+.shelf button{writing-mode:vertical-rl;width:11%;display:grid;place-items:center;height:83%;background:linear-gradient(90deg,#0003,transparent 18%,#fff1 85%,#0003),var(--ink);color:#fff7df;transition:height .5s,width .5s;font-size:clamp(14px,2vw,23px)}
+.shelf button[aria-current=true]{height:100%;width:20%;font-size:clamp(16px,2.3vw,28px)}
+.big{display:block;text-align:left;font-size:clamp(26px,5vw,64px);padding:12px 0;width:100%;transition:padding .4s}
+.big[aria-current=true]{padding-left:6%}
+.split{display:flex;gap:3px;height:53svh}
+.split button{flex:1;position:relative;overflow:hidden;transition:flex .65s}
+.split button[aria-current=true]{flex:4}
+.split img{position:absolute;inset:0;width:100%;height:100%;filter:brightness(.63)}
+.split span{position:absolute;top:7%;left:50%;translate:-50% 0;writing-mode:vertical-rl;font-size:clamp(22px,3vw,45px);letter-spacing:.18em;color:white}
+.screen{width:100%;position:relative;display:block;aspect-ratio:16/9;overflow:hidden}
+.screen img{width:100%;height:100%}
+.screen:after{content:'▶';position:absolute;left:50%;top:50%;translate:-50% -50%;background:#000b;border:1px solid white;border-radius:50%;padding:18px 21px}
+.strip{display:flex;gap:6px;overflow:auto;scrollbar-width:none;margin:22px 0}
+.strip button{min-width:24%;opacity:.55}
+.strip button[aria-current=true]{opacity:1}
+.strip img{width:100%;display:block;aspect-ratio:16/9}
+.roll{height:calc(100svh - 106px);scroll-snap-type:y mandatory;overflow:auto}
+.roll section{height:100%;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;max-width:900px;margin:auto;padding:0 5vw;gap:16px}
+.roll section img{transition:transform 1s;transform:scale(1.25)}
+.roll .seen img{transform:none}
+@media(max-width:600px){nav{font-size:14px}.bar{gap:4vw;font-size:13px}.actions{gap:10px;font-size:14px}main{padding-top:22px}.strip button{min-width:35%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<header><a href="./"><img src="header-brand.png" alt="歴史する"></a><nav></nav></header>
+<div class="bar"></div><main></main>
+<dialog><header><span></span><button autofocus>閉じる ×</button></header><article></article></dialog>
+<script src="site-config.js"></script><script src="catalog.js"></script><script src="exam-sources.js"></script>
+<script src="workbook-data.js"></script><script src="miru-data.js"></script><script src="materials-data.js"></script>
+<script>
+const $=q=>document.querySelector(q)
+const main=$('main'), modal=$('dialog'), body=$('article')
+const pages=['学ぶ','解く','鍛える','観る']
+const original=['learn','tou','kitaeru','miru']
+const names=[['図版の帯','番号で選ぶ'],['背表紙','時代で選ぶ'],['三つの扉','大学から探す'],['編集室','縦スクロール']]
+const reduced=matchMedia('(prefers-reduced-motion:reduce)')
+function reveal(el,delay=0){
+ if(!reduced.matches)el.animate([{clipPath:'inset(0 100% 0 0)',transform:'translateX(-12px)'},{clipPath:'inset(0)',transform:'none'}],{duration:440,delay,fill:'backwards',easing:'cubic-bezier(.2,.8,.2,1)'})
+}
+function create(parent,tag,txt='',cls=''){
+ const el=document.createElement(tag)
+ el.className=cls
+ el.textContent=txt
+ parent.append(el)
+ return el
+}
+function button(parent,title,action,cls){
+ const b=create(parent,'button',title,cls)
+ b.onclick=action
+ return b
+}
+function row(parent,text,to){
+ const el=create(parent,typeof to==='string'?'a':'button','','row')
+ create(el,'span',text)
+ if(typeof to==='string'){
+ el.href=to;el.target='_blank';el.rel='noopener'
+ el.append('↗')
+ }else{el.onclick=to;el.append('→')}
+ return el
+}
+function picture(parent,url){
+ const img=create(parent,'img')
+ img.alt=''
+ img.src=url
+ return img
+}
+function mark(container,i){
+ Array.from(container.children).forEach((el,j)=>el.setAttribute('aria-current',i===j))
+}
+function open(title){
+ $('dialog span').textContent=title
+ body.replaceChildren()
+ modal.showModal()
+ modal.scrollTop=0
+ reveal(body)
+}
+$('dialog button').onclick=()=>modal.close()
+modal.onclose=()=>body.replaceChildren()
+const eraNames=['原始・古代','中世','近世','近代','現代']
+const groups=[
+ '旧石器時代 縄文文化 弥生文化 邪馬台国 古墳文化 ヤマト政権 仏教伝来 飛鳥文化 大化の改新 律令国家 平城京 天平文化 平安京 摂関政治 国風文化 荘園の発達 院政 平氏政権',
+ '鎌倉幕府 御恩と奉公 承久の乱 執権政治 鎌倉文化 蒙古襲来 建武の新政 南北朝 室町幕府 日明貿易 室町文化 惣村 一揆 応仁の乱 戦国大名',
+ '鉄砲伝来 キリスト教 織田信長 豊臣秀吉 太閤検地 桃山文化 江戸幕府 幕藩体制 参勤交代 朱印船貿易 海禁政策 琉球と蝦夷地 三都の発達 元禄文化 享保の改革 田沼政治 寛政の改革 化政文化 天保の改革 蘭学 海防',
+ '開国 明治維新 中央集権化 地租改正 文明開化 殖産興業 自由民権運動 大日本帝国憲法 条約改正 日清戦争 日露戦争 産業革命 社会運動 明治文化 第一次世界大戦 米騒動 政党内閣 関東大震災 普通選挙 大衆文化 昭和恐慌 満州事変 日中戦争 総力戦体制 太平洋戦争 終戦',
+ '占領政策 日本国憲法 農地改革 冷戦 講和条約 高度経済成長 安保闘争 東京五輪 公害問題 沖縄返還 石油危機 日中国交正常化 バブル経済 冷戦の終結 阪神・淡路大震災 地方分権 少子高齢化 東日本大震災 グローバル化 現代の日本'
+]
+const sources=[[5,6,7,8,1],[9,10,11,17],[27,21,10,19],[12,13,14,15],[23,4,15,16]]
+const lessons=groups.flatMap((line,g)=>line.split(' ').map((title,j)=>{
+ const pic=g===3&&j===2?12:sources[g][j%sources[g].length]
+ return {title,g,url:'assets/top-inline-'+String(pic).padStart(2,'0')+'.jpg'}
+}))
+
+lessons.forEach((l,i)=>l.n=i+1)
+function lesson(l){
+ open(l.n+'　'+l.title)
+ picture(body,l.url)
+ const file=MATERIALS_SNAPSHOT.find(r=>parseInt(r.title)===l.n&&r.url)
+ if(file)row(body,'授業プリントを開く',file.url)
+ else create(body,'p','比較用のサンプルです。')
+}
+function learn(root,variant){
+ create(root,'small','100回分の試作　／　第57回に配布リンクあり')
+ if(variant){
+  const form=create(root,'form')
+  const input=create(form,'input')
+  input.placeholder='授業番号・キーワード'
+  input.ariaLabel=input.placeholder
+  const result=create(root,'div')
+  function filter(){
+   const q=input.value.normalize('NFKC').trim()
+   form.onsubmit=null
+   const found=lessons.filter(l=>/^\d+$/.test(q)?String(l.n).startsWith(q):l.title.includes(q))
+   result.replaceChildren()
+   if(!found.length){create(result,'p','該当する授業がありません');return}
+   const first=found.find(l=>l.n===Number(q))||found[0]
+   const banner=button(result,'',()=>lesson(first),'hero')
+   banner.style.width='100%'
+   picture(banner,first.url)
+   create(banner,'strong',first.n+'　'+first.title)
+   reveal(banner)
+   found.filter(l=>l!==first).forEach(l=>row(result,l.n+'　'+l.title,()=>lesson(l)))
+   form.onsubmit=e=>{e.preventDefault();lesson(first)}
+  }
+  input.oninput=filter
+  input.value='57'
+  input.onfocus=()=>input.select()
+  filter()
+  form.addEventListener('submit',e=>e.preventDefault())
+  return
+ }
+ const tabs=create(root,'div','','actions'),strip=create(root,'div','','ribbon'),list=create(root,'div')
+ function choose(g){
+  mark(tabs,g)
+  strip.replaceChildren();list.replaceChildren()
+  lessons.filter(l=>l.g===g).forEach((l,i)=>{
+   const b=button(strip,'',()=>lesson(l))
+   b.ariaLabel=l.title
+   picture(b,l.url)
+   create(b,'span',l.n)
+   const highlight=()=>mark(strip,i)
+   b.onpointerenter=e=>{if(e.pointerType==='mouse')highlight()}
+   const r=row(list,l.n+'　'+l.title,()=>lesson(l))
+   r.onpointerenter=r.onfocus=highlight
+   reveal(b,12*i)
+  })
+  mark(strip,g===3?2:0)
+ }
+ eraNames.forEach((name,i)=>button(tabs,name,()=>choose(i)))
+ choose(3)
+}
+function directory(title,rows){
+ open(title)
+ const search=create(body,'input')
+ search.placeholder='番号・題名で絞り込む'
+ search.ariaLabel=search.placeholder
+ const list=create(body,'div')
+ function draw(){
+  list.replaceChildren()
+  rows.filter(r=>r.title.includes(search.value.trim())).forEach(r=>row(list,r.title,r.url))
+  if(!list.children.length)create(list,'p','該当する教材がありません')
+ }
+ search.oninput=draw
+ draw()
+}
+function solve(root,variant){
+ const groups=['10分間テスト','地図・図解問題','地図・図解問題 入試演習編','地図・図解問題 入試演習編Ⅱ','準拠テスト','読み解く日本史','日本史年表問題','入試論述']
+ const prefix=groups.slice().sort((a,b)=>b.length-a.length)
+ const colors=['#20394b','#743b31','#8a6530','#54394b','#344537','#25485b','#91503c','#30343c']
+ const titles=['10分間テスト','図版読解','図版入試Ⅰ','図版入試Ⅱ','準拠テスト','読み解く日本史','日本史年表問題','入試論述']
+ const choices=create(root,'div','',variant?'actions':'shelf')
+ const next=create(root,'div')
+ function choose(i){
+  mark(choices,i)
+  next.replaceChildren()
+  if(variant){
+   const eras=Catalog.groups[eraNames[i]]
+   const banner=create(next,'div','','hero')
+   picture(banner,['assets/top-inline-07.jpg','assets/obusuma.webp','assets/hiroshige.jpg','assets/top-inline-12.jpg','assets/top-inline-16.jpg'][i])
+   create(banner,'strong',eraNames[i])
+   const total=WORKBOOK_ROWS.filter(r=>eras.includes(r.era)).length
+   create(next,'small',eraNames[i]+'の演習　'+total+'件')
+   for(const era of eras){
+    const rows=WORKBOOK_ROWS.filter(r=>r.era===era)
+    if(rows.length)row(next,era+'　'+rows.length+'件',()=>directory(era,rows))
+   }
+   const extra=WORKBOOK_ROWS.filter(r=>!Object.values(Catalog.groups).flat().includes(r.era))
+   if(extra.length)row(next,'その他の時代',()=>directory('その他の時代',extra))
+  }else{
+   const rows=WORKBOOK_ROWS.filter(r=>prefix.find(p=>r.title.startsWith(p))===groups[i])
+   row(next,groups[i]+'　'+rows.length+'件',()=>directory(groups[i],rows))
+   rows.slice(0,3).forEach(r=>row(next,r.title.slice(groups[i].length),r.url))
+  }
+  reveal(next)
+ }
+ ;(variant?eraNames:titles).forEach((title,i)=>{
+  const b=button(choices,title,()=>choose(i))
+  if(!variant)b.style.setProperty('--ink',colors[i])
+ })
+ choose(0)
+ const apps=create(root,'div','','actions')
+ row(apps,'一問一答',HISTORY_SITE_CONFIG.APPS.yamakawa)
+ row(apps,'時代と流れ',HISTORY_SITE_CONFIG.APPS.jidaiToNagare)
+}
+function train(root,variant){
+ const labels=['演習プリント','過去問演習','模試過去問']
+ const href=i=>'kitaeru.html?mode='+encodeURIComponent(labels[i])+'#materials'
+ if(variant){
+  const head=create(root,'div','','hero')
+  picture(head,'assets/top-inline-09.jpg')
+  create(head,'strong','過去問演習')
+  const input=create(root,'input')
+  input.placeholder='大学名で探す'
+  input.ariaLabel=input.placeholder
+  const list=create(root,'div')
+  input.oninput=()=>{
+   list.replaceChildren()
+   OfficialSources.rows.filter(r=>r.title.includes(input.value.trim())).forEach((r,i)=>{
+    const b=row(list,r.title,()=>{
+     open(r.title)
+     for(const paper of r.sources){
+      row(body,paper.date+'　'+paper.label+'　'+paper.kind,paper.url)
+      if(paper.answer)row(body,'解答',paper.answer)
+      if(paper.written)row(body,'記述解答',paper.written)
+     }
+    })
+    reveal(b,i*22)
+   })
+   if(!list.children.length)create(list,'p','該当する大学がありません')
+  }
+  input.oninput()
+  row(root,labels[0],href(0));row(root,labels[2],href(2))
+  return
+ }
+ const panels=create(root,'div','','split')
+ const action=create(root,'div')
+ function choose(i){
+  mark(panels,i)
+  action.replaceChildren()
+  row(action,labels[i]+'を開く',href(i))
+  reveal(action)
+ }
+ labels.forEach((name,i)=>{
+  const b=button(panels,'',()=>choose(i))
+  picture(b,'kitaeru-section'+(i+1)+'.jpg')
+  create(b,'span',name)
+  b.onpointerenter=e=>{if(e.pointerType==='mouse')choose(i)}
+ })
+ choose(1)
+}
+const videos=MIRU_SNAPSHOT.map(r=>({...r,id:new URL(r.url).pathname.slice(1)}))
+function play(v){
+ open(v.title)
+ const player=create(body,'iframe')
+ player.title=v.title
+ player.allow='autoplay; encrypted-media; fullscreen; picture-in-picture'
+ player.src='https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1&playsinline=1'
+ row(body,'YouTubeで開く',v.url)
+}
+function screen(parent,v){
+ const b=button(parent,'',()=>play(v),'screen')
+ b.ariaLabel=v.title+'を再生'
+ picture(b,'assets/'+v.id+'.jpg')
+ return b
+}
+let observer
+function watch(root,variant){
+ if(variant){
+  main.style.padding='0'
+  root.className='roll'
+  observer=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('seen',e.isIntersecting)),{root,threshold:.55})
+  videos.forEach((v,i)=>{
+   const part=create(root,'section')
+   create(part,'small',(i+1)+' / '+videos.length+'　↓')
+   screen(part,v)
+   create(part,'h1',v.title)
+   observer.observe(part)
+  })
+  return
+ }
+ const hero=create(root,'div'),strip=create(root,'div','','strip'),list=create(root,'div')
+ function choose(i){
+  mark(strip,i)
+  hero.replaceChildren()
+  screen(hero,videos[i])
+  create(hero,'h2',videos[i].title)
+  reveal(hero)
+  const b=strip.children[i]
+  strip.scrollTo({left:b.offsetLeft-strip.offsetLeft-strip.clientWidth/2+b.clientWidth/2,behavior:reduced.matches?'instant':'smooth'})
+ }
+ videos.forEach((v,i)=>{
+  const b=button(strip,'',()=>choose(i))
+  b.ariaLabel=v.title
+  picture(b,'assets/'+v.id+'.jpg')
+  row(list,v.title,()=>play(v))
+ })
+ choose(0)
+}
+function render(){
+ observer?.disconnect()
+ modal.close()
+ const [,key,letter]=location.hash.match(/^#(learn|tou|kitaeru|miru)-([AB])$/)||['','learn','A']
+ const i=original.indexOf(key),v=Number(letter==='B')
+ $('nav').replaceChildren()
+ pages.forEach((name,j)=>create($('nav'),'a',name).href='#'+original[j]+'-'+letter)
+ mark($('nav'),i)
+ const bar=$('.bar')
+ bar.replaceChildren()
+ names[i].forEach((name,j)=>create(bar,'a','AB'[j]+'　'+name).href='#'+key+'-'+'AB'[j])
+ mark(bar,v)
+ create(bar,'a','前案 ↗').href='motion-tour.html#'+key
+ main.className=i>=2?'dark':''
+ main.style.padding=''
+ main.replaceChildren()
+ const root=create(main,'div','','wrap')
+ ;[learn,solve,train,watch][i](root,v)
+ window.scrollTo(0,0)
+}
+window.onhashchange=render
+render()
+</script>
+</html>
