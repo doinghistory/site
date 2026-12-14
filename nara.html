@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>奈良時代｜歴史する・試作</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#1b201d;background:#faf9f5;font:17px/1.75 'Yu Mincho','Hiragino Mincho ProN',serif}
+header,nav,.line{display:flex;align-items:center;justify-content:space-between}
+header{height:60px;background:#101310;color:white;padding:0 5vw}
+header img{width:104px;display:block;filter:brightness(0) invert(1)}
+button,a{color:inherit;border:none;background:none;cursor:pointer;font:inherit;text-decoration:none;padding:0}
+header button{font-size:15px;min-height:44px}
+main{display:grid;grid-template-columns:43% 57%;min-height:calc(100svh - 60px)}
+figure{margin:0;position:sticky;top:0;height:calc(100svh - 60px);overflow:hidden;background:#201d17;color:white;align-self:start}
+figure img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:50% 45%;animation:drift 20s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.1) translateX(-2%)}}
+figure:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#0a0e0add,transparent 70%)}
+figcaption{position:absolute;bottom:8%;left:10%;z-index:1}
+h1,h2,p{margin:0;font-weight:400}
+h1{font-size:clamp(28px,3.6vw,60px);letter-spacing:.055em;line-height:1.4}
+figcaption span{display:block;letter-spacing:.25em;font-size:15px;margin-bottom:.6em}
+section{padding:5vh 6vw 7vh;min-width:0}
+nav{position:relative;border-bottom:1px solid #cecbbf;margin-bottom:6vh}
+nav button{width:25%;padding:12px 0;font-size:clamp(17px,1.5vw,23px);letter-spacing:.13em}
+nav button[aria-pressed=true],em{color:#9d371e}
+nav i{position:absolute;bottom:-1px;width:25%;height:2px;background:#9d371e;transition:translate .55s cubic-bezier(.18,.8,.22,1)}
+em,small{font:14px/1.6 sans-serif;letter-spacing:.07em}
+h2{font-size:clamp(25px,2.35vw,42px);line-height:1.6;margin:12px 0 28px;text-wrap:pretty}
+.line{width:100%;text-align:left;padding:15px 0;gap:12px;border-bottom:1px solid #c8c5b8}
+.line span{flex:1}
+.line:hover,.line:focus-visible{color:#91361e}
+.primary{background:#173e36;color:white;padding:16px 20px;margin:18px 0 8px}
+.primary:hover,.primary:focus-visible{color:#f3dcac}
+aside{margin-top:32px}
+strong{font-weight:500}
+.feedback{margin-top:18px;padding-left:14px;border-left:2px solid #ac8b51}
+textarea{width:100%;padding:8px 0;resize:vertical;font:17px/34px serif;background:repeating-linear-gradient(transparent 0 33px,#ccc9bc 33px 34px);border:none}
+details{margin-top:22px}
+summary{cursor:pointer;color:#953b21}
+details p{margin-top:12px}
+dialog{color:inherit;width:min(92%,570px);padding:25px;background:#faf9f5;border:none}
+dialog::backdrop{background:#0d110fbb}
+dialog .line[aria-current=true]{color:#a63515}
+iframe,.film{position:relative;width:100%;display:block;aspect-ratio:16/9;border:0;background:#111}
+.film img{width:100%;height:100%;object-fit:cover;opacity:.77}
+.film:after{content:'▶';position:absolute;top:50%;left:50%;translate:-50% -50%;background:#0a0b09aa;color:white;border:1px solid white;border-radius:50%;width:54px;line-height:54px}
+@media(max-width:760px){
+ header{height:52px}main{display:block}figure{position:relative;height:clamp(155px,26svh,290px)}
+ figcaption{left:6%;bottom:10%}figcaption span{font-size:12px}
+ section{padding:0 6vw 48px}nav{margin-bottom:26px}nav button{padding:14px 0}
+ h2{font-size:24px;margin:8px 0 18px}body{font-size:16px}aside{margin-top:24px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<header><a href="./"><img src="header-brand.png" alt="歴史する"></a><button id="index">奈良時代　授業を選ぶ ＋</button></header>
+<main>
+<figure><img alt=""><figcaption><span></span><h1></h1></figcaption></figure>
+<section><nav aria-label="学習方法"><button>学ぶ</button><button>解く</button><button>鍛える</button><button>観る</button><i></i></nav><article></article></section>
+</main>
+<dialog><div class="line">奈良時代<button>閉じる ×</button></div></dialog>
+<script src="workbook-data.js"></script><script src="miru-data.js"></script>
+<script>
+const $=q=>document.querySelector(q)
+const handouts=[{"era":"奈良","kind":"授業プリント","title":"16 天皇の絶対化と律令","url":"https://drive.google.com/file/d/1062YsZsJ9kBRibZa_6aGHNvWiaBQg7HE/view?usp=drive_link"},{"era":"奈良","kind":"授業プリント","title":"17 平城京の景観","url":"https://drive.google.com/file/d/1L4Z0VhoE85q9EolZ4VIN0zXYf-LRDrpR/view?usp=drive_link"},{"era":"奈良","kind":"授業プリント","title":"18 奈良朝の政変","url":"https://drive.google.com/file/d/1MvkFFHieoEY4bz1ePdE16n6pY6tgpCB5/view?usp=drive_link"},{"era":"奈良","kind":"授業プリント","title":"19 鎮護国家の時代","url":"https://drive.google.com/file/d/1lZZyuQeK_a6wdCQz789J34SYxj2YTwlB/view?usp=drive_link"}]
+const lessons=[
+ [6,'律令は、どのように全国の人々を把握したのか。','戸籍と計帳。それぞれ何を記録し、何に使われたかを比べよう。','原則として6年ごとに作成されたのは？',['戸籍','計帳'],0,'戸籍は班田の基礎となり、計帳は毎年作られて課税に使われた。','戸籍・計帳の作成が律令国家を支えた理由を説明しよう。','班田と課税の両方に触れたか。','戸籍をもとに口分田を支給し、計帳で課税対象を把握することで、国家は土地と人民を管理した。','大宝律令と官僚制','律令国家の土地政策',[1,0]],
+ [7,'都に集まる物から、どこまで地方の姿が見えるだろう。','平城京で出土する荷札木簡。産地や品名から、都と地方のつながりを考えよう。','地方から届いた物の産地や数量を調べるのに適した史料は？',['荷札木簡','戸籍'],0,'木簡に残された地名や品名から、各地の産物が都に届いた様子をたどれる。','地方の産物が都に集まった仕組みを、調と運脚の語を使って説明しよう。','税の内容と運搬の担い手を結びつけたか。','諸国の人々は調として特産物などを納め、運脚となった農民らが都まで運んだ。','奈良の都平城京','Ⅱ-9 平城京',[0,1]],
+ [8,'長屋王の変で、誰が政治の実権を握ったのか。','光明子が皇后となった年と、長屋王が政界を去った年を重ねてみよう。','長屋王の変の後、皇后になった人物は？',['元正天皇','光明子','孝謙天皇'],1,'729年、長屋王の死後に藤原不比等の娘・光明子が皇后となり、藤原四子の政治的立場が強まった。','藤原四子政権が終わり、橘諸兄が台頭した経緯を説明しよう。','疫病が政権の担い手をどう変えたかを書けたか。','737年に天然痘の流行で藤原四子が相次いで死去したため、橘諸兄が政権の中心に立った。','藤原氏の進出と政界の動揺（１）','入試演習編11 藤原氏',[2,3,5]],
+ [1,'聖武天皇はなぜ、全国に寺を建てようとしたのか。','疫病や反乱が続いた時期に出された二つの詔から、仏教に期待された役割を考えよう。','先に出された詔はどちら？',['大仏造立の詔','国分寺建立の詔'],1,'国分寺建立の詔は741年、大仏造立の詔は743年。仏教の力で国家の安定を図ろうとした。','聖武天皇が国分寺の建立を命じた背景とねらいを説明しよう。','社会不安の具体例と鎮護国家の考えを結びつけたか。','天然痘の流行や藤原広嗣の乱が起こるなか、諸国に国分寺を置き、仏教の力によって国家の安定を図った。','国分寺建立の詔','入試演習編14 奈良',[4,0]]
+]
+const states=lessons.map(()=>({answer:null,text:'',video:0}))
+const modal=$('dialog'),article=$('article')
+const buttons=[...document.querySelectorAll('nav button')]
+const reduced=matchMedia('(prefers-reduced-motion:reduce)')
+let current=-1,mode=-1
+function add(tag,text='',cls='',parent=article){
+ const el=document.createElement(tag)
+ el.className=cls
+ el.textContent=text
+ parent.append(el)
+ return el
+}
+function link(text,url,parent=article,primary=false){
+ const el=add('a','','line'+(primary?' primary':''),parent)
+ add('span',text,'',el)
+ el.append('↗')
+ el.href=url
+ el.target='_blank'
+ el.rel='noopener'
+ return el
+}
+function button(text,fn,parent=article){
+ const b=add('button','','line',parent)
+ add('span',text,'',b)
+ b.append('→')
+ b.onclick=fn
+ return b
+}
+function go(i,m){location.hash=(16+i)+'-'+m}
+handouts.forEach((h,i)=>button(h.title,()=>{modal.close();go(i,mode)},modal))
+$('#index').onclick=()=>modal.showModal()
+$('dialog button').onclick=()=>modal.close()
+buttons.forEach((b,i)=>b.onclick=()=>go(current,i))
+function animate(el){
+ if(!reduced)el.animate([{clipPath:'inset(0 0 100%)',translate:'0 12px'},{clipPath:'inset(0)',translate:'0 0'}],{duration:470,easing:'cubic-bezier(.18,.76,.22,1)'})
+}
+function render(){
+ const match=location.hash.match(/^#(1[6-9])-([0-3])$/)
+ const i=match?Number(match[1])-16:2
+ mode=match?Number(match[2]):0
+ const [art,question,hint,quiz,options,correct,why,task,check,example,practice,exam,videos]=lessons[i]
+ const state=states[i]
+ if(current!==i){
+  current=i
+  $('figure img').src='assets/top-inline-'+String(art).padStart(2,'0')+'.jpg'
+  $('figcaption span').textContent='奈良時代　／　第'+(16+i)+'回'
+  $('h1').textContent=handouts[i].title.replace(/^\d+\s*/,'')
+  animate($('figcaption'))
+  modal.querySelectorAll('button.line').forEach((b,j)=>b.setAttribute('aria-current',j===i))
+ }
+ $('nav i').style.translate=mode*100+'%'
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',mode===j))
+ article.replaceChildren()
+ if(mode===0){
+  add('em','授業の問い')
+  add('h2',question)
+  add('p',hint)
+  link('授業プリントを開く',handouts[i].url,article,true)
+  button('一問解いてみる',()=>go(i,1))
+ }else if(mode===1){
+  add('em','確認問題')
+  add('h2',quiz)
+  const choices=options.map((option,n)=>button(option,()=>{state.answer=n;show()}))
+  const result=add('div','','feedback')
+  result.setAttribute('aria-live','polite')
+  function show(){
+   result.hidden=state.answer===null
+   choices.forEach((b,n)=>b.setAttribute('aria-pressed',state.answer===n))
+   if(result.hidden)return
+   result.textContent=(state.answer===correct?'正解。':'正解は「'+options[correct]+'」。')+why
+   animate(result)
+  }
+  show()
+ }else if(mode===2){
+  add('em','記述練習')
+  add('h2',task)
+  const area=add('textarea')
+  area.rows=3
+  area.value=state.text
+  area.placeholder='ここに解答を書く'
+  area.ariaLabel='解答'
+  const counter=add('small')
+  area.oninput=()=>{state.text=area.value;counter.textContent=Array.from(area.value).length+'字　／　この画面を開いている間だけ保持'}
+  area.oninput()
+  const detail=add('details')
+  add('summary','解答例と見直すポイント','',detail)
+  add('p',check,'',detail)
+  add('p',example,'feedback',detail)
+ }else{
+  const records=videos.map(n=>MIRU_SNAPSHOT[n])
+  const video=records[state.video]
+  const id=new URL(video.url).pathname.slice(1)
+  add('em','関連映像')
+  add('h2',video.title)
+  const play=add('button','','film')
+  play.ariaLabel='動画を再生'
+  add('img','','',play).src='assets/'+id+'.jpg'
+  play.onclick=()=>{
+   const frame=document.createElement('iframe')
+   frame.title=video.title
+   frame.allow='autoplay; encrypted-media; fullscreen'
+   frame.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1'
+   play.replaceWith(frame)
+  }
+  link('YouTubeで開く',video.url)
+  records.forEach((r,n)=>{if(n!==state.video)button(r.title,()=>{state.video=n;render()})})
+ }
+ if(mode===1||mode===2){
+  const extra=add('aside')
+  const file=WORKBOOK_ROWS.find(r=>r.era==='奈良'&&r.title.includes(mode===1?practice:exam))
+  if(file)link(file.title,file.url,extra)
+  if(mode===1)button('記述に進む',()=>go(i,2),extra)
+ }
+ animate(article)
+ window.scrollTo(0,0)
+}
+window.onhashchange=render
+render()
+</script>
+</html>
