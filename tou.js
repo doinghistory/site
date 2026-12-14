@@ -19,9 +19,38 @@
   const periods = dialog.querySelector('select');
   let exercises = window.WORKBOOK_ROWS;
   let current = 0;
+  const directory = document.createElement('div');
+  directory.id = 'exercises';
+  directory.className = 'exercise-directory';
+  list.before(directory);
+  const series = ['10分間テスト','地図・図解問題 入試演習編Ⅱ','地図・図解問題 入試演習編',
+    '地図・図解問題','準拠テスト','読み解く日本史','日本史年表問題','入試論述'];
+  let activeSeries = '';
+  function category(entry) {
+    return series.find(name => entry.title.startsWith(name)) || 'その他の演習';
+  }
+  function showDirectory() {
+    const counts = new Map();
+    for (const entry of exercises) {
+      if (!Catalog.safeUrl(entry.url)) continue;
+      const name = category(entry);
+      counts.set(name,(counts.get(name) || 0)+1);
+    }
+    directory.replaceChildren();
+    for (const [name,count] of counts) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = name;
+      const total = document.createElement('small');
+      total.textContent = count+'件　→';
+      button.append(total);
+      button.onclick = () => openWorkbook(name);
+      directory.append(button);
+    }
+  }
   function drawPages() {
-    const prefix = current === 2 ? '10分間テスト' : '地図・図解問題';
-    const entries = exercises.filter(r => r.title.startsWith(prefix) && Catalog.safeUrl(r.url))
+    const entries = exercises.filter(entry => Catalog.safeUrl(entry.url) &&
+      (activeSeries ? category(entry) === activeSeries : entry.title.startsWith('地図・図解問題')))
       .sort((a,b) => a.title.localeCompare(b.title,'ja',{numeric:true}));
     const selected = periods.value;
     periods.replaceChildren(new Option('すべて',''), ...[...new Set(entries.map(r=>r.era))].map(e=>new Option(e,e)));
@@ -44,11 +73,13 @@
       link.href = entry.url;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
-      const title = entry.title.slice(prefix.length).trim();
+      const prefix = activeSeries || '地図・図解問題';
+      const title = entry.title.startsWith(prefix) ? entry.title.slice(prefix.length).trim().replace(/^[-第](?=\d)/,'') || entry.title : entry.title;
+      link.setAttribute('aria-label',entry.title);
       const number = title.match(/^\d+/)?.[0] || '';
       const label = document.createElement('span');
       label.textContent = number;
-      link.append(label, document.createTextNode(title.slice(number.length).trim()));
+      link.append(label, document.createTextNode(title.slice(number.length).replace(/^回\s*/, '').trim()));
       row.append(link);
     }
     dialog.dataset.series = current;
@@ -56,8 +87,9 @@
   }
   periods.onchange=drawPages;
   dialog.querySelector('button').onclick=()=>dialog.close();
-  function openWorkbook() {
-    periods.value=''; drawPages(); dialog.querySelector('h2').textContent=titles[current];
+  function openWorkbook(name = current === 2 ? '10分間テスト' : '') {
+    activeSeries = name;
+    periods.value=''; drawPages(); dialog.querySelector('h2').textContent=name || titles[current];
     dialog.showModal(); dialog.scrollTop=0;
   }
   document.querySelector('#book-open').onclick=e=>{if(current>=2){e.preventDefault();openWorkbook();}};
@@ -110,5 +142,13 @@
     if (b) {mode=b.dataset.value; change();}
   });
   render();
-  Catalog.refresh(data => {exercises=forPage(data,'鍛える'); if(dialog.open)drawPages(); rows=forPage(data,'解く'); render();});
+  showDirectory();
+  Catalog.refresh(data => {
+    exercises = data.filter(r => /演習プリント/.test(r.kind) &&
+      (!r.section || /鍛える|問う|解く/.test(r.section)));
+    showDirectory();
+    if (dialog.open) drawPages();
+    rows = forPage(data,'解く');
+    render();
+  });
 })();
