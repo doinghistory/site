@@ -17,7 +17,10 @@
   <script defer src="../materials-data.js?v=20261213a"></script>
   <script defer src="../miru-data.js?v=20261213a"></script>
   <script defer src="../catalog.js?v=20261213i"></script>
-  <script defer src="../manabu.js?v=20261213i"></script>
+  <link rel="stylesheet" href="reader.css?v=20261215a">
+  <script defer src="../workbook-data.js?v=20261214b"></script>
+  <script defer src="units.js?v=20261215a"></script>
+  <script defer src="reader.js?v=20261215a"></script>
 </head>
 <body class="page-manabu" data-root="../" id="top">
   <a class="skip" href="#catalog">授業の教材へ</a>
@@ -50,25 +53,38 @@
       <figcaption><h2>狩野永徳　唐獅子図屏風</h2><a href="https://commons.wikimedia.org/wiki/File:Kano_Eitoku_002.jpg" target="_blank" rel="noopener noreferrer">皇居三の丸尚蔵館所蔵　右隻　／　Wikimedia Commons</a></figcaption>
     </figure>
   </dialog>
-<main class="sheet catalog" id="catalog">
+  <main id="catalog" tabindex="-1">
     <section id="materials" aria-labelledby="title">
-      <header class="section-title">
+      <div class="reader-tools">
         <h2 id="title">授業の教材</h2>
-        <span id="count" class="visually-hidden" aria-live="polite"></span>
-        <button type="button" class="filter-toggle" aria-expanded="false" aria-controls="catalogue-filter" hidden>絞り込み</button>
-      </header>
-      <div id="catalogue-filter" class="filter-panel" hidden>
-        <div class="period-filter">
-          <div class="tabline" id="eras" role="group" aria-label="時代"></div>
-          <div class="subline" id="era-detail" role="group" aria-label="時代の内訳" hidden></div>
-        </div>
-        <label class="kind-select"><select id="kinds" aria-label="教材の種類"></select></label>
+        <button id="search-open" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>検索</button>
+        <button id="saved-open" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4Z"/></svg>しおり</button>
       </div>
-      <div id="list"></div>
+      <div class="combo">
+        <div class="panels" role="group" aria-label="時代"></div>
+        <div class="dialSide">
+          <div class="minor" role="group" aria-label="時代の内訳"></div>
+          <div class="reading">
+            <div class="dial" role="listbox" tabindex="0" aria-label="単元。上下キー、ホイール、または上下スワイプで選択"></div>
+            <button type="button" class="nudge up" aria-label="前の単元"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+            <button type="button" class="nudge down" aria-label="次の単元"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+          </div>
+          <div class="useNow" aria-label="選択中の単元の教材" role="group"></div>
+          <span class="visually-hidden" id="selection" aria-live="polite"></span>
+        </div>
+      </div>
       <p class="data-status" id="data-status" role="status"></p>
-      <noscript>教材一覧を表示するには、JavaScriptを有効にしてください。</noscript>
+      <noscript>教材の表示にはJavaScriptを有効にしてください。</noscript>
     </section>
   </main>
+  <dialog id="finder" aria-labelledby="finder-title">
+    <div class="finder-head">
+      <div><h2 id="finder-title">教材を探す</h2><form method="dialog"><button type="submit">閉じる ×</button></form></div>
+      <input type="search" id="term" aria-label="単元名・用語・プリント番号" placeholder="単元名・用語・プリント番号" autocomplete="off">
+      <p class="finder-count" role="status"></p>
+    </div>
+    <div class="matches"></div>
+  </dialog>
   <footer class="site-footer">
     <div class="foot-inner">
       <a class="site-brand" href="../index.html" aria-label="歴史する トップへ"><img src="../header-brand.png" alt="歴史する" width="382" height="95"></a>
