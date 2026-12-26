@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Check that active pages use the shared design tokens and breakpoint rules."""
+import ast
 import pathlib
 import re
 import sys
@@ -23,12 +24,20 @@ def local(path, value):
     u = urlsplit(value)
     if u.scheme or u.netloc or not u.path: return None
     return ((ROOT if u.path.startswith('/') else path.parent) / unquote(u.path).lstrip('/')).resolve()
+# A live page cannot silently drop out of the browser test matrix.
+matrix=ast.parse((ROOT/'scripts/visual-check.py').read_text(encoding='utf-8'))
+pages=next(ast.literal_eval(n.value) for n in matrix.body if isinstance(n,ast.Assign) and n.targets[0].id=='PAGES')
+covered={url+'index.html' if url.endswith('/') else url for url,anchor in pages.values()}
+scripts=set()
 class Page(HTMLParser):
     def __init__(self):
         super().__init__(); self.links=[]; self.styles=[]; self.in_style=False
     def handle_starttag(self, tag, attrs):
         a=dict(attrs)
         if tag=='link' and 'stylesheet' in (a.get('rel') or '').split(): self.links.append(a.get('href',''))
+        if tag=='script' and a.get('src'):
+            source=local(path,a['src'])
+            if source: scripts.add(source)
         if 'style' in a: self.styles.append(a['style'])
         if tag=='style': self.in_style=True
     def handle_endtag(self, tag):
@@ -47,6 +56,8 @@ def visit_css(path):
 for path in sorted(ROOT.rglob('*.html')):
     rel=path.relative_to(ROOT).as_posix()
     if rel in ARCHIVE or any(part.startswith('.') for part in path.relative_to(ROOT).parts): continue
+    if rel not in covered: err(path,"add page to scripts/visual-check.py PAGES")
+    scripts.add(path)
     p=Page(); p.feed(path.read_text(encoding='utf-8'))
     links=[l for v in p.links if (l:=local(path,v)) is not None]
     if TOKENS not in links: err(path,'include design-tokens.css before page styles')
@@ -78,6 +89,20 @@ for n,v in re.findall(r'--type-(\d+)\s*:\s*([\d.]+)rem\s*;',t):
 # so numerals in token names and data-URLs never look like hardcoded styles.
 declaration=re.compile(r'(?<![\w-])([a-z-]+)\s*:\s*([^;{}]+)')
 raw=re.compile(r'(?<![\w.-])(?:-?\d+(?:\.\d+)?|-?\.\d+)(?:px|rem|em|dvh|svh|vh|vw|vmin|vmax|cqw|cqh|ch|%)\b|(?<![\w.-])(?:\d+(?:\.\d+)?|\.\d+)%')
+# JS assignments and HTML templates must follow the same rule as stylesheets.
+for path in scripts:
+    if not path.is_file():
+        err(path,'missing script')
+        continue
+    js=path.read_text(encoding='utf-8')
+    for prop,value in re.findall(r"""\.style\.(\w+)\s*=\s*['"`]([^'"`]*)""",js):
+        prop=re.sub('[A-Z]',lambda m:'-'+m[0].lower(),prop)
+        css_sources.append((path,value if prop=='css-text' else prop+':'+value))
+    for prop,value in re.findall(r"""\.style\.setProperty\(\s*['"]([\w-]+)['"]\s*,\s*['"`]([^'"`]*)""",js):
+        css_sources.append((path,prop+':'+value))
+    if path.suffix=='.js':
+        css_sources.extend((path,v) for v in re.findall(r"""\bstyle=['"]([^'"]+)""",js))
+shared=set(re.findall(r'(--[\w-]+)\s*:',t))
 for path,s in css_sources:
     s=re.sub(r'/\*.*?\*/','',s,flags=re.S)
     for kind,n in re.findall(r'\((?:min|max)-(width|height):\s*(\d+)px\)',s):
@@ -85,6 +110,15 @@ for path,s in css_sources:
     if path==TOKENS: continue
     for m in declaration.finditer(s):
         p,v=m.groups()
+        p=p if p.startswith('--') else p.lower()
+        if p.startswith('--') and (p in shared or p.startswith(('--shadow-','--blur-'))):
+            err(path,'do not override shared token '+p)
+        if p.startswith('--') and re.search(r'(?<![\w.-])\d+(?:\.\d+)?(?:px|rem)\b',v):
+            err(path,'unapproved local size '+p)
+        if p.endswith(('box-shadow','text-shadow')) and not re.fullmatch(r'\s*(?:inherit|none|var\(--shadow-[\w-]+\))\s*',v):
+            err(path,'use shared shadow token for '+p)
+        if p.endswith('filter') and re.search(r'(drop-shadow|blur)\(',v,re.I):
+            err(path,'use a shared filter token')
         if p.startswith('--'):
             if p.startswith(('--space-', '--type-', '--radius-', '--control-', '--size-')) or p in ('--edge','--grid-gap','--layout-side','--panel-pad','--row-pad','--nav-gap','--title-gap'):
                 err(path,'shared tokens may not be redefined locally: '+p)
@@ -97,13 +131,19 @@ for path,s in css_sources:
                     '--cover-top','--cover-heading-inset','--poem-inset','--gate-offset','--control-height'
                 }:
                     err(path,'unapproved spacing source: '+ref)
+        if p in ('font-size','font') or p.endswith('radius'):
+            for ref in re.findall(r'var\((--[\w-]+)',v):
+                if p.endswith('radius') and not ref.startswith('--radius-'): err(path,'invalid radius token '+ref)
+                if p=='font-size' and not ref.startswith('--type-') and ref!='--verse': err(path,'invalid type token '+ref)
+        if re.search(r'var\([^,()]+,\s*[^)]*\d(?:px|rem|em|vw|vh)',v):
+            err(path,'unapproved token fallback for '+p)
         v=re.sub(r'var\([^()]*\)','TOKEN',v)
         v=re.sub(r'\s*!important\s*','',v)
         fixed=bool(re.search(r'(?<![\w.-])(?:-?\d+(?:\.\d+)?|-?\.\d+)(?:px|rem)\b',v))
         spacing=p.startswith(('margin','padding','scroll-margin','scroll-padding')) or p in ('gap','row-gap','column-gap')
         typography=p in ('font','font-size')
         rounding=p.endswith('radius') and p!='radius'
-        sizing=p in ('width','height','inline-size','block-size','min-width','min-height','max-width','max-height','min-inline-size','max-inline-size','min-block-size','max-block-size','flex-basis','grid-template-columns','grid-template-rows','grid-auto-columns','grid-auto-rows','inset','inset-inline','inset-block','top','left','right','bottom','perspective')
+        sizing=p.startswith(('inset-','grid-auto-')) or p in ('width','height','inline-size','block-size','min-width','min-height','max-width','max-height','min-inline-size','max-inline-size','min-block-size','max-block-size','flex-basis','grid-template-columns','grid-template-rows','grid-auto-columns','grid-auto-rows','inset','inset-inline','inset-block','top','left','right','bottom','perspective')
         if ((spacing or typography or rounding) and raw.search(v)) or (sizing and fixed):
             # The regex can see media conditions as declarations, but they are checked above.
             if p in ('min-width','max-width','min-height','max-height') and ')' in v and '@media' in s[max(0,m.start()-20):m.start()]: continue

@@ -1,4 +1,4 @@
-.page-tou { --paper:#fff; background:#fff }
+.page-tou { background:var(--paper) }
 .page-tou .sheet { padding-top:var(--space-40) }
 #choices { display:grid; grid-template-columns:40% 60%; align-items:center; min-height:var(--size-fluid-min-780px-85svh); padding-block:var(--space-24) var(--space-56); isolation:isolate }
 .book-copy { min-width:0; position:relative; z-index:2 }
@@ -18,11 +18,11 @@
 .volume:focus-visible { outline:3px solid var(--focus); outline-offset:var(--space-4) }
 .volume > * { pointer-events:none; opacity:var(--book-alpha,1) }
 .book-stage.dragging, .book-stage.dragging .volume { cursor:grabbing }
-.volume-front { display:block; position:absolute; inset:0; transform:translateZ(10px); backface-visibility:hidden; box-shadow:-1px 0 1px #fff8,inset 3px 0 3px #0002; border-radius:var(--radius-none) var(--radius-small) var(--radius-small) var(--radius-none); overflow:hidden }
+.volume-front { display:block; position:absolute; inset:0; transform:translateZ(10px); backface-visibility:hidden; box-shadow:var(--shadow-cover) ; border-radius:var(--radius-none) var(--radius-small) var(--radius-small) var(--radius-none); overflow:hidden }
 .volume img { width:100%; height:100%; border-radius:inherit }
 .volume-pages { position:absolute; inset:var(--size-2) auto var(--size-2) 100%; width:var(--size-18); transform-origin:left; transform:translateZ(10px) rotateY(-90deg); background:repeating-linear-gradient(90deg,#e6e3d9 0,#faf9f6 1px,#dad7ce 1.4px,#f8f7f1 2px); border-block:1px solid #c8c1b5 }
 .volume-back { position:absolute; inset:0; transform:translateZ(-8px) rotateY(180deg); backface-visibility:hidden; background:#c8363a }
-.volume::after { content:''; position:absolute; left:-5%; right:-10%; bottom:var(--size-neg-16); height:var(--size-26); transform:rotateX(70deg); background:#252014; filter:blur(17px); opacity:calc(.23 * var(--book-alpha,1)); pointer-events:none }
+.volume::after { content:''; position:absolute; left:-5%; right:-10%; bottom:var(--size-neg-16); height:var(--size-26); transform:rotateX(70deg); background:#252014; filter:var(--blur-floor) ; opacity:calc(.23 * var(--book-alpha,1)); pointer-events:none }
 #jidai { aspect-ratio:1132/1604 }
 #jidai .volume-back { background:#df6770 }
 .school { color:#fff8e5; font-family:var(--serif); container-type:inline-size }
@@ -40,7 +40,7 @@
 .other-prints { display:flex; gap:var(--space-16); align-items:center; flex-wrap:wrap; margin-top:var(--space-56); padding-bottom:var(--space-12); border-bottom:1px solid var(--ink) }
 .other-prints h3 { margin-right:auto; font-size:var(--type-item) }
 /* 開いた本。目次の見出しを固定し、本文だけが先に進む。 */
-#workbook { margin:auto; background:var(--paper); width:var(--size-fluid-min-900px-94vw); height:var(--size-fluid-min-760px-86svh); max-width:100%; max-height:100dvh; overflow:hidden; border-left:var(--size-16) solid var(--binding); box-shadow:inset 14px 0 19px -19px #372b18aa,0 8px 40px #0003 }
+#workbook { margin:auto; background:var(--paper); width:var(--size-fluid-min-900px-94vw); height:var(--size-fluid-min-760px-86svh); max-width:100%; max-height:100dvh; overflow:hidden; border-left:var(--size-16) solid var(--binding); box-shadow:var(--shadow-dialog) }
 .binding { height:100%; display:flex; flex-direction:column; padding:var(--space-28) var(--panel-pad) 0 }
 #workbook header, .book-tools { display:flex; align-items:center; justify-content:space-between; gap:var(--space-16); flex-wrap:wrap }
 #workbook header { margin-bottom:var(--space-24); flex-wrap:nowrap }

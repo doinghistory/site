@@ -79,7 +79,7 @@
   display: grid; justify-content: start; align-content: center;
 }
 .practice-menu a[aria-current], .practice-menu a:hover { color: var(--red); border-color: var(--brass) }
-.practice-menu a[aria-current] { box-shadow: inset 0 -1px var(--brass) }
+.practice-menu a[aria-current] { box-shadow: var(--shadow-selected) }
 /* 一覧の見出し */
 .section-title h2 { margin-right: auto }
 .section-title { border-bottom: 1px solid var(--line); flex-wrap: wrap; min-height: var(--size-46) }

@@ -4,6 +4,10 @@
 
 判断の主軸は **Apple Human Interface Guidelines**。操作のしやすさ、読みやすさ、選択状態の分かりやすさ、画面・文字サイズへの適応を優先する。Web 用の具体的な数値はこのプロジェクトで定める。実装の共通定義は [design-tokens.css](design-tokens.css) に置き、全ページの最初のローカル CSS として読み込む。
 
+**採用理由**　生徒が短い休み時間にスマホから教材を開く場面と、PC で複数の問題を見比べる場面を想定する。本棚や歴史画から選べる楽しさを保ち、文字の拡大やキーボード操作にも対応できる HIG を採用する。既存の静的サイトで実装でき、UI ライブラリの追加は不要。HIG の原則を Web に適用した下記の数値を、唯一の実装基準とする。
+
+編集時は先に [制作・検証スキル](.agents/skills/rekishi-frontend-design/SKILL.md) とこの文書を読み、[トークン](design-tokens.css) を確認する。
+
 ## 1　六つの公式資料から採用した原則
 
 | 公式資料 | 間隔と整列 | グリッドと画面幅への適応 | 文字と階層 | このサイトでの判断 |
@@ -50,6 +54,24 @@
 - 寸法・間隔・角丸・文字サイズは CSS、HTML、JS に個別の固定値を追加しない。必要な役割はこの仕様とトークン、検査を一緒に更新する。旧来の `--size-*` と `--type-fluid-*` は既存の作品や造形を維持するための定義。新しい要素の余白には転用しない。
 - 画像上の題字の座標、筆文字、書影内の版面、3D の遠近や回転、画面の安全領域、罫線・影・フォーカス線は造形や表示領域の指定。UI の余白スケールと分けて管理する。小さく見える奥の本と同じ選択肢を、文字のボタンからも操作可能にする。
 
+### 奥行きと影
+
+Apple の[素材とレイヤー](https://developer.apple.com/design/human-interface-guidelines/materials)に従い、操作部と本文の関係が伝わる範囲で奥行きを使う。影の具体的な値は本サイトの定義。全教材を個別の浮いたカードにしない。
+
+| 用途 | 使用するトークン | 判断基準 |
+|---|---|---|
+| 通常の本文・一覧 | `--shadow-none` | 初期値は影なし。位置、余白、罫線でまとまりを示す |
+| 選択・フォーカス | `--shadow-selected`、`--shadow-active`、`--shadow-focus` | 内側の線で選択を示す。キーボードの輪郭は常に見えるようにする |
+| 立体教材・時代パネル | `--shadow-cover`、`--blur-floor`、`--shadow-panel` | 表紙の端、接地面、屏風の境界に限る。影で本文を暗くしない |
+| 開いた本・ヘッダー | `--shadow-dialog`、`--blur-header` | 目次を背後の本から分離し、操作中の領域を明示する |
+| 史料画像上の文字 | `--shadow-caption`、`--shadow-poem`、`--shadow-period`、`--shadow-wing-title` など | 各背景で確認する。足りない場合は背景の明度を調整する |
+
+### 変更の管理
+
+- ページの CSS、HTML 内のスタイル、JS が設定する UI に余白・角丸・文字サイズ・影・固定寸法を直書きしない。独自の CSS 変数、代替値、インライン指定による回避も禁止する。
+- 共通トークンの再定義は `design-tokens.css` のみ。黒地、白地、高コントラスト、明暗別のフォーカス色も同ファイルで管理する。新しい値は役割と理由を記載し、トークンと検査を同時に更新する。
+- CSS の構造比、動的な位置計算、3D の角度は表示に必要な幾何として扱う。動的に組み立てる値は静的検査だけで保証できないため、実際の描画を確認する。
+
 ## 4　適用範囲と画面ごとの確認点
 
 共通ヘッダーは「歴史する」を左、ナビとメニューを右に保つ。本文へのスキップ、メニュー、作品の拡大、ページ末尾の導線を確認する。共通ナビから利用する本番7ページと、そのページが参照するコンポーネントを対象とする。過去の試作と互換リダイレクトは検査の除外リストで管理し、再び公開導線に加える際に移行する。
@@ -80,6 +102,7 @@
 
 ```sh
 python scripts/check-design.py
+python scripts/test-design.py
 python scripts/visual-check.py --offline --output visual-check/standard
 python scripts/visual-check.py --offline --large-text --output visual-check/large-type
 python scripts/visual-check.py --offline --motion --quick --output visual-check/motion

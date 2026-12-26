@@ -37,7 +37,7 @@
 .art-index:not(.year-index) button[aria-pressed=true] img { opacity:1; transform:none }
 .art-index button[aria-pressed=true]::after { content:""; width:var(--size-32); height:var(--size-2); flex:none; background:currentColor }
 .art-index:not(.year-index) button:focus-visible { outline-color:var(--focus-dark); outline-offset:calc(-1 * var(--space-4)) }
-.art-index:not(.year-index) button span { text-shadow:0 1px 5px #000 }
+.art-index:not(.year-index) button span { text-shadow:var(--shadow-period) }
 .selected-section { grid-column:span 8; min-width:0; padding-left:var(--grid-gap) }
 .periods { display:flex; align-items:center; justify-content:flex-start; flex-wrap:wrap; gap:0 var(--space-24); border-bottom:1px solid var(--line); margin-bottom:var(--space-24) }
 .periods button, .filter-toggle, #reset-list { position:relative; min-height:var(--control-height); min-width:var(--control-height); font-size:var(--type-body); line-height:1.6; padding-block:var(--space-8) }

@@ -1,8 +1,4 @@
 #catalog, #finder {
-  --paper:var(--dark-paper);
-  --ink:var(--dark-ink);
-  --sub:var(--dark-sub);
-  --line:var(--dark-line);
   --accent:var(--dark-accent);
   color-scheme:dark;
   background:var(--paper);
@@ -31,11 +27,11 @@
   background:linear-gradient(#09070309,#0f0901ae),var(--picture) var(--pos) center/cover;
   transform:rotateY(var(--bend)) scaleY(.92);
   transition:transform .62s cubic-bezier(.2,.76,.25,1),flex .62s cubic-bezier(.2,.76,.25,1);
-  box-shadow:1px 0 #947a4b,inset 0 0 0 1px #f0d49933;
+  box-shadow:var(--shadow-panel) ;
 }
 .wing span{
   writing-mode:vertical-rl;font-size:var(--type-fluid-clamp-21px-1-8vw-28px);letter-spacing:.18em;color:#fff;
-  position:absolute;bottom:8%;left:50%;transform:translateX(-50%);text-shadow:1px 2px 8px #000;white-space:nowrap
+  position:absolute;bottom:8%;left:50%;transform:translateX(-50%);text-shadow:var(--shadow-wing) ;white-space:nowrap
 }
 .wing.wide{flex:2.6;transform:rotateY(0) translateZ(18px)}
 .wide span{font-size:var(--type-fluid-clamp-23px-2-3vw-38px)}
@@ -146,10 +142,10 @@ details[open] .toggle:after{content:'−'}
 /* 選択と教材一覧。矢印の領域をホイールから分離する。 */
 .reader-tools { flex-wrap:wrap; row-gap:var(--space-4) }
 .minor button { min-width:var(--control-height) }
-#catalog .wing:focus-visible { outline-color:var(--focus-dark); box-shadow:inset 0 0 0 var(--size-4) #111 }
+#catalog .wing:focus-visible { outline-color:var(--focus-dark); box-shadow:var(--shadow-focus) }
 .wing { min-width:var(--control-height) }
-.wing span { text-shadow:0 1px 3px #000, 0 0 8px #000 }
-.wing[aria-pressed=true] { box-shadow:inset 0 -3px var(--accent) }
+.wing span { text-shadow:var(--shadow-wing-title) }
+.wing[aria-pressed=true] { box-shadow:var(--shadow-active) }
 .wing:focus-visible { outline-offset:calc(-1 * var(--size-4)); outline-color:#fff }
 #catalog .reading { --radius:max(var(--wheel-min),min(17svh,var(--size-179))); --step:calc(var(--radius)*.435) }
 #catalog .dial { height:calc(2.16 * var(--radius)); margin-right:var(--control-height) }

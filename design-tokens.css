@@ -1,5 +1,25 @@
 /* 歴史する — DESIGN.md に準拠する寸法・書体・余白。値の追加はガイドの更新とセット。 */
 :root {
+  /* 面の前後関係と、画像上の文字に使う影 */
+  --shadow-gate-filter: brightness(0) invert(1) drop-shadow(0 2px 3px #0009) drop-shadow(0 8px 26px #0007);
+  --shadow-none: none;
+  --shadow-caption: 0 1px 6px #0009;
+  --shadow-next: 0 1px 8px #181610;
+  --blur-header: blur(9px);
+  --shadow-poem: 0 1px 8px #0b0805, 0 1px 2px #0b080599;
+  --shadow-art-link: 0 0 5px #000;
+  --shadow-gate: 0 2px 6px #0e0c08;
+  --shadow-selected: inset 0 -1px var(--brass);
+  --shadow-cover: -1px 0 1px #fff8,inset 3px 0 3px #0002;
+  --blur-floor: blur(17px);
+  --shadow-dialog: inset 14px 0 19px -19px #372b18aa,0 8px 40px #0003;
+  --shadow-panel: 1px 0 #947a4b,inset 0 0 0 1px #f0d49933;
+  --shadow-wing: 1px 2px 8px #000;
+  --shadow-focus: inset 0 0 0 var(--size-4) #111;
+  --shadow-wing-title: 0 1px 3px #000, 0 0 8px #000;
+  --shadow-active: inset 0 -3px var(--dark-accent);
+  --shadow-period: 0 1px 5px #000;
+
   --space-0: 0px;
   --space-4: 4px;
   --space-8: 8px;
@@ -361,3 +381,16 @@
 }
 .design-container { width: var(--page); margin-inline: auto; }
 .design-grid { display: grid; grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr)); gap: var(--grid-gap); }
+
+/* 配色の切り替えと背景ごとのフォーカス色 */
+.site-header, .site-footer, .cover, #plate, .gateway, .poem, #catalog, #finder { --focus:var(--focus-dark) }
+.page-tou { --paper:#fff }
+#catalog, #finder {
+  --paper:var(--dark-paper);
+  --ink:var(--dark-ink);
+  --sub:var(--dark-sub);
+  --line:var(--dark-line);
+}
+@media(prefers-contrast:more) {
+  :root { --ink:#000; --paper:#fff; --sub:#292923; --line:var(--strong-line); --dark-ink:#fff; --dark-line:var(--strong-line-dark); --dark-sub:#eee }
+}

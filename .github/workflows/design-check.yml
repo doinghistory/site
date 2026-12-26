@@ -7,6 +7,7 @@ on:
       - '**.js'
       - 'DESIGN.md'
       - 'AGENTS.md'
+      - '.agents/skills/**'
       - 'scripts/**'
       - '.github/workflows/design-check.yml'
   pull_request:
@@ -16,6 +17,7 @@ on:
       - '**.js'
       - 'DESIGN.md'
       - 'AGENTS.md'
+      - '.agents/skills/**'
       - 'scripts/**'
       - '.github/workflows/design-check.yml'
   workflow_dispatch:
@@ -31,6 +33,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python scripts/check-design.py
+      - run: python scripts/test-design.py
       - run: |
           python -m pip install playwright
           python -m playwright install --with-deps chromium

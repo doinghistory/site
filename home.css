@@ -1,6 +1,6 @@
 /* 縦組の扉 */
 .page-index { --book: var(--serif); --ivory: #f4eddb }
-.page-index .site-header { background: rgba(10,10,9,.8); backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px) }
+.page-index .site-header { background: rgba(10,10,9,.8); backdrop-filter: var(--blur-header) ; -webkit-backdrop-filter: var(--blur-header)  }
 .page-index .site-header.solid { background: var(--dark) }
 .page-index .cover { min-height: var(--size-460); color: var(--ivory) }
 .page-index .cover-image {
@@ -30,7 +30,7 @@
 .front-title .lead, .poem p {
   display: flex; flex-flow: row-reverse nowrap; align-items: start;
   flex: none; color: var(--ivory); font-family: var(--book); font-weight: 500;
-  text-shadow: 0 1px 8px #0b0805, 0 1px 2px #0b080599;
+  text-shadow: var(--shadow-poem) ;
 }
 .lead span, .poem p span { writing-mode: vertical-rl; white-space: nowrap; line-height: 1.25 }
 .front-title .lead {
@@ -94,18 +94,18 @@
 .poem p { margin-left: var(--poem-inset); font-size: var(--type-fluid-clamp-16px-2-25svh-21px); gap: var(--space-32); letter-spacing: .24em }
 .poem .next-mark {
   display: inline-flex; align-items: center; gap: var(--space-12); font-size: var(--type-caption); color: var(--ivory);
-  position: absolute; bottom: 3svh; right: var(--size-fluid-clamp-18px-3-4vw-64px); padding: var(--space-12) 0; text-shadow: 0 0 5px #000;
+  position: absolute; bottom: 3svh; right: var(--size-fluid-clamp-18px-3-4vw-64px); padding: var(--space-12) 0; text-shadow: var(--shadow-art-link) ;
 }
 .poem .next-mark:hover { text-decoration: underline; text-underline-offset: .4em }
 .gateway { min-height: var(--size-fluid-max-420px-68svh); justify-content: flex-end }
 .gateway::before { background: linear-gradient(270deg,#100d09df 0%,#100d099e 30%,#100d092e 58%,transparent 85%) }
 .gate-content {
   padding: var(--space-52) var(--space-section); display: flex; flex-direction: column;
-  align-items: center; gap: var(--space-24); font-family: var(--book); text-shadow: 0 2px 6px #0e0c08;
+  align-items: center; gap: var(--space-24); font-family: var(--book); text-shadow: var(--shadow-gate) ;
 }
 .gate-content h2 img {
   height: var(--size-fluid-clamp-96px-12vw-145px); width: auto;
-  filter: brightness(0) invert(1) drop-shadow(0 2px 3px #0009) drop-shadow(0 8px 26px #0007);
+  filter: var(--shadow-gate-filter);
 }
 .gate-target {
   min-width: var(--size-192); display: flex; align-items: center; justify-content: center; gap: var(--space-32);
