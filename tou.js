@@ -91,7 +91,8 @@
       const [x,y,scale,rotate,tilt,opacity]=stops[k].map((v,n)=>v+(stops[k+1][n]-v)*t);
       volume.style.transform='translate3d('+width*x/100+'px,'+height*y/100+'px,0) translate(-50%,-50%) scale('+scale+') rotateY('+rotate+'deg) rotateZ('+tilt+'deg)';
       volume.style.zIndex=String(100-Math.round((r+1)*15));
-      volume.style.opacity=opacity;
+      // Fading the 3D parent flattens its children and paints the back over the cover.
+      volume.style.setProperty('--book-alpha',opacity);
     });
   }
   function measure() {
