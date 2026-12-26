@@ -49,7 +49,7 @@ def run(args):
                     checks=page.evaluate('''() => {
                         const e=document.documentElement, header=document.querySelector('.mast'), brand=header?.querySelector('.site-brand'), menu=header?.querySelector('.site-menu-button');
                         const br=brand?.getBoundingClientRect(), mr=menu?.getBoundingClientRect();
-                        const controls=[...document.querySelectorAll('.site-brand,.site-menu-button,.mark-unit,.nudge,.minor button,.menu-row a,.turn-book,.book-switch button,.book-open,#workbook select,#workbook header button,.filter-toggle,.official-date a,.foot-index a,.to-top')].filter(el=>el.getClientRects().length);
+                        const controls=[...document.querySelectorAll('.site-brand,.site-menu-button,.mark-unit,.nudge,.minor button,.menu-row a,.turn-book,.book-switch button,.book-switch a,.leaf[href],.art-index button,.periods button,.book-open,#workbook select,#workbook header button,.filter-toggle,.official-date a,.foot-index a,.to-top')].filter(el=>el.getClientRects().length);
                         const small = controls.filter(el=>el.offsetWidth<44||el.offsetHeight<44).map(el=>el.id||el.className||el.tagName);
                         const clipped=[...document.querySelectorAll('.wheelRow:not([hidden]),.front-title .lead,.menu-top h2,.resource-line .caption')].filter(el=>el.offsetWidth>0&&(el.scrollHeight>el.clientHeight+2||el.scrollWidth>el.clientWidth+2)).map(el=>el.className);
                         return {small,clipped,width:e.clientWidth,scrollWidth:e.scrollWidth, headerAligned: !br || !mr || br.right<=mr.left, badImages:[...document.images].filter(i=>i.complete&&!i.naturalWidth&&i.getBoundingClientRect().width>0&&i.src.startsWith(location.origin)).map(i=>new URL(i.src).pathname).slice(0,8)}
@@ -101,9 +101,36 @@ def run(args):
                     if not page.locator('#search-open').evaluate("el=>el===document.activeElement"):
                         errors.append('Search did not restore focus')
                 if name=='solve':
-                    page.locator('[data-book="1"]').click()
-                    page.wait_for_timeout(950 if args.motion else 150)
+                    stage=page.locator('.book-stage')
+                    stage.evaluate("el=>el.scrollIntoView({block:'center',behavior:'instant'})")
+                    box=stage.bounding_box()
+                    x,y=box['x']+.4*box['width'],box['y']+.48*box['height']
+                    page.mouse.move(x,y)
+                    page.mouse.down()
+                    page.mouse.move(x-min(.35*box['width'],210),y,steps=9)
+                    page.mouse.up()
+                    page.wait_for_timeout(650 if args.motion else 100)
+                    if page.locator('#apps-title').inner_text()!='時代と流れ' or page.locator('#workbook').is_visible():
+                        errors.append('Dragging the shelf should advance one volume without opening a link')
                     states.append(snap('book-selected'))
+                    if w==390 and not args.large_text:
+                        # A real touch sequence also exercises implicit capture on the cover.
+                        touch=ctx.new_cdp_session(page)
+                        def swipe(kind,location=None):
+                            points=[] if location is None else [{'x':location,'y':y,'id':1}]
+                            touch.send('Input.dispatchTouchEvent',dict(type=kind,touchPoints=points))
+                        swipe('touchStart',x)
+                        for n in range(1,11):
+                            swipe('touchMove',x-box['width']*.035*n)
+                        page.wait_for_timeout(110)
+                        swipe('touchEnd')
+                        page.wait_for_timeout(650 if args.motion else 100)
+                        touch.detach()
+                        if page.locator('#apps-title').inner_text()!='10分間テスト' or page.locator('#workbook').is_visible() or len(ctx.pages)>1:
+                            errors.append('Touching and dragging a cover should move the shelf, not open a book')
+                        states.append(snap('swipe'))
+                    page.locator('#prints').evaluate("el=>el.scrollIntoView({block:'start',behavior:'instant'})")
+                    states.append(snap('book-index'))
                     page.locator('[data-book="2"]').click()
                     page.wait_for_timeout(700 if args.motion else 150)
                     if not page.locator('#workbook').evaluate('(el)=>el.open'):
@@ -117,13 +144,31 @@ def run(args):
                     page.locator('#workbook').wait_for(state='visible')
                     if '図版読解' not in page.locator('#workbook h2').inner_text():
                         errors.append('Wrong workbook after changing books')
-                    page.keyboard.press('Escape')
+                    page.locator('#in-book').fill('29')
+                    numbers=page.locator('#workbook .leaf-no').all_text_contents()
+                    if not numbers or any(n!='29' for n in numbers):
+                        errors.append('Check exact book number search')
+                    states.append(snap('book-search'))
+                    page.locator('#workbook header button').click()
                 if name=='practice':
+                    if page.locator('.art-index [data-period="3"]').count():
+                        page.locator('.art-index [data-period="3"]').click()
+                        if not page.locator('.periods [aria-pressed="true"]').count():
+                            errors.append('Period selection lost its active section')
+                        page.locator('#material-query').fill('天平')
+                        if not page.locator('#print-list .leaf').count():
+                            errors.append('Search should include other eras')
+                        states.append(snap('practice-search'))
+                        page.locator('#material-query').fill('')
                     choice=page.locator('[data-choose="過去問演習"]')
                     if choice.count() and choice.is_visible():
                         choice.click()
                         page.wait_for_timeout(180)
                         states.append(snap('past-exam'))
+                        page.locator('#material-query').fill('立教')
+                        if not page.locator('details[open] .official-date a').count():
+                            errors.append('Single university search should expand results')
+                        states.append(snap('university'))
                 if name=='watch':
                     page.locator('.filter-toggle').click()
                     if page.locator('.filter-toggle').get_attribute('aria-expanded')!='true': errors.append('Video filter is closed')

@@ -1,0 +1,35 @@
+/* 同じプリントは、本の目次でも時代別の索引でも同じ位置に番号を置く。 */
+.index-bar { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:var(--space-16) var(--grid-gap); padding-bottom:var(--space-20); border-bottom:1px solid var(--ink) }
+.find-print { display:flex; align-items:center; gap:var(--space-inline); position:relative; width:min(100%,var(--size-365)); border-bottom:1px solid var(--strong-line) }
+.find-print::before { content:""; width:var(--size-16); height:var(--size-16); border:1.5px solid; border-radius:var(--radius-round); flex:none }
+.find-print::after { content:""; position:absolute; top:calc(50% + var(--size-8) - var(--size-2)); left:var(--size-13); width:var(--size-8); height:var(--size-1); transform:rotate(45deg); transform-origin:left; background:currentColor }
+.find-print input { width:100%; min-width:0; min-height:var(--control-height); border:0; padding:var(--space-4); background:transparent; font-size:var(--type-body) }
+.find-print input::placeholder { color:var(--sub); opacity:1 }
+.find-print:focus-within { border-color:var(--focus) }
+.sheet select { background:transparent; border:0; border-bottom:1px solid var(--strong-line); max-width:100%; min-height:var(--control-height); padding:var(--space-4) var(--space-8) }
+.leaf, .book-switch > * { display:flex; align-items:center; gap:var(--space-20); min-height:var(--control-height-large); border-bottom:1px solid var(--line); padding:var(--space-16) var(--space-4); text-align:left; line-height:var(--heading-leading); font:500 var(--type-item)/var(--heading-leading) var(--serif); overflow-wrap:anywhere }
+.leaf-no { font:400 var(--type-20)/1.4 Georgia,serif; color:var(--red); font-variant-numeric:tabular-nums; flex:0 0 3ch; text-align:center }
+.leaf-name, .book-switch > * > span:nth-child(2) { flex:1; min-width:0 }
+.leaf-name small { display:block; margin-bottom:var(--space-4) }
+.leaf small, .book-switch small, .data-status, #count, #workbook-count { font:400 var(--type-caption)/1.6 var(--sans); color:var(--sub) }
+.book-switch small, .leaf.pending>small { flex:none }
+.leaf .external, .book-switch i { flex:none }
+.no-result, .data-status:not(:empty) { margin-block:var(--space-28); overflow-wrap:anywhere }
+.data-status button, .no-result button { min-height:var(--control-height); text-decoration:underline; text-underline-offset:var(--size-4) }
+@media(hover:hover) {
+  .leaf[href]:hover, .book-switch > *:hover { color:var(--red); background:color-mix(in srgb,var(--brass) 9%,transparent) }
+  .leaf[href]:hover .external { transform:translate(12%,-12%) }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .leaf, .book-switch > * { transition:background-color .22s,color .22s }
+  .leaf .external { transition:transform .22s }
+}
+@media(max-width:767px){
+  .index-bar { display:grid; grid-template-columns:minmax(0,1fr); gap:var(--space-12); border:0; padding-bottom:var(--space-16) }
+  .find-print { width:100% }
+  .leaf, .book-switch > * { gap:var(--space-12); padding:var(--space-16) 0 }
+  .leaf-no { font-size:var(--type-18) }
+}
+[data-large-type] :is(.index-bar,.leaf,.book-switch > *) { flex-wrap:wrap; gap:var(--space-12) }
+[data-large-type] .leaf-name, [data-large-type] .book-switch > * > span:nth-child(2) { flex-basis:55% }
+[data-large-type] .find-print { width:100% }

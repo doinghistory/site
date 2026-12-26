@@ -11,32 +11,16 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="design-tokens.css?v=20261226hig">
   <link rel="stylesheet" href="common.css?v=20261226hig">
-  <link rel="stylesheet" href="materials.css?v=20261226hig">
-  <link rel="stylesheet" href="book-showcase.css?v=20261226hig">
+  <link rel="stylesheet" href="study-index.css?v=20261226shelf">
+  <link rel="stylesheet" href="book-showcase.css?v=20261226shelf">
   <script defer src="art-viewer.js?v=20261213d"></script>
   <script defer src="site-header.js?v=20261226hig"></script>
   <script defer src="site-config.js?v=20261213a"></script>
   <script defer src="tou-data.js?v=20261213a"></script>
   <script defer src="catalog.js?v=20261213i"></script>
+  <script defer src="study-index.js?v=20261226shelf"></script>
   <script defer src="workbook-data.js?v=20261214b"></script>
-  <script defer src="tou.js?v=20261226hig"></script>
-  <style>
-    .exercise-directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(var(--size-fluid-min-100-365px),1fr));column-gap:var(--space-40);margin-bottom:var(--space-36)}
-    .exercise-directory button{display:flex;justify-content:space-between;align-items:center;gap:var(--space-8);text-align:left;padding:var(--space-20) 0;border-bottom:1px solid var(--line);font:500 var(--type-fluid-clamp-16px-2vw-20px)/1.6 var(--serif)}
-    .exercise-directory small{white-space:nowrap;font:var(--type-caption) var(--sans);color:var(--sub)}
-    .exercise-directory button:hover{color:var(--red)}
-    #workbook .shelf-row a{overflow-wrap:anywhere}
-    #choices [hidden]{display:none!important}
-    #choices #apps-title{white-space:normal;word-break:keep-all;overflow-wrap:anywhere;font-size:var(--type-fluid-clamp-30px-3-7vw-62px)}
-    .book-kicker{display:flex;align-items:center;gap:var(--space-8)}
-    .turn-book{width:var(--control-height);height:var(--control-height);font-size:var(--type-24)}
-    .turn-book:first-child{margin-left:var(--space-16)}
-    #choices .book-switch{margin-top:var(--space-28);gap:0 var(--space-16)}
-    #choices .school{container-type:inline-size}
-    #choices .school b{font-size:var(--type-cover-title);line-height:1.4;max-height:91cqw;margin:var(--cover-heading-inset) auto 0;word-break:keep-all;overflow-wrap:anywhere}
-    #choices .school small{font-size:var(--type-cover-caption)}
-    @media(max-width:767px){#choices .book-switch{margin-top:var(--space-20)}}
-  </style>
+  <script defer src="tou.js?v=20261226shelf"></script>
 </head>
 <body class="page-tou" data-root="" id="top">
   <a class="skip" href="#choices">演習アプリ・プリントへ</a>
@@ -71,27 +55,52 @@
   </dialog>
 <main tabindex="-1" class="sheet">
     <section id="choices" tabindex="-1" aria-labelledby="apps-title">
-      <div class="book-copy"><p class="book-kicker">解く</p><h2 id="apps-title" aria-live="polite" aria-atomic="true">一問一答</h2><p id="book-publisher">山川出版社</p><a class="book-open" id="book-open" href="https://doinghistory.github.io/nihonshi-q-a/" target="_blank" rel="noopener noreferrer">演習を始める <span aria-hidden="true">⟶</span></a><div class="book-switch" role="group" aria-label="参考書を選ぶ"><button type="button" data-book="0" aria-pressed="true">一問一答</button><button type="button" data-book="1" aria-pressed="false">時代と流れ</button><button type="button" data-book="2" aria-pressed="false">10分間テスト</button><button type="button" data-book="3" aria-pressed="false">図版読解</button></div></div>
-      <div class="book-stage" role="group" aria-label="参考書">
+      <div class="book-copy">
+        <div class="book-kicker">
+          <button class="turn-book" type="button" aria-label="前の本">←</button>
+          <span class="folio"><b id="book-number">01</b> / <span id="book-total"></span></span>
+          <button class="turn-book" type="button" aria-label="次の本">→</button>
+        </div>
+        <h2 id="apps-title" aria-live="polite" aria-atomic="true">一問一答</h2>
+        <p id="book-publisher">山川出版社</p>
+        <a class="book-open" id="book-open" href="https://doinghistory.github.io/nihonshi-q-a/" target="_blank" rel="noopener noreferrer">演習を始める <span aria-hidden="true">⟶</span></a>
+        <a class="book-contents" href="#prints">教材の目次へ <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="book-gallery">
+      <div class="book-stage" role="group" aria-label="参考書" aria-describedby="drag-help">
         <a id="yamakawa" class="volume active" data-volume="0" href="https://doinghistory.github.io/nihonshi-q-a/" target="_blank" rel="noopener noreferrer" aria-label="一問一答の演習を開く"><span class="volume-front"><img src="assets/yamakawa-ichimondai.jpg" alt="山川一問一答 日本史" width="600" height="869"></span><span class="volume-pages" aria-hidden="true"></span><span class="volume-back" aria-hidden="true"></span></a>
         <a id="jidai" class="volume" data-volume="1" href="https://doinghistory.github.io/nihonshi-exercise/" target="_blank" rel="noopener noreferrer" aria-label="時代と流れの演習を開く"><span class="volume-front"><img src="app-jidai-cover.jpg" alt="時代と流れで覚える！日本史用語" width="1132" height="1604"></span><span class="volume-pages" aria-hidden="true"></span><span class="volume-back" aria-hidden="true"></span></a>
 <button type="button" class="volume school v2" aria-label="10分間テストを開く"><span class="volume-front"><small>日本史演習</small><b>10分間テスト</b></span><span class="volume-pages"></span></button><button type="button" class="volume school v3" aria-label="図版読解を開く"><span class="volume-front"><small>日本史演習</small><b>図版読解</b></span><span class="volume-pages"></span></button>      </div>
+        <p id="drag-help">左右に<span class="mouse">ドラッグ</span><span class="touch">スワイプ</span>して選ぶ</p>
+      </div>
       <noscript><p><a href="https://doinghistory.github.io/nihonshi-exercise/">時代と流れの演習を開く</a></p></noscript>
     </section>
-    <dialog id="workbook" aria-labelledby="workbook-title"><header><h2 id="workbook-title"></h2><button type="button" autofocus>本を閉じる ×</button></header><label>時代 <select aria-label="時代で絞り込む"></select></label><p class="visually-hidden" id="workbook-count" role="status"></p><div class="pages"></div></dialog>
-    <section id="prints" aria-labelledby="print-title">
-      <header class="section-title">
-        <h2 id="print-title">プリント教材</h2>
-        <span id="count" class="visually-hidden" aria-live="polite"></span>
-        <button type="button" class="filter-toggle" aria-expanded="false" aria-controls="catalogue-filter" hidden>絞り込み</button>
-      </header>
-      <div id="catalogue-filter" class="filter-panel" hidden>
-        <div class="tabline" id="modes" role="group" aria-label="問題の形式"></div>
-        <div class="period-filter">
-          <div class="tabline" id="eras" role="group" aria-label="時代"></div>
-          <div class="subline" id="era-detail" role="group" aria-label="時代の内訳" hidden></div>
+    <dialog id="workbook" aria-labelledby="workbook-title">
+      <div class="binding">
+        <header>
+          <h2 id="workbook-title"></h2>
+          <button type="button" aria-label="本を閉じる" autofocus><span aria-hidden="true">×</span></button>
+        </header>
+        <div class="book-tools">
+          <label class="find-print"><span class="visually-hidden">番号・単元名で検索</span><input type="search" id="in-book" placeholder="番号・単元名で検索" autocomplete="off"></label>
+          <select id="chapter" aria-label="時代で絞り込む"></select>
+          <span id="workbook-count" role="status"></span>
         </div>
+        <div class="pages" tabindex="0" role="region" aria-label="教材の目次"></div>
       </div>
+    </dialog>
+    <section id="prints" aria-labelledby="print-title">
+      <header class="index-bar">
+        <h2 id="print-title">教材の目次</h2>
+        <label class="find-print"><span class="visually-hidden">すべての教材から検索</span><input type="search" id="print-search" placeholder="すべての教材から検索" autocomplete="off"></label>
+      </header>
+      <div id="exercises" class="book-switch" role="group" aria-label="教材を選ぶ"></div>
+      <div class="other-prints">
+        <h3>プリント教材</h3>
+        <select id="modes" aria-label="問題の形式"></select>
+        <select id="eras" aria-label="時代"></select>
+      </div>
+      <p id="count" role="status"></p>
       <div id="print-list"></div>
       <p class="data-status" id="data-status" role="status"></p>
       <noscript>教材一覧を表示するには、JavaScriptを有効にしてください。</noscript>
