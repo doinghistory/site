@@ -1,56 +1,56 @@
 .page-tou { --paper:#fff; background:#fff }
-.page-tou #choices { position:relative; display:grid; grid-template-columns:40% 60%; align-items:center; min-height:min(780px,85svh); isolation:isolate; padding-block:55px }
-.book-copy { position:relative; z-index:3; padding-left:2vw }
-.book-kicker { font:500 30px/1.4 var(--serif); margin-bottom:32px }
-#choices #apps-title { font-size:clamp(38px,4.5vw,72px); letter-spacing:.04em; white-space:nowrap }
-#book-publisher { font:500 18px var(--serif); margin-top:20px }
-.book-open { display:flex; align-items:center; gap:25px; font:500 22px var(--serif); width:fit-content; margin-top:42px; padding-top:26px; border-top:1px solid var(--brass) }
-.book-switch { display:flex; gap:30px; margin-top:65px; font:500 15px var(--serif) }
-.book-switch button { min-height:44px; border-bottom:1px solid transparent }
+.page-tou #choices { position:relative; display:grid; grid-template-columns:40% 60%; align-items:center; min-height:var(--size-fluid-min-780px-85svh); isolation:isolate; padding-block:var(--space-56) }
+.book-copy { position:relative; z-index:3; padding-left:var(--space-relative-2vw) }
+.book-kicker { font:500 var(--type-32)/1.4 var(--serif); margin-bottom:var(--space-32) }
+#choices #apps-title { font-size:var(--type-fluid-clamp-38px-4-5vw-72px); letter-spacing:.04em; white-space:nowrap }
+#book-publisher { font:500 var(--type-18) var(--serif); margin-top:var(--space-20) }
+.book-open { display:flex; align-items:center; gap:var(--space-24); font:500 var(--type-24) var(--serif); width:fit-content; margin-top:var(--space-44); padding-top:var(--space-28); border-top:1px solid var(--brass) }
+.book-switch { display:flex; gap:var(--space-32); margin-top:var(--space-64); font:500 var(--type-16) var(--serif) }
+.book-switch button { min-height:var(--control-height); border-bottom:1px solid transparent }
 .book-switch [aria-pressed=true] { border-color:var(--brass) }
-.book-stage { position:relative; height:clamp(360px,43vw,590px); perspective:1500px; isolation:isolate }
-.volume { position:absolute; width:clamp(180px,24vw,345px); aspect-ratio:600/869; left:58%; top:19%; transform-style:preserve-3d; transform:translateX(-30%) scale(.57) rotateY(-18deg); transform-origin:center center; z-index:1; --thickness:18px }
+.book-stage { position:relative; height:var(--size-fluid-clamp-360px-43vw-590px); perspective:var(--size-1500); isolation:isolate }
+.volume { position:absolute; width:var(--size-fluid-clamp-180px-24vw-345px); aspect-ratio:600/869; left:58%; top:19%; transform-style:preserve-3d; transform:translateX(-30%) scale(.57) rotateY(-18deg); transform-origin:center center; z-index:1; --thickness:var(--size-18) }
 .volume.active { left:32%; top:5%; transform:translateX(-50%) rotateY(-16deg) rotateZ(1deg); z-index:2 }
-.volume-front { display:block; position:absolute; inset:0; transform:translateZ(10px); backface-visibility:hidden; box-shadow:-1px 0 1px #fff8,inset 3px 0 3px #0002; border-radius:1px 3px 3px 1px }
+.volume-front { display:block; position:absolute; inset:0; transform:translateZ(10px); backface-visibility:hidden; box-shadow:-1px 0 1px #fff8,inset 3px 0 3px #0002; border-radius:var(--radius-none) var(--radius-small) var(--radius-small) var(--radius-none) }
 .volume-front img { width:100%; height:100%; border-radius:inherit }
-.volume-pages { position:absolute; inset:2px auto 2px 100%; width:var(--thickness); transform-origin:left; transform:translateZ(10px) rotateY(-90deg); background:repeating-linear-gradient(90deg,#e6e3d9 0px,#faf9f6 1px,#dad7ce 1.4px,#f8f7f1 2px); border-block:1px solid #c8c1b5 }
+.volume-pages { position:absolute; inset:var(--size-2) auto var(--size-2) 100%; width:var(--thickness); transform-origin:left; transform:translateZ(10px) rotateY(-90deg); background:repeating-linear-gradient(90deg,#e6e3d9 0px,#faf9f6 1px,#dad7ce 1.4px,#f8f7f1 2px); border-block:1px solid #c8c1b5 }
 .volume-back { position:absolute; inset:0; transform:translateZ(-8px); background:#c8363a }
-.volume::after { content:''; position:absolute; left:-5%; right:-10%; bottom:-16px; height:26px; transform:rotateX(70deg); background:#252014; filter:blur(17px); opacity:.23; pointer-events:none }
+.volume::after { content:''; position:absolute; left:-5%; right:-10%; bottom:var(--size-neg-16); height:var(--size-26); transform:rotateX(70deg); background:#252014; filter:blur(17px); opacity:.23; pointer-events:none }
 .volume[data-volume="1"] { aspect-ratio:1132/1604 }
 .volume[data-volume="1"] .volume-back { background:#df6770 }
-#choices a:focus-visible { outline:2px solid #80632c; outline-offset:8px }
+#choices a:focus-visible { outline:2px solid #80632c; outline-offset:var(--size-8) }
 @media(prefers-reduced-motion:no-preference) { .volume { transition:transform .85s cubic-bezier(.2,.8,.2,1),left .85s,top .85s } .book-open span { transition:translate .25s } .book-open:hover span { translate:5px } }
-@media(max-width:740px) {
- .page-tou #choices { display:flex; flex-direction:column-reverse; min-height:0; padding:10px 0 40px }
- .book-stage { width:100%; height:clamp(290px,85vw,430px) }
+@media(max-width:767px) {
+ .page-tou #choices { display:flex; flex-direction:column-reverse; min-height:0; padding:var(--space-10) 0 var(--space-40) }
+ .book-stage { width:100%; height:var(--size-fluid-clamp-290px-85vw-430px) }
  .volume { width:52%; left:70%; top:14% }
  .volume.active { left:38%; top:5% }
  .book-copy { width:100%; padding-left:0 }
- .book-kicker { font-size:22px; margin-bottom:14px }
- #choices #apps-title { font-size:38px }
- #book-publisher { font-size:15px; margin-top:9px }
- .book-open { font-size:19px; margin-top:22px; padding-top:18px }
- .book-switch { margin-top:28px; gap:28px; font-size:14px }
+ .book-kicker { font-size:var(--type-24); margin-bottom:var(--space-16) }
+ #choices #apps-title { font-size:var(--type-40) }
+ #book-publisher { font-size:var(--type-16); margin-top:var(--space-10) }
+ .book-open { font-size:var(--type-20); margin-top:var(--space-24); padding-top:var(--space-20) }
+ .book-switch { margin-top:var(--space-28); gap:var(--space-28); font-size:var(--type-14) }
 }
-.book-switch{flex-wrap:wrap;gap:4px 18px}
+.book-switch{flex-wrap:wrap;gap:var(--space-4) var(--space-20)}
 .volume[data-position="1"]{left:61%;z-index:1}
 .volume[data-position="2"]{left:74%;transform:translateX(-30%) scale(.42) rotateY(-30deg);z-index:0}
 .volume[data-position="3"]{left:77%;transform:translateX(-30%) scale(.3) rotateY(-40deg);z-index:-1}
 .school{border:0;background:transparent;color:#f8f2df;font-family:var(--serif)}
-.school .volume-front{background:#253d43;border-left:7px solid #1b2d31;padding:12% 9%;text-align:left}
+.school .volume-front{background:#253d43;border-left:7px solid #1b2d31;padding:var(--space-relative-12pct) var(--space-relative-9pct);text-align:left}
 .school.v3 .volume-front{background:#6a433a;border-color:#573229}
-.school small,.school b{display:block}.school b{writing-mode:vertical-rl;font-size:clamp(22px,2.8vw,40px);margin:15% auto;font-weight:500}
-#workbook{width:min(900px,94vw);height:min(760px,86svh);margin:auto;padding:clamp(20px,4vw,55px);background:white;overflow:auto}
-#workbook header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
-#workbook select{padding:7px;background:white}#workbook label,#workbook header button{font-size:14px}
-.pages{margin-top:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 30px}.pages a{padding:12px 0;border-top:1px solid #dedbd2;font-family:var(--serif)}.pages a:hover{text-decoration:underline}
-@media(max-width:740px){.pages{grid-template-columns:1fr}.volume[data-position="3"]{left:78%}.book-switch{margin-top:22px}}
+.school small,.school b{display:block}.school b{writing-mode:vertical-rl;font-size:var(--type-fluid-clamp-22px-2-8vw-40px);margin:var(--space-relative-15pct) auto;font-weight:500}
+#workbook{width:var(--size-fluid-min-900px-94vw);height:var(--size-fluid-min-760px-86svh);margin:auto;padding:var(--space-fluid-clamp-20px-4vw-58px);background:white;overflow:auto}
+#workbook header{display:flex;align-items:center;justify-content:space-between;gap:var(--space-12);margin-bottom:var(--space-20)}
+#workbook select{padding:var(--space-8);background:white}#workbook label,#workbook header button{font-size:var(--type-14)}
+.pages{margin-top:var(--space-20);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--space-32)}.pages a{padding:var(--space-12) 0;border-top:1px solid #dedbd2;font-family:var(--serif)}.pages a:hover{text-decoration:underline}
+@media(max-width:767px){.pages{grid-template-columns:1fr}.volume[data-position="3"]{left:78%}.book-switch{margin-top:var(--space-24)}}
 @media(prefers-reduced-motion:no-preference){#workbook[open]{transform-origin:left center;animation:open-volume .45s ease-out}@keyframes open-volume{from{transform:perspective(1600px) rotateY(-25deg) scale(.86);clip-path:inset(0 35% 0 0)}to{transform:none;clip-path:inset(0)}}}
 #workbook .pages{display:block}
-.pages section{margin:28px 0}
-.pages h3{font-size:17px;margin:0 0 10px}
-.shelf-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px 4px;padding:0 3px 5px;border-bottom:5px solid #927a5b;box-shadow:0 5px 6px -6px #322517}
-#workbook .shelf-row a{border:1px solid #c8c6b9;border-left:5px solid #305154;background:#faf9f5;box-shadow:2px 2px 1px #dad7ce;display:flex;align-items:center;gap:12px;padding:12px;line-height:1.5;min-height:54px}
+.pages section{margin:var(--space-28) 0}
+.pages h3{font-size:var(--type-18);margin:0 0 var(--space-10)}
+.shelf-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--size-180),1fr));gap:var(--space-8) var(--space-4);padding:0 var(--space-4) var(--space-6);border-bottom:5px solid #927a5b;box-shadow:0 5px 6px -6px #322517}
+#workbook .shelf-row a{border:1px solid #c8c6b9;border-left:5px solid #305154;background:#faf9f5;box-shadow:2px 2px 1px #dad7ce;display:flex;align-items:center;gap:var(--space-12);padding:var(--space-12);line-height:1.5;min-height:var(--size-54)}
 #workbook[data-series="3"] .shelf-row a{border-left-color:#71473c}
-.shelf-row span{font:16px Georgia,serif;color:#6e5836}
+.shelf-row span{font:var(--type-16) Georgia,serif;color:#6e5836}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){#workbook .shelf-row a:hover{transform:translateY(-3px)}}

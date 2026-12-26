@@ -2,7 +2,7 @@
 .page-index { --book: var(--serif); --ivory: #f4eddb }
 .page-index .site-header { background: rgba(10,10,9,.8); backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px) }
 .page-index .site-header.solid { background: var(--dark) }
-.page-index .cover { min-height: 460px; color: var(--ivory) }
+.page-index .cover { min-height: var(--size-460); color: var(--ivory) }
 .page-index .cover-image {
   inset: 0; height: 100%; object-position: 54% 47%; filter: grayscale(.15) sepia(.14) contrast(.98);
   transform: scale(1.09);
@@ -15,18 +15,18 @@
 .front-title {
   position: absolute; display: flex; flex-direction: row-reverse; align-items: flex-start;
   top: calc(50% + var(--head) * .31); left: 66.5%; transform: translate(-50%,-50%);
-  gap: clamp(22px, 2.85vw, 54px); font-family: var(--book);
+  gap: var(--space-fluid-clamp-22px-2-85vw-54px); font-family: var(--book);
 }
 .page-index .front-title h1 { position: static; transform: none; flex: none }
 .page-index .front-title h1 img {
-  width: auto; height: min(66svh,650px,47vw); max-height: none; max-width: none;
+  width: auto; height: var(--size-fluid-min-66svh-650px-47vw); max-height: none; max-width: none;
   filter: invert(1) sepia(.2) brightness(.98);
 }
 .front-title .eyebrow {
-  writing-mode: vertical-rl; white-space: nowrap; font: 500 14px/1.3 var(--book);
-  color: #d2bb89; letter-spacing: .52em; word-spacing: .48em; margin: 8px 0 0 3px;
+  writing-mode: vertical-rl; white-space: nowrap; font: 500 var(--type-14)/1.3 var(--book);
+  color: #d2bb89; letter-spacing: .52em; word-spacing: .48em; margin: var(--space-8) 0 0 var(--space-4);
 }
-.front-title .eyebrow::after { content: ""; display: inline-block; width: 1px; height: 70px; background: #c5a46e; margin-top: 20px; vertical-align: middle }
+.front-title .eyebrow::after { content: ""; display: inline-block; width: var(--size-1); height: var(--size-70); background: #c5a46e; margin-top: var(--space-20); vertical-align: middle }
 .front-title .lead, .poem p {
   display: flex; flex-flow: row-reverse nowrap; align-items: start;
   flex: none; color: var(--ivory); font-family: var(--book); font-weight: 500;
@@ -34,49 +34,49 @@
 }
 .lead span, .poem p span { writing-mode: vertical-rl; white-space: nowrap; line-height: 1.25 }
 .front-title .lead {
-  font-size: clamp(15px, 2.05svh, 20px); letter-spacing: .2em; gap: 1.55em;
-  margin-top: 3px;
+  font-size: var(--type-fluid-clamp-15px-2-05svh-20px); letter-spacing: .2em; gap: var(--space-relative-1d55em);
+  margin-top: var(--space-4);
 }
 .lead ruby { ruby-align: center }
-.lead rt { font-size: .5em; letter-spacing: 0 }
+.lead rt { font-size: var(--type-ruby); letter-spacing: 0 }
 .lead em { color: #e2c37e; font-style: normal }
-@media(max-width:660px) {
-  .page-index .cover-caption { flex-direction: row; align-items: center; gap: 6px }
+@media(max-width:639px) {
+  .page-index .cover-caption { flex-direction: row; align-items: center; gap: var(--space-6) }
   .page-index .cover-jump { width: auto; padding: 0; border: 0 }
-  .page-index .cover-jump a { font-size: 13px }
-  .page-index .see-art { font-size: 11px; letter-spacing: .01em; gap: 8px }
+  .page-index .cover-jump a { font-size: var(--type-14) }
+  .page-index .see-art { font-size: var(--type-12); letter-spacing: .01em; gap: var(--space-8) }
 }
-@media(max-width:360px) {
-  .page-index .cover-jump a { gap: 6px; letter-spacing: 0 }
-  .page-index .see-art { font-size: 10.5px }
+@media(max-width:359px) {
+  .page-index .cover-jump a { gap: var(--space-6); letter-spacing: 0 }
+  .page-index .see-art { font-size: var(--type-12) }
 }
 /* 目次から開く時代別索引 */
 #era-index {
-  width: min(880px, 94%); max-width: none; max-height: 90dvh;
-  margin: auto; padding: 0 clamp(20px, 4vw, 58px) 26px;
+  width: var(--size-fluid-min-880px-94); max-width: none; max-height: 90dvh;
+  margin: auto; padding: 0 var(--space-fluid-clamp-20px-4vw-58px) var(--space-28);
 }
 #era-index .menu-top {
-  height: clamp(76px, 12svh, 112px); position: sticky; top: 0;
+  height: var(--size-fluid-clamp-76px-12svh-112px); position: sticky; top: 0;
   background: var(--paper); z-index: 1;
 }
-#era-links > div { display: grid; grid-template-columns: 9em 1fr; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--line) }
-#era-links > div > a { font: 500 19px/2 var(--book); letter-spacing: .09em }
-#era-index a { display: inline-flex; align-items: center; min-height: 44px }
+#era-links > div { display: grid; grid-template-columns: 9em 1fr; align-items: baseline; padding: var(--space-10) 0; border-bottom: 1px solid var(--line) }
+#era-links > div > a { font: 500 var(--type-20)/2 var(--book); letter-spacing: .09em }
+#era-index a { display: inline-flex; align-items: center; min-height: var(--control-height) }
 #era-index a:is(:hover,:focus-visible) { color: var(--red); text-decoration: underline; text-underline-offset: .35em }
-#available, .periods { display: flex; flex-wrap: wrap; gap: 0 26px; font-size: 14px }
-#available { margin-top: 18px }
-#available a { letter-spacing: .04em; gap: 13px; max-width: 100%; overflow-wrap: anywhere }
-#available a::before { content: ""; flex: none; width: 13px; height: 17px; border: 1px solid #7b6133; background: repeating-linear-gradient(#7b6133 0 1px,transparent 1px 4px) center/7px 9px no-repeat }
+#available, .periods { display: flex; flex-wrap: wrap; gap: 0 var(--space-28); font-size: var(--type-14) }
+#available { margin-top: var(--space-20) }
+#available a { letter-spacing: .04em; gap: var(--space-12); max-width: 100%; overflow-wrap: anywhere }
+#available a::before { content: ""; flex: none; width: var(--size-13); height: var(--size-17); border: 1px solid #7b6133; background: repeating-linear-gradient(#7b6133 0 1px,transparent 1px 4px) center/7px 9px no-repeat }
 #available a[href^="miru"] { position: relative }
-#available a[href^="miru"]::before { width: 18px; height: 14px; background: none }
-#available a[href^="miru"]::after { content: ""; width: 0; height: 0; border-block: 4px solid transparent; border-left: 6px solid #7b6133; order: -1; margin-right: -26px; margin-left: 8px }
+#available a[href^="miru"]::before { width: var(--size-18); height: var(--size-14); background: none }
+#available a[href^="miru"]::after { content: ""; width: 0; height: 0; border-block: 4px solid transparent; border-left: 6px solid #7b6133; order: -1; margin-right: var(--size-neg-26); margin-left: var(--space-8) }
 #available .external { transform: scale(.8) }
-@media(max-width:700px) {
-  #era-index { width: 100%; height: 100dvh; max-height: 100dvh; padding-inline: 6% }
-  #era-links > div { grid-template-columns: 1fr; padding: 6px 0 9px }
-  #era-links > div > a { font-size: 18px }
-  .periods { gap: 0 1.4em }
-  #available { font-size: 13px }
+@media(max-width:767px) {
+  #era-index { width: 100%; height: 100dvh; max-height: 100dvh; padding-inline: var(--space-relative-6pct) }
+  #era-links > div { grid-template-columns: 1fr; padding: var(--space-6) 0 var(--space-10) }
+  #era-links > div > a { font-size: var(--type-18) }
+  .periods { gap: 0 var(--space-relative-1d4em) }
+  #available { font-size: var(--type-14) }
 }
 
 /* 空也上人と六つの入口 */
@@ -84,99 +84,99 @@
   position: relative; display: flex; align-items: center; justify-content: center;
   isolation: isolate; background: #0a0806; color: var(--ivory); overflow: hidden;
 }
-.poem { min-height: max(530px,89svh); justify-content: start; background: #000 }
+.poem { min-height: var(--size-fluid-max-530px-89svh); justify-content: start; background: #000 }
 .poem > img, .backdrop {
   position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%;
   object-fit: cover; filter: grayscale(.15) sepia(.14) contrast(.98);
 }
 .poem::before, .gateway::before { content: ""; position: absolute; z-index: -1; inset: 0 }
 .poem::before { background: #110d0a40 }
-.poem p { margin-left: 14vw; font-size: clamp(16px,2.25svh,21px); gap: 1.68em; letter-spacing: .24em }
+.poem p { margin-left: var(--space-relative-14vw); font-size: var(--type-fluid-clamp-16px-2-25svh-21px); gap: var(--space-relative-1d68em); letter-spacing: .24em }
 .poem .next-mark {
-  display: inline-flex; align-items: center; gap: 12px; font-size: 13px; color: var(--ivory);
-  position: absolute; bottom: 3svh; right: clamp(18px,3.4vw,64px); padding: 12px 0; text-shadow: 0 0 5px #000;
+  display: inline-flex; align-items: center; gap: var(--space-12); font-size: var(--type-14); color: var(--ivory);
+  position: absolute; bottom: 3svh; right: var(--size-fluid-clamp-18px-3-4vw-64px); padding: var(--space-12) 0; text-shadow: 0 0 5px #000;
 }
 .poem .next-mark:hover { text-decoration: underline; text-underline-offset: .4em }
-.gateway { min-height: max(420px,68svh); justify-content: flex-end }
+.gateway { min-height: var(--size-fluid-max-420px-68svh); justify-content: flex-end }
 .gateway::before { background: linear-gradient(270deg,#100d09df 0%,#100d099e 30%,#100d092e 58%,transparent 85%) }
 .gate-content {
-  padding: 52px clamp(28px,7vw,120px); display: flex; flex-direction: column;
-  align-items: center; gap: 22px; font-family: var(--book); text-shadow: 0 2px 6px #0e0c08;
+  padding: var(--space-52) var(--space-fluid-clamp-28px-7vw-120px); display: flex; flex-direction: column;
+  align-items: center; gap: var(--space-24); font-family: var(--book); text-shadow: 0 2px 6px #0e0c08;
 }
 .gate-content h2 img {
-  height: clamp(96px,12vw,145px); width: auto;
+  height: var(--size-fluid-clamp-96px-12vw-145px); width: auto;
   filter: brightness(0) invert(1) drop-shadow(0 2px 3px #0009) drop-shadow(0 8px 26px #0007);
 }
 .gate-target {
-  min-width: 192px; display: flex; align-items: center; justify-content: center; gap: 33px;
-  padding: 12px 0; font-weight: 500; font-size: 15px; letter-spacing: .16em; border-bottom: 1px solid #f2ebdb90;
+  min-width: var(--size-192); display: flex; align-items: center; justify-content: center; gap: var(--space-32);
+  padding: var(--space-12) 0; font-weight: 500; font-size: var(--type-16); letter-spacing: .16em; border-bottom: 1px solid #f2ebdb90;
 }
-.gate-target::after { width: 38px; height: 7px }
+.gate-target::after { width: var(--size-38); height: var(--size-7) }
 .gate-content:hover .gate-target { border-color: currentColor; color: #f4d49b }
 
 @media(max-aspect-ratio: 6/5) {
-  .front-title { left: 69%; gap: 3vw }
-  .page-index .front-title h1 img { height: min(60svh,58vw) }
+  .front-title { left: 69%; gap: var(--space-relative-3vw) }
+  .page-index .front-title h1 img { height: var(--size-fluid-min-60svh-58vw) }
   .page-index .cover-image { object-position: 48% center }
-  .front-title .lead { font-size: clamp(15px,1.8svh,19px); gap: 1.24em }
+  .front-title .lead { font-size: var(--type-fluid-clamp-15px-1-8svh-19px); gap: var(--space-relative-1d24em) }
 }
-@media(max-width: 760px), (max-aspect-ratio: 2/3) {
-  .front-title { left: auto; right: 5vw; gap: 4.9vw; transform: translateY(-50%); top: 52% }
+@media(max-width: 767px), (max-aspect-ratio: 2/3) {
+  .front-title { left: auto; right: 5vw; gap: var(--space-relative-4d9vw); transform: translateY(-50%); top: 52% }
   .front-title .eyebrow { display: none }
-  .page-index .front-title h1 img { height: min(54svh,83vw,500px) }
+  .page-index .front-title h1 img { height: var(--size-fluid-min-54svh-83vw-500px) }
   .page-index .cover-image { object-position: 54% center; transform: none }
   .page-index .cover::before {
     background: linear-gradient(90deg,#100d0b18,#140f0a63 40%,#140e0961 82%,#140e0922),
       linear-gradient(0deg,#0d0907b0,transparent 27%);
   }
-  .front-title .lead { font-size: clamp(13px,3.65vw,16px); gap: 1.13em; letter-spacing: .14em }
-  .poem .next-mark { font-size: 12px }
-  .gateway { min-height: max(330px,56svh); justify-content: center }
+  .front-title .lead { font-size: var(--type-fluid-clamp-13px-3-65vw-16px); gap: var(--space-relative-1d13em); letter-spacing: .14em }
+  .poem .next-mark { font-size: var(--type-12) }
+  .gateway { min-height: var(--size-fluid-max-330px-56svh); justify-content: center }
   .gateway::before { background: linear-gradient(0deg,#100d09bd,#100d0985 50%,#100d0960) }
-  .gate-content { gap: 15px; padding-inline: 14px }
-  .gate-content h2 img { height: clamp(82px,21.5vw,116px) }
-  .gate-target { min-width: 200px; padding-block: 13px }
+  .gate-content { gap: var(--space-16); padding-inline: var(--space-16) }
+  .gate-content h2 img { height: var(--size-fluid-clamp-82px-21-5vw-116px) }
+  .gate-target { min-width: var(--size-200); padding-block: var(--space-12) }
   .toku .backdrop { object-position: 51% center }
-  .toku .gate-content { margin-left: 32%; padding-inline: 0 }
-  .toku .gate-target { min-width: 165px; gap: 12px; font-size: 14px }
+  .toku .gate-content { margin-left: var(--space-relative-32pct); padding-inline: 0 }
+  .toku .gate-target { min-width: var(--size-165); gap: var(--space-12); font-size: var(--type-14) }
   .toku::before { background: linear-gradient(270deg,#100d09ca,#100d0990 44%,#100d0915 82%) }
   .miru .backdrop { object-position: 35% center }
   .meguru .backdrop { object-position: 24% center }
 }
 @media(max-aspect-ratio: 6/5) {
   .poem {
-    --verse: clamp(15px,4vw,18px); --clear: min(55vw,35svh);
+    --verse: var(--type-fluid-clamp-15px-4vw-18px); --clear: var(--size-fluid-min-55vw-35svh);
     min-height: max(86svh, calc(33 * var(--verse) + var(--clear)));
     justify-content: center; padding-bottom: var(--clear);
   }
   .poem > img {
-    top: auto; height: min(86vw,54svh); object-position: right bottom;
+    top: auto; height: var(--size-fluid-min-86vw-54svh); object-position: right bottom;
     -webkit-mask-image: linear-gradient(transparent,#000 17%);
     mask-image: linear-gradient(transparent,#000 17%);
   }
-  .poem p { margin-left: 0; font-size: var(--verse); gap: 1.35em; letter-spacing: .19em }
-  .poem .next-mark { right: auto; left: clamp(18px,4vw,54px); bottom: 1svh }
+  .poem p { margin-left: 0; font-size: var(--verse); gap: var(--space-relative-1d35em); letter-spacing: .19em }
+  .poem .next-mark { right: auto; left: var(--size-fluid-clamp-18px-4vw-54px); bottom: 1svh }
 }
 @media(max-height: 540px) {
-  .page-index .cover { min-height: 355px }
-  .front-title { left: 64%; right: auto; transform: translate(-50%,-50%); gap: 3.5vw }
-  .front-title .lead { font-size: 12px; gap: 1em; letter-spacing: .1em }
+  .page-index .cover { min-height: var(--size-355) }
+  .front-title { left: 64%; right: auto; transform: translate(-50%,-50%); gap: var(--space-relative-3d5vw) }
+  .front-title .lead { font-size: var(--type-12); gap: var(--space-relative-1em); letter-spacing: .1em }
   .front-title .eyebrow { display: none }
-  .page-index .front-title h1 img { height: min(60svh,44vw) }
-  .page-index .cover-caption { bottom: 3px }
-  .poem { min-height: 494px }
-  .poem p { font-size: 14px }
-  .gateway { min-height: 394px }
-  .gate-content { gap: 10px; padding-block: 26px }
-  .gate-content h2 img { height: 84px }
-  .gate-target { padding: 10px 0 }
+  .page-index .front-title h1 img { height: var(--size-fluid-min-60svh-44vw) }
+  .page-index .cover-caption { bottom: var(--size-3) }
+  .poem { min-height: var(--size-494) }
+  .poem p { font-size: var(--type-14) }
+  .gateway { min-height: var(--size-394) }
+  .gate-content { gap: var(--space-10); padding-block: var(--space-28) }
+  .gate-content h2 img { height: var(--size-84) }
+  .gate-target { padding: var(--space-10) 0 }
 }
 
 /* 絵巻の各場面を、スクロール位置に応じて少しずつ見せる。 */
-@media(min-width: 961px) {
+@media(min-width: 960px) {
   .gateway:is(.kitaeru,.shiraberu) { justify-content: flex-start }
   .gateway:is(.kitaeru,.shiraberu)::before { transform: scaleX(-1) }
-  .gateway .gate-content { min-width: 43%; padding-inline: 4vw }
+  .gateway .gate-content { min-width: 43%; padding-inline: var(--space-relative-4vw) }
   .gateway.miru .backdrop { object-position: center 37% }
 }
 @media (prefers-reduced-motion: no-preference) {

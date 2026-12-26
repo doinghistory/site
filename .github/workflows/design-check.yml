@@ -1,0 +1,43 @@
+name: Frontend design checks
+on:
+  push:
+    paths:
+      - '**.html'
+      - '**.css'
+      - '**.js'
+      - 'DESIGN.md'
+      - 'AGENTS.md'
+      - 'scripts/**'
+      - '.github/workflows/design-check.yml'
+  pull_request:
+    paths:
+      - '**.html'
+      - '**.css'
+      - '**.js'
+      - 'DESIGN.md'
+      - 'AGENTS.md'
+      - 'scripts/**'
+      - '.github/workflows/design-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/check-design.py
+      - run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - run: python scripts/visual-check.py --offline --output visual-check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rendered-screens
+          path: visual-check/
+          retention-days: 7
