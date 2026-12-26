@@ -1,11 +1,8 @@
 /* 歴史する — DESIGN.md に準拠する寸法・書体・余白。値の追加はガイドの更新とセット。 */
 :root {
   --space-0: 0px;
-  --space-2: 2px;
   --space-4: 4px;
-  --space-6: 6px;
   --space-8: 8px;
-  --space-10: 10px;
   --space-12: 12px;
   --space-16: 16px;
   --space-20: 20px;
@@ -43,14 +40,13 @@
   --radius-medium: 4px;
   --radius-round: 50%;
   --radius-pill: 999px;
-  --control-height: 44px;
-  --control-height-large: 48px;
+  --control-height: var(--space-44);
+  --control-height-large: var(--space-48);
   --icon-size: 24px;
   --content-max: 1200px;
   --reading-max: 760px;
   --size-1440: 1440px;
   --size-76: 76px;
-  --space-fluid-clamp-54px-6-5vw-110px: clamp(var(--space-56), 6.5vw, var(--space-112));
   --size-fluid-min-88-1200px: min(88%, var(--content-max));
   --type-fluid-clamp-25px-2-3vw-36px: clamp(var(--type-24), 2.3vw, var(--type-36));
   --size-4: 4px;
@@ -61,12 +57,8 @@
   --size-13: 13px;
   --size-3: 3px;
   --size-16: 16px;
-  --space-fluid-clamp-30px-3-2vw-72px: clamp(var(--space-32), 3.2vw, var(--space-72));
-  --space-fluid-clamp-18px-3-4vw-64px: clamp(var(--space-20), 3.4vw, var(--space-64));
-  --space-fluid-clamp-16px-2-2vw-38px: clamp(var(--space-16), 2.2vw, var(--space-40));
   --size-46: 46px;
   --size-126: 126px;
-  --space-fluid-clamp-16px-1-95vw-38px: clamp(var(--space-16), 1.95vw, var(--space-40));
   --size-23: 23px;
   --size-29: 29px;
   --size-fluid-clamp-23px-2-25vw-29px: clamp(var(--size-23),2.25vw,var(--size-29));
@@ -78,7 +70,6 @@
   --size-fluid-clamp-25px-2-4vw-31px: clamp(var(--size-25),2.4vw,var(--size-31));
   --type-fluid-clamp-23px-2-25vw-29px: clamp(var(--type-24),2.25vw,var(--type-28));
   --size-10: 10px;
-  --space-fluid-clamp-22px-5vw-75px: clamp(var(--space-24),5vw,var(--space-72));
   --size-1340: 1340px;
   --size-fluid-min-100-1340px: min(100%,var(--size-1340));
   --size-86: 86px;
@@ -105,17 +96,14 @@
   --size-64: 64px;
   --size-fluid-clamp-18px-3-4vw-64px: clamp(var(--size-18),3.4vw,var(--size-64));
   --size-fluid-max-4-3svh-22px: max(4.3svh,var(--size-22));
-  --space-fluid-clamp-20px-3vw-48px: clamp(var(--space-20),3vw,var(--space-48));
   --size-42: 42px;
   --size-21: 21px;
   --size-32: 32px;
-  --space-fluid-clamp-16px-3-4vw-64px: clamp(var(--space-16),3.4vw,var(--space-64));
   --size-59: 59px;
   --size-90: 90px;
   --size-fluid-clamp-59px-9svh-90px: clamp(var(--size-59),9svh,var(--size-90));
   --size-45: 45px;
   --size-105: 105px;
-  --space-fluid-clamp-15px-3svh-36px: clamp(var(--space-16),3svh,var(--space-36));
   --type-fluid-clamp-18px-1-7vw-26px: clamp(var(--type-18),1.7vw,var(--type-28));
   --size-175: 175px;
   --size-310: 310px;
@@ -127,9 +115,7 @@
   --size-fluid-clamp-28px-5vw-95px: clamp(var(--size-28),5vw,var(--size-95));
   --size-58: 58px;
   --size-9: 9px;
-  --space-fluid-clamp-38px-5vw-80px: clamp(var(--space-40),5vw,var(--space-80));
   --type-fluid-clamp-21px-1-85vw-32px: clamp(var(--type-20),1.85vw,var(--type-32));
-  --space-fluid-clamp-28px-3-8vw-60px: clamp(var(--space-28),3.8vw,var(--space-64));
   --size-40: 40px;
   --size-65: 65px;
   --size-115: 115px;
@@ -146,14 +132,12 @@
   --size-52: 52px;
   --size-355: 355px;
   --size-460: 460px;
-  --space-fluid-clamp-22px-2-85vw-54px: clamp(var(--space-24), 2.85vw, var(--space-56));
   --size-650: 650px;
   --size-fluid-min-66svh-650px-47vw: min(66svh,var(--size-650),47vw);
   --size-70: 70px;
   --type-fluid-clamp-15px-2-05svh-20px: clamp(var(--type-16), 2.05svh, var(--type-20));
   --size-880: 880px;
   --size-fluid-min-880px-94: min(var(--size-880), 94%);
-  --space-fluid-clamp-20px-4vw-58px: clamp(var(--space-20), 4vw, var(--space-56));
   --size-112: 112px;
   --size-fluid-clamp-76px-12svh-112px: clamp(var(--size-76), 12svh, var(--size-112));
   --size-17: 17px;
@@ -163,7 +147,6 @@
   --type-fluid-clamp-16px-2-25svh-21px: clamp(var(--type-16),2.25svh,var(--type-20));
   --size-420: 420px;
   --size-fluid-max-420px-68svh: max(var(--size-420),68svh);
-  --space-fluid-clamp-28px-7vw-120px: clamp(var(--space-28),7vw,var(--space-128));
   --size-96: 96px;
   --size-145: 145px;
   --size-fluid-clamp-96px-12vw-145px: clamp(var(--size-96),12vw,var(--size-145));
@@ -187,24 +170,18 @@
   --size-494: 494px;
   --size-394: 394px;
   --size-84: 84px;
-  --space-fluid-clamp-18px-3vw-44px: clamp(var(--space-20),3vw,var(--space-44));
-  --space-fluid-clamp-15px-2-1vw-32px: clamp(var(--space-16),2.1vw,var(--space-32));
   --size-neg-1: -1px;
   --size-5: 5px;
   --type-fluid-clamp-21px-1-8vw-28px: clamp(var(--type-20),1.8vw,var(--type-28));
-  --space-fluid-clamp-22px-3-3vw-52px: clamp(var(--space-24),3.3vw,var(--space-52));
-  --space-fluid-clamp-23px-2-25vw-36px: clamp(var(--space-24),2.25vw,var(--space-36));
   --size-160: 160px;
   --size-218: 218px;
   --size-fluid-clamp-160px-18-218px: clamp(var(--size-160),18%,var(--size-218));
   --size-fluid-min-44vw-460px: min(44vw,var(--size-460));
-  --space-fluid-clamp-24px-3-3vw-48px: clamp(var(--space-24),3.3vw,var(--space-48));
   --type-fluid-clamp-23px-2-3vw-38px: clamp(var(--type-24),2.3vw,var(--type-40));
   --size-185: 185px;
   --size-260: 260px;
   --size-fluid-clamp-185px-18vw-260px: clamp(var(--size-185), 18vw, var(--size-260));
   --type-fluid-clamp-22px-1-85vw-29px: clamp(var(--type-24),1.85vw,var(--type-28));
-  --space-fluid-clamp-16px-3vw-44px: clamp(var(--space-16),3vw,var(--space-44));
   --size-fluid-min-100-200px: min(100%,var(--size-200));
   --size-34: 34px;
   --size-140: 140px;
@@ -218,9 +195,7 @@
   --type-fluid-clamp-21px-5-5vw-26px: clamp(var(--type-20),5.5vw,var(--type-28));
   --type-fluid-clamp-19px-4-8vw-23px: clamp(var(--type-20),4.8vw,var(--type-24));
   --size-20: 20px;
-  --space-fluid-clamp-24px-3vw-46px: clamp(var(--space-24),3vw,var(--space-48));
   --type-fluid-clamp-23px-2-1vw-34px: clamp(var(--type-24),2.1vw,var(--type-36));
-  --space-fluid-clamp-16px-3vw-46px: clamp(var(--space-16),3vw,var(--space-48));
   --type-fluid-clamp-18px-1-5vw-23px: clamp(var(--type-18),1.5vw,var(--type-24));
   --size-780: 780px;
   --size-fluid-min-780px-85svh: min(var(--size-780),85svh);
@@ -255,14 +230,10 @@
   --size-700: 700px;
   --size-fluid-min-89-700px: min(89%,var(--size-700));
   --type-fluid-clamp-28px-3-2vw-45px: clamp(var(--type-28),3.2vw,var(--type-48));
-  --space-fluid-clamp-30px-4vw-54px: clamp(var(--space-32),4vw,var(--space-56));
   --type-fluid-clamp-17px-1-4vw-20px: clamp(var(--type-18),1.4vw,var(--type-20));
   --type-fluid-clamp-22px-6-3vw-32px: clamp(var(--type-24),6.3vw,var(--type-32));
   --size-1170: 1170px;
   --size-fluid-min-90-1170px: min(90%,var(--size-1170));
-  --space-fluid-clamp-14px-3svh-38px: clamp(var(--space-16),3svh,var(--space-40));
-  --space-fluid-clamp-48px-8svh-96px: clamp(var(--space-48),8svh,var(--space-96));
-  --space-fluid-clamp-18px-4svh-42px: clamp(var(--space-20),4svh,var(--space-44));
   --type-fluid-clamp-24px-2-5vw-38px: clamp(var(--type-24),2.5vw,var(--type-40));
   --size-378: 378px;
   --size-600: 600px;
@@ -278,7 +249,6 @@
   --type-fluid-clamp-15px-1-24vw-18px: clamp(var(--type-16),1.24vw,var(--type-18));
   --size-740: 740px;
   --size-fluid-min-92-740px: min(92%,var(--size-740));
-  --space-fluid-clamp-18px-4vw-44px: clamp(var(--space-20),4vw,var(--space-44));
   --size-256: 256px;
   --size-fluid-clamp-145px-24svh-256px: clamp(var(--size-145),24svh,var(--size-256));
   --type-fluid-clamp-13px-3-7vw-16px: clamp(var(--type-14),3.7vw,var(--type-16));
@@ -304,46 +274,10 @@
   --type-section: var(--type-28);
   --space-inline: var(--space-12);
   --space-stack: var(--space-16);
-  --space-section: var(--space-64);
   --size-touch: var(--control-height);
   --type-ruby: .5em;
   --type-cover-title: 11cqw;
   --type-cover-caption: 5cqw;
-  --space-relative-100dvh: 100dvh;
-  --space-relative-12pct: 12%;
-  --space-relative-14vw: 14vw;
-  --space-relative-15pct: 15%;
-  --space-relative-1d13em: 1.13em;
-  --space-relative-1d24em: 1.24em;
-  --space-relative-1d2em: 1.2em;
-  --space-relative-1d35em: 1.35em;
-  --space-relative-1d3em: 1.3em;
-  --space-relative-1d4em: 1.4em;
-  --space-relative-1d55em: 1.55em;
-  --space-relative-1d68em: 1.68em;
-  --space-relative-1em: 1em;
-  --space-relative-1pct: 1%;
-  --space-relative-20vw: 20vw;
-  --space-relative-2d5pct: 2.5%;
-  --space-relative-2d6vw: 2.6vw;
-  --space-relative-2d75em: 2.75em;
-  --space-relative-2vw: 2vw;
-  --space-relative-32pct: 32%;
-  --space-relative-3d5vw: 3.5vw;
-  --space-relative-3pct: 3%;
-  --space-relative-3vw: 3vw;
-  --space-relative-46pct: 46%;
-  --space-relative-4d9vw: 4.9vw;
-  --space-relative-4vw: 4vw;
-  --space-relative-5d5pct: 5.5%;
-  --space-relative-5pct: 5%;
-  --space-relative-5vw: 5vw;
-  --space-relative-6pct: 6%;
-  --space-relative-7pct: 7%;
-  --space-relative-8cqw: 8cqw;
-  --space-relative-8pct: 8%;
-  --space-relative-9pct: 9%;
-  --space-relative-d5em: .5em;
   --paper: #f9f8f3;
   --ink: #1c211f;
   --sub: #565952;
@@ -355,32 +289,75 @@
   --sans: "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "Yu Gothic", "Noto Sans CJK JP", "Meiryo", sans-serif;
   --gutter: max(5.6vw, (100vw - var(--size-1440)) / 2);
   --head: var(--size-76);
-  --gap: var(--space-fluid-clamp-54px-6-5vw-110px);
-  --page: var(--size-fluid-min-88-1200px);
   --dark-paper: #000;
   --dark-ink: #f6f3ec;
   --dark-sub: #c0bdb5;
   --dark-line: #484641;
   --dark-accent: #e7c486;
+  /* サイト全体で同じ4pxスケールを使う。画面幅で参照する段階だけを変える。 */
   --grid-columns: 12;
   --grid-gap: var(--space-32);
-  --layout-side: max(var(--space-40), (100vw - var(--content-max)) / 2);
+  --layout-side: var(--space-40);
+  --edge: var(--space-40);
+  --nav-gap: var(--space-24);
+  --panel-pad: var(--space-48);
+  --row-pad: var(--space-24);
+  --space-section: var(--space-80);
+  --title-gap: var(--space-40);
+  --gap: var(--space-section);
+  --page: min(calc(100% - 2 * var(--layout-side)), var(--content-max));
+  --type-heading: var(--type-32);
+  --type-item: var(--type-20);
+  --body-leading: 1.75;
+  --heading-leading: 1.5;
+  --focus: #144f84;
+  --focus-dark: #ffdb91;
+  --strong-line: #79786e;
+  --strong-line-dark: #a09b90;
+  --size-rem-probe: 1rem;
+  /* 画像に重ねる座標。UIの余白とは独立した、画像の寸法・構図。 */
+  --menu-art: 46%;
+  --menu-thumb: 20vw;
+  --menu-height: 100dvh;
+  --poem-inset: 14vw;
+  --gate-offset: 32%;
+  --cover-top: 12%;
+  --cover-side: 9%;
+  --cover-gap: 15%;
+  --cover-heading-inset: 8cqw;
+  --book-column: 11.25rem;
+  --wheel-min: 7.5rem;
+  --wheel-large: 9rem;
+  --size-hero-mark: 9rem;
+  --size-hero-area: 16rem;
+  --size-image-preview: 7rem;
 }
 @media (max-width: 1023px) {
-  :root { --grid-columns: 8; --grid-gap: var(--space-24); --layout-side: var(--space-32); }
+  :root {
+    --grid-columns: 8; --grid-gap: var(--space-24); --layout-side: var(--space-32);
+    --edge: var(--space-32); --nav-gap: var(--space-16); --panel-pad: var(--space-32);
+    --space-section: var(--space-64); --type-heading: var(--type-28);
+  }
 }
 @media (max-width: 959px) {
-  :root { --head: var(--size-65); --gutter: 5.5vw; --page: 89%; }
+  :root { --head: var(--size-65); --gutter: 5.5vw; }
 }
 @media (max-width: 767px) {
-  :root { --grid-columns: 4; --grid-gap: var(--space-16); --layout-side: var(--space-20); }
+  :root {
+    --grid-columns: 4; --grid-gap: var(--space-16); --layout-side: var(--space-20);
+    --edge: var(--space-20); --panel-pad: var(--space-20); --row-pad: var(--space-16);
+    --space-section: var(--space-40); --type-heading: var(--type-24);
+    --type-item: var(--type-18);
+  }
 }
 @media (max-width: 639px) {
-  :root { --head: var(--size-62); --gap: var(--space-44); }
+  :root { --head: var(--size-62); }
+}
+@media (max-width: 359px) {
+  :root { --layout-side: var(--space-16); --edge: var(--space-16); --panel-pad: var(--space-16); }
 }
 @media (max-height: 540px) {
   :root { --head: var(--size-52); }
 }
-/* Future standard content grids; existing cover and archive geometries stay fluid. */
-.design-container { width: min(calc(100% - 2 * var(--layout-side)), var(--content-max)); margin-inline: auto; }
+.design-container { width: var(--page); margin-inline: auto; }
 .design-grid { display: grid; grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr)); gap: var(--grid-gap); }

@@ -13,6 +13,17 @@
     page.classList.toggle('short-jump', !!target && Math.abs(target.getBoundingClientRect().top) < 2 * innerHeight);
   }, true);
 
+  // Observe the actual root text size, including changes made while the page is open.
+  const probe=document.createElement('span');
+  probe.className='type-measure';
+  probe.setAttribute('aria-hidden','true');
+  document.body.append(probe);
+  function adaptType() {
+    page.toggleAttribute('data-large-type',probe.getBoundingClientRect().width>=20);
+  }
+  adaptType();
+  new ResizeObserver(adaptType).observe(probe);
+
   const header = document.querySelector('.site-header');
   const cover = document.querySelector('.cover');
   const opener = document.querySelector('.site-menu-button');
@@ -20,7 +31,7 @@
   const menu = document.createElement('dialog');
   const entries = [
     ['manabu', '学ぶ', '授業プリント・スライド', 'catalog', 17],
-    ['tou', '解く', '演習アプリ・一問一答', 'apps-title', 19],
+    ['tou', '解く', '演習アプリ・一問一答', 'choices', 19],
     ['kitaeru', '鍛える', '演習プリント・過去問', 'practice-options', 21],
     ['miru', '観る', '授業動画・おすすめ動画', 'materials', 23],
     ['shiraberu', '調べる', '史料・文献・地図', 'content', 25],

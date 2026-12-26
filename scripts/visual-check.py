@@ -12,7 +12,7 @@ PAGES = {
     'research': ('shiraberu.html', '#content'),
     'visit': ('meguru.html', '#journal'),
 }
-SIZES = [(360, 720), (390, 844), (768, 1024), (1024, 768), (1366, 900), (844, 390)]
+SIZES = [(320, 670), (360, 720), (390, 844), (768, 1024), (1024, 768), (1366, 900), (844, 390)]
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *_): pass
 
@@ -27,7 +27,7 @@ def run(args):
         if args.chromium: opts['executable_path']=args.chromium
         browser=p.chromium.launch(**opts)
         for w,h in ([(390,844),(1366,900)] if args.quick else SIZES):
-            ctx=browser.new_context(viewport={'width':w,'height':h},device_scale_factor=1,reduced_motion='no-preference' if args.motion else 'reduce')
+            ctx=browser.new_context(viewport={'width':w,'height':h},device_scale_factor=1,has_touch=w<768,reduced_motion='no-preference' if args.motion else 'reduce')
             if args.csv:
                 def route(r):
                     r.fulfill(path=args.csv,content_type='text/csv; charset=utf-8',headers={'Access-Control-Allow-Origin':'*'})
@@ -40,6 +40,8 @@ def run(args):
                 page.on('pageerror',lambda e:errors.append(str(e)))
                 page.on('response',lambda r:bad.append(r.url.replace(origin,'')) if r.status>=400 and r.url.startswith(origin) else None)
                 page.goto(origin+'/'+path,wait_until='domcontentloaded',timeout=20000)
+                if args.large_text:
+                    page.add_style_tag(content="html { font-size:200% !important }")
                 page.evaluate('document.fonts.ready')
                 page.wait_for_timeout(220 if args.offline else 700)
                 def snap(state):
@@ -47,7 +49,10 @@ def run(args):
                     checks=page.evaluate('''() => {
                         const e=document.documentElement, header=document.querySelector('.mast'), brand=header?.querySelector('.site-brand'), menu=header?.querySelector('.site-menu-button');
                         const br=brand?.getBoundingClientRect(), mr=menu?.getBoundingClientRect();
-                        return {width:e.clientWidth,scrollWidth:e.scrollWidth, headerAligned: !br || !mr || br.right<=mr.left, badImages:[...document.images].filter(i=>i.complete&&!i.naturalWidth&&i.getBoundingClientRect().width>0&&i.src.startsWith(location.origin)).map(i=>new URL(i.src).pathname).slice(0,8)}
+                        const controls=[...document.querySelectorAll('.site-brand,.site-menu-button,.mark-unit,.nudge,.minor button,.menu-row a,.turn-book,.book-switch button,.book-open,#workbook select,#workbook header button,.filter-toggle,.official-date a,.foot-index a,.to-top')].filter(el=>el.getClientRects().length);
+                        const small = controls.filter(el=>el.offsetWidth<44||el.offsetHeight<44).map(el=>el.id||el.className||el.tagName);
+                        const clipped=[...document.querySelectorAll('.wheelRow:not([hidden]),.front-title .lead,.menu-top h2,.resource-line .caption')].filter(el=>el.offsetWidth>0&&(el.scrollHeight>el.clientHeight+2||el.scrollWidth>el.clientWidth+2)).map(el=>el.className);
+                        return {small,clipped,width:e.clientWidth,scrollWidth:e.scrollWidth, headerAligned: !br || !mr || br.right<=mr.left, badImages:[...document.images].filter(i=>i.complete&&!i.naturalWidth&&i.getBoundingClientRect().width>0&&i.src.startsWith(location.origin)).map(i=>new URL(i.src).pathname).slice(0,8)}
                     }''')
                     return dict(state=state,**checks)
                 states=[snap('hero')]
@@ -67,10 +72,34 @@ def run(args):
                 if name=='learn':
                     page.locator('.wing').nth(3).click()
                     page.wait_for_timeout(160)
+                    page.locator('.dial').evaluate("node=>node.scrollIntoView({block:'center',behavior:'instant'})")
                     page.locator('.dial').hover()
                     page.mouse.wheel(0,100)
                     page.wait_for_timeout(180)
                     states.append(snap('unit'))
+                    dial=page.locator('.dial')
+                    dial.focus()
+                    page.keyboard.press('Home')
+                    page.wait_for_timeout(550 if args.motion else 80)
+                    page.keyboard.press('ArrowDown')
+                    page.wait_for_timeout(550 if args.motion else 80)
+                    if dial.get_attribute('aria-activedescendant')!='lesson-1':
+                        errors.append('Keyboard did not select the second lesson')
+                    page.keyboard.press('Enter')
+                    if not page.evaluate("!!document.activeElement.closest('.useNow')"):
+                        errors.append('Enter did not reach current lesson resources')
+                    page.locator('#search-open').click()
+                    page.locator('#term').fill('平安')
+                    page.wait_for_timeout(100)
+                    if not page.locator('.matches .choose').count(): errors.append('Search returned no lessons')
+                    states.append(snap('search'))
+                    page.keyboard.press('Escape')
+                    # A non-empty search input consumes the first Escape on Chromium.
+                    if page.locator('#finder').is_visible():
+                        page.keyboard.press('Escape')
+                    page.locator('#finder').wait_for(state='hidden')
+                    if not page.locator('#search-open').evaluate("el=>el===document.activeElement"):
+                        errors.append('Search did not restore focus')
                 if name=='solve':
                     page.locator('[data-book="1"]').click()
                     page.wait_for_timeout(950 if args.motion else 150)
@@ -81,12 +110,39 @@ def run(args):
                         errors.append('Workbook dialog did not open')
                     states.append(snap('workbook'))
                     page.keyboard.press('Escape')
+                    page.locator('#workbook').wait_for(state='hidden')
+                    if not page.locator('[data-book="2"]').evaluate("el=>el===document.activeElement"):
+                        errors.append('Closing the workbook did not restore focus')
+                    page.locator('[data-book="3"]').click()
+                    page.locator('#workbook').wait_for(state='visible')
+                    if '図版読解' not in page.locator('#workbook h2').inner_text():
+                        errors.append('Wrong workbook after changing books')
+                    page.keyboard.press('Escape')
                 if name=='practice':
                     choice=page.locator('[data-choose="過去問演習"]')
                     if choice.count() and choice.is_visible():
                         choice.click()
                         page.wait_for_timeout(180)
                         states.append(snap('past-exam'))
+                if name=='watch':
+                    page.locator('.filter-toggle').click()
+                    if page.locator('.filter-toggle').get_attribute('aria-expanded')!='true': errors.append('Video filter is closed')
+                    states.append(snap('filter'))
+                if name=='research':
+                    page.locator('#query').fill('伊能図')
+                    page.locator('#reset').click()
+                    if page.locator('#query').input_value(): errors.append('Search reset failed')
+                if name=='visit':
+                    page.locator('.story').first.click()
+                    page.locator('#reader').wait_for(state='visible')
+                    states.append(snap('article'))
+                    page.locator('.reader-heading a').click()
+                    page.locator('#journal').wait_for(state='visible')
+                if name=='top':
+                    page.locator('.see-art').click()
+                    page.locator('[data-zoom="in"]').click()
+                    states.append(snap('art'))
+                    page.keyboard.press('Escape')
                 result=dict(page=name,viewport=[w,h],states=states,errors=errors,missingLocal=sorted(set(bad)))
                 results.append(result)
                 print(name,w,h,'overflow',max(s['scrollWidth']-s['width'] for s in states),'errors',len(errors),'local HTTP failures',len(bad),flush=True)
@@ -95,7 +151,7 @@ def run(args):
         browser.close()
     server.shutdown()
     (out/'results.json').write_text(json.dumps(results,ensure_ascii=False,indent=2),encoding='utf-8')
-    failed=[r for r in results if r['errors'] or r['missingLocal'] or any(s['scrollWidth']>s['width']+1 or not s['headerAligned'] or s['badImages'] for s in r['states'])]
+    failed=[r for r in results if r['errors'] or r['missingLocal'] or any(s['scrollWidth']>s['width']+1 or not s['headerAligned'] or s['badImages'] or s['small'] or s['clipped'] for s in r['states'])]
     print(f'{len(results)} page/viewport combinations; {len(failed)} failed; screenshots: {out}')
     return bool(failed)
 
@@ -107,5 +163,6 @@ if __name__=='__main__':
     p.add_argument('--csv',help='Optional public material ledger snapshot for deterministic checks')
     p.add_argument('--offline',action='store_true')
     p.add_argument('--quick',action='store_true')
+    p.add_argument('--large-text',action='store_true',help='Check 200% root text size without changing viewport')
     p.add_argument('--motion',action='store_true',help='Also allow normal motion; use alongside reduced-motion run')
     raise SystemExit(run(p.parse_args()))

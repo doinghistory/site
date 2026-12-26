@@ -26,6 +26,7 @@
     if (!entry) {
       document.title = '巡る｜歴史する';
       if (['#entries','#journal','#content'].includes(location.hash)) {
+        if (location.hash==='#entries') journal.focus({preventScroll:true});
         journal.scrollIntoView({behavior:'instant'});
       }
       if (location.hash === '#top') window.scrollTo({top:0,behavior:'instant'});

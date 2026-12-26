@@ -1,10 +1,7 @@
-# Instructions for frontend work in 歴史する
+# 「歴史する」のフロントエンドを変更する前に
 
-Before creating or changing any frontend page, read `DESIGN.md` and `design-tokens.css` and follow the site's design system. Preserve existing data sources, resource links, branding, hero designs and interactions unless explicitly asked to change them.
-
-- Use the approved design tokens; never introduce arbitrary local spacing, typography, rounding, component sizes or breakpoints. Document and centralize necessary exceptions.
-- Run `python scripts/check-design.py` after every frontend edit. Fix violations.
-- Render the actual pages with `python scripts/visual-check.py`, including new pages, at the prescribed desktop, tablet, and mobile sizes; use normal and reduced motion when relevant.
-- Open and visually inspect screenshots for alignment, spacing, hierarchy, clipping, mobile layout and interaction. Fix and rerun before delivery. Do not equate a passed automated check with visual approval.
-- Do not claim online data or live deployment is verified if only an offline or local test was possible. Report unverified items.
-- Keep archived prototypes out of live navigation unless the user specifically asks to restore them; then migrate them to the design rules.
+1. 先に `DESIGN.md` と `design-tokens.css`、変更対象とそのデータ経路を読む。Apple HIG を軸に、教材への到達、拡大時の読みやすさ、タッチ、キーボード操作を優先する。
+2. 余白は許可された単一の 4px スケールに統一する。寸法、文字、角丸、境界値を各ページに追加しない。共通定義の変更時は理由を仕様に記し、検査も更新する。既存の題字・ヒーロー・演出・教材 URL・台帳を維持する。
+3. 新規ページは `scripts/visual-check.py` の対象に加える。公開導線から外した試作を復帰させる場合も共通仕様に移行する。
+4. `python scripts/check-design.py`、通常文字と `--large-text` の実ブラウザ検査、変更に関係する通常動作の `--motion` 検査を行う。手順と画面幅は DESIGN.md に従う。
+5. PNG を開き、見出しの揃え、余白、視線の順序、文字の欠けや重なり、狭い画面と横画面を確認する。不具合を修正して再撮影し、完了時に検証結果と未確認の条件を伝える。ローカル確認、オンライン台帳、公開版の確認は区別する。

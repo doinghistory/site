@@ -1,6 +1,6 @@
 /* 教材の索引 */
-.section-title { display: flex; justify-content: space-between; align-items: center; gap: var(--space-10); padding-bottom: var(--space-16) }
-#count { color: var(--sub); font-size: var(--type-14); font-variant-numeric: tabular-nums }
+.section-title { display: flex; justify-content: space-between; align-items: center; gap: var(--space-12); padding-bottom: var(--space-16) }
+#count { color: var(--sub); font-size: var(--type-caption); font-variant-numeric: tabular-nums }
 #prints, .practice-menu:not([hidden]) + section { margin-top: var(--gap) }
 .kind-select { width: fit-content; position: relative; display: flex; align-items: center }
 .kind-select::after {
@@ -8,28 +8,28 @@
   border: solid; border-width: 0 1px 1px 0; transform: translateY(-2px) rotate(45deg);
 }
 #kinds {
-  background: transparent; appearance: none; border: none; padding: 0 var(--space-24) 0 var(--space-2); min-height: var(--control-height);
-  text-align: right; text-align-last: right; font-size: var(--type-14); letter-spacing: .05em;
+  background: transparent; appearance: none; border: none; padding: 0 var(--space-24) 0 var(--space-4); min-height: var(--control-height);
+  text-align: right; text-align-last: right; font-size: var(--type-caption); letter-spacing: .05em;
 }
 #kinds option { text-align: left }
 .kind-select:hover { color: var(--red) }
-.tabline, .subline { display: flex; align-items: center; flex-wrap: wrap; gap: 0 var(--space-fluid-clamp-18px-3vw-44px); color: var(--sub) }
-.tabline button, .subline button { position: relative; min-height: var(--size-46); padding: var(--space-6) 0 }
-.tabline button { min-height: var(--size-58); font-size: var(--type-16); letter-spacing: .04em }
+.tabline, .subline { display: flex; align-items: center; flex-wrap: wrap; gap: 0 var(--grid-gap); color: var(--sub) }
+.tabline button, .subline button { position: relative; min-height: var(--size-46); padding: var(--space-8) 0 }
+.tabline button { min-height: var(--size-58); font-size: var(--type-body); letter-spacing: .04em }
 .tabline { border-bottom: 1px solid var(--line) }
-.subline { gap: 0 var(--space-fluid-clamp-15px-2-1vw-32px); font-size: var(--type-14); padding-block: var(--space-4) }
+.subline { gap: 0 var(--grid-gap); font-size: var(--type-caption); padding-block: var(--space-4) }
 .tabline [aria-pressed=true], .subline [aria-pressed=true], .tabline button:hover, .subline button:hover { color: var(--ink) }
 .tabline [aria-pressed=true]::after, .subline [aria-pressed=true]::after {
   content: ""; position: absolute; inset: auto 0 var(--size-neg-1); border-bottom: 2px solid #93763b;
 }
 .subline [aria-pressed=true]::after { bottom: var(--size-4); border-width: 1px }
-.page-tou #eras button { min-height: var(--size-52); font-size: var(--type-14) }
+.page-tou #eras button { min-height: var(--size-52); font-size: var(--type-caption) }
 .page-tou #modes { border: 0 }
 .page-tou #modes [aria-pressed=true]::after { bottom: var(--size-5) }
 .sheet h3 { font-size: var(--type-fluid-clamp-21px-1-8vw-28px); letter-spacing: .045em }
 .lesson, .print-item {
   position: relative; display: grid; align-items: center; grid-template-columns: minmax(0,1fr) auto;
-  gap: 0 var(--space-fluid-clamp-22px-3-3vw-52px); padding: var(--space-fluid-clamp-23px-2-25vw-36px) 0;
+  gap: 0 var(--grid-gap); padding: var(--row-pad) 0;
 }
 :is(.lesson,.print-item):has(.period-art) { grid-template-columns: var(--size-fluid-clamp-160px-18-218px) minmax(0,1fr) auto }
 .lesson + .lesson, .print-item + .print-item { border-top: 1px solid var(--line) }
@@ -40,42 +40,42 @@
 .num { font: 400 var(--type-20)/1.25 Georgia, var(--serif); color: #7c5f2f; font-variant-numeric: lining-nums }
 .num:empty { display: none }
 .entry-text .fine { letter-spacing: .09em }
-.entry-text h3 { margin-top: var(--space-6); text-wrap: balance }
-.lesson-links { flex-wrap: wrap; max-width: var(--size-fluid-min-44vw-460px); justify-content: end; font-size: var(--type-14); gap: 0 var(--space-24) }
+.entry-text h3 { margin-top: var(--space-8); text-wrap: balance }
+.lesson-links { flex-wrap: wrap; max-width: var(--size-fluid-min-44vw-460px); justify-content: end; font-size: var(--type-caption); gap: 0 var(--space-24) }
 .lesson-links a { gap: var(--space-12); min-height: var(--control-height); text-underline-offset: .4em }
 .lesson-links a:hover { text-decoration: underline; text-decoration-thickness: 1px }
 .lesson-links .external, .print-side .external, .film-row .external { color: #80632c }
 .lesson-links a:only-child::after, .print-item a::after { content: ""; position: absolute; inset: 0 }
 .lesson:has(a:only-child:focus-visible), .print-item:has(a:focus-visible) { outline: 2px solid var(--ink); outline-offset: var(--size-2) }
 .lesson:has(a:only-child:focus-visible) a, .print-item a:focus-visible { outline: none }
-.print-item p { font-size: var(--type-14); color: var(--sub); margin-top: var(--space-4) }
-.print-side time, .film-row time { font-size: var(--type-14); color: var(--sub); font-variant-numeric: tabular-nums }
-.pending { color: var(--sub); font-size: var(--type-14) }
+.print-item p { font-size: var(--type-caption); color: var(--sub); margin-top: var(--space-4) }
+.print-side time, .film-row time { font-size: var(--type-caption); color: var(--sub); font-variant-numeric: tabular-nums }
+.pending { color: var(--sub); font-size: var(--type-caption) }
 @media(hover:hover) {
   .lesson:has(a:only-child:hover) h3, .print-item:has(a:hover) h3, .film-row:hover h3 { color: #745723 }
 }
-.data-status, .empty { font-size: var(--type-14); color: var(--sub) }
+.data-status, .empty { font-size: var(--type-caption); color: var(--sub) }
 .data-status:not(:empty) { margin-top: var(--space-24) }
 .empty { padding-block: var(--space-32) }
-.empty :is(a,button) { display: inline-block; padding: var(--space-10) 0; margin-right: var(--space-24); color: var(--ink) }
+.empty :is(a,button) { display: inline-block; padding: var(--space-12) 0; margin-right: var(--space-24); color: var(--ink) }
 /* Reference books */
-.books { margin-top: var(--space-24); display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-relative-6pct) }
-.books a { display: grid; grid-template-columns: 36% 1fr auto; column-gap: var(--space-relative-8pct); align-items: center; padding-block: var(--space-fluid-clamp-24px-3-3vw-48px); border-bottom: 1px solid var(--line) }
-.book-image { display: block; aspect-ratio: 1.06; overflow: hidden; padding: 0 var(--space-relative-1pct) }
+.books { margin-top: var(--space-24); display: grid; grid-template-columns: 1fr 1fr; gap: var(--grid-gap) }
+.books a { display: grid; grid-template-columns: 36% 1fr auto; column-gap: var(--grid-gap); align-items: center; padding-block: var(--row-pad); border-bottom: 1px solid var(--line) }
+.book-image { display: block; aspect-ratio: 1.06; overflow: hidden; padding: 0 var(--space-4) }
 .book-image img { width: 100%; transition: transform .26s }
-.books small { display: block; font-size: var(--type-14); color: var(--sub); letter-spacing: .08em; margin-bottom: var(--space-8) }
+.books small { display: block; font-size: var(--type-caption); color: var(--sub); letter-spacing: .08em; margin-bottom: var(--space-8) }
 .books strong { font: 500 var(--type-fluid-clamp-23px-2-3vw-38px)/1.5 var(--serif); letter-spacing: .045em }
 .books a:hover strong { color: var(--red) }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) { .books a:hover img { transform: translateY(-4px) } }
 /* The choice of practice materials */
-.practice-menu { display: grid; grid-template-columns: repeat(auto-fit,minmax(28%,1fr)); gap: var(--space-relative-3pct) }
+.practice-menu { display: grid; grid-template-columns: repeat(auto-fit,minmax(28%,1fr)); gap: var(--grid-gap) }
 .practice-menu a { position: relative; display: flex; align-items: stretch; justify-content: space-between; gap: var(--space-20); padding-block: var(--space-16) }
 .practice-menu img { min-width: 0; width: 64%; height: var(--size-fluid-clamp-185px-18vw-260px); object-fit: cover }
 .practice-menu a:nth-child(1) img { object-position: 26% center }
 .practice-menu a:nth-child(2) img { object-position: 64% center }
 .practice-menu a span {
   writing-mode: vertical-rl; font: 500 var(--type-fluid-clamp-22px-1-85vw-29px)/1.2 var(--serif);
-  padding-top: var(--space-10); letter-spacing: .13em; margin-inline: auto; flex: 1;
+  padding-top: var(--space-12); letter-spacing: .13em; margin-inline: auto; flex: 1;
   display: grid; justify-content: start; align-content: center;
 }
 .practice-menu a[aria-current], .practice-menu a:hover { color: var(--red); border-color: var(--brass) }
@@ -83,38 +83,38 @@
 /* 一覧の見出し */
 .section-title h2 { margin-right: auto }
 .section-title { border-bottom: 1px solid var(--line); flex-wrap: wrap; min-height: var(--size-46) }
-.filter-toggle, .clear-active { font-size: var(--type-14); color: var(--sub); min-height: var(--control-height); letter-spacing: .03em }
-.filter-toggle { display: inline-flex; align-items: center; gap: var(--space-10) }
+.filter-toggle, .clear-active { font-size: var(--type-caption); color: var(--sub); min-height: var(--control-height); letter-spacing: .03em }
+.filter-toggle { display: inline-flex; align-items: center; gap: var(--space-12) }
 .filter-toggle::after { content: ""; width: var(--size-7); height: var(--size-7); border: solid; border-width: 0 1px 1px 0; transform: rotate(45deg); margin: 0 var(--space-4) var(--space-4) 0 }
 .filter-toggle[aria-expanded=true]::after { transform: rotate(225deg); margin-bottom: calc(-1 * var(--space-4)) }
 .filter-toggle:hover, .clear-active:hover { color: var(--red) }
 .clear-active { text-decoration: underline; text-underline-offset: .35em }
-.filter-panel { border-bottom: 1px solid var(--line); padding-block: var(--space-6) }
-.filter-panel .tabline { border: none; justify-content: start; column-gap: var(--space-fluid-clamp-16px-3vw-44px) }
+.filter-panel { border-bottom: 1px solid var(--line); padding-block: var(--space-8) }
+.filter-panel .tabline { border: none; justify-content: start; column-gap: var(--grid-gap) }
 .filter-panel .tabline [aria-pressed=true]::after { bottom: var(--size-4) }
-.filter-content { display: flex; flex-wrap: wrap; gap: var(--space-20) var(--space-32); padding: var(--space-12) 0 var(--space-32); align-items: flex-end; font-size: var(--type-14) }
+.filter-content { display: flex; flex-wrap: wrap; gap: var(--space-20) var(--space-32); padding: var(--space-12) 0 var(--space-32); align-items: flex-end; font-size: var(--type-caption) }
 .filter-content .period-filter { width: 100% }
-.filter-content .tabline button { min-height: var(--size-46); font-size: var(--type-16) }
+.filter-content .tabline button { min-height: var(--size-46); font-size: var(--type-body) }
 .query-field { flex: 1; min-width: var(--size-fluid-min-100-200px) }
-.filter-content select, #material-query { display: block; font-size: var(--type-16); width: 100%; min-height: var(--control-height); padding: var(--space-8) var(--space-12); border: 1px solid #92948b; background: transparent; margin-top: var(--space-6) }
+.filter-content select, #material-query { display: block; font-size: var(--type-body); width: 100%; min-height: var(--control-height); padding: var(--space-8) var(--space-12); border: 1px solid var(--strong-line); background: transparent; margin-top: var(--space-8) }
 .filter-content select { padding-right: var(--space-24); min-width: var(--size-145) }
 .ready-toggle { display: flex; gap: var(--space-8); align-items: center; min-height: var(--control-height) }
 .ready-toggle input { accent-color: var(--red); width: var(--size-17); height: var(--size-17); margin: 0 }
-.pager { margin-top: var(--space-32); display: flex; gap: var(--space-24); justify-content: center; align-items: center; font-size: var(--type-14) }
+.pager { margin-top: var(--space-32); display: flex; gap: var(--space-24); justify-content: center; align-items: center; font-size: var(--type-caption) }
 .pager button { padding: var(--space-12) }
 /* 動画一覧 */
 .film-image { position: relative; aspect-ratio: 16/9; background: #20241f; overflow: hidden }
 .film-image img { width: 100%; height: 100%; object-fit: cover }
 .film-image > i { position: absolute; inset: auto auto 0 0; width: var(--size-34); height: var(--size-29); display: grid; place-items: center; background: #101112cf }
-.film-image > i::after { content: ""; width: 0; height: 0; border-block: 5px solid transparent; border-left: 8px solid white; margin-left: var(--space-2) }
-.film-image time { position: absolute; inset: auto 0 0 auto; background: #141614da; color: #fff; font-size: var(--type-12); line-height: 1.6; padding: var(--space-2) var(--space-6) }
+.film-image > i::after { content: ""; width: 0; height: 0; border-block: 5px solid transparent; border-left: 8px solid white; margin-left: var(--space-4) }
+.film-image time { position: absolute; inset: auto 0 0 auto; background: #141614da; color: #fff; font-size: var(--type-caption); line-height: 1.6; padding: var(--space-4) var(--space-8) }
 .film-row { display: grid; grid-template-columns: var(--size-fluid-clamp-140px-16vw-205px) 1fr auto var(--size-14); align-items: center; gap: var(--space-32); padding: var(--space-24) var(--space-4) var(--space-24) 0 }
-.film-row h3 { margin-block: var(--space-6) }
+.film-row h3 { margin-block: var(--space-8) }
 .film-row .fine:first-child { color: #72582f; letter-spacing: .06em }
 #video-list article + article { border-top: 1px solid var(--line) }
 @media(max-width:959px) {
-  .books { gap: var(--space-relative-5pct) }
-  .books a { column-gap: var(--space-relative-6pct) }
+  .books { gap: var(--grid-gap) }
+  .books a { column-gap: var(--grid-gap) }
   .book-image { aspect-ratio: .9 }
   .practice-menu a { gap: 0 }
   .practice-menu img { width: 62% }
@@ -122,70 +122,70 @@
 }
 @media(max-width:767px) {
   .section-title { padding-bottom: var(--space-16) }
-  .tabline, .subline { gap: 0 var(--space-16); padding-block: var(--space-6) }
-  .tabline button, .page-tou #eras button { min-height: var(--control-height); font-size: var(--type-14); letter-spacing: 0; padding: var(--space-6) 0 }
+  .tabline, .subline { gap: 0 var(--space-16); padding-block: var(--space-8) }
+  .tabline button, .page-tou #eras button { min-height: var(--control-height); font-size: var(--type-caption); letter-spacing: 0; padding: var(--space-8) 0 }
   .tabline [aria-pressed=true]::after { bottom: var(--size-neg-6) }
-  .subline button { min-height: var(--size-42); padding-inline: 0 }
-  #eras { justify-content: space-between; gap: 0 var(--space-10) }
-  .subline { font-size: var(--type-14) }
+  .subline button { min-height: var(--control-height); padding-inline: 0 }
+  #eras { justify-content: space-between; gap: 0 var(--space-12) }
+  .subline { font-size: var(--type-caption) }
   .sheet h3 { font-size: var(--type-fluid-clamp-19px-5-4vw-24px); line-height: 1.55 }
-  .fine, .pending { font-size: var(--type-12) }
-  .lesson, .print-item { grid-template-columns: 1fr; padding: var(--space-24) 0; gap: 0 var(--space-relative-5d5pct); align-items: start }
+  .fine, .pending { font-size: var(--type-caption) }
+  .lesson, .print-item { grid-template-columns: 1fr; padding: var(--space-24) 0; gap: 0 var(--grid-gap); align-items: start }
   :is(.lesson,.print-item):has(.period-art) { grid-template-columns: 34% minmax(0,1fr) }
   .period-art { grid-row: 1/3; aspect-ratio: 1.1 }
   .lesson-info { gap: var(--space-12) }
   .num { font-size: var(--type-18) }
   .entry-text h3 { margin-top: var(--space-4) }
-  .lesson-links, .print-side { max-width: none; justify-content: start; font-size: var(--type-14); gap: 0 var(--space-16); align-self: end }
-  .lesson-links a { gap: var(--space-10) }
-  .lesson-links a:only-child { margin-bottom: var(--size-neg-9) }
-  .print-side, .lesson-links .pending { margin-top: var(--space-10) }
-  .print-side time { font-size: var(--type-12) }
-  #kinds { font-size: var(--type-14); letter-spacing: 0; padding-right: var(--space-20) }
+  .lesson-links, .print-side { max-width: none; justify-content: start; font-size: var(--type-caption); gap: 0 var(--space-16); align-self: end }
+  .lesson-links a { gap: var(--space-12) }
+  .lesson-links a:only-child { margin-bottom: calc(-1 * var(--space-8)) }
+  .print-side, .lesson-links .pending { margin-top: var(--space-12) }
+  .print-side time { font-size: var(--type-caption) }
+  #kinds { font-size: var(--type-caption); letter-spacing: 0; padding-right: var(--space-20) }
   .books { margin-top: var(--space-16); grid-template-columns: 1fr; gap: 0 }
   .books a { grid-template-columns: var(--size-fluid-min-32-138px) 1fr auto; padding-block: var(--space-20) }
   .book-image { aspect-ratio: 1 }
-  .books small { font-size: var(--type-12); margin-bottom: var(--space-4) }
+  .books small { font-size: var(--type-caption); margin-bottom: var(--space-4) }
   .books strong { font-size: var(--type-fluid-clamp-21px-5-5vw-26px) }
   .practice-menu { grid-template-columns: 1fr; gap: 0 }
-  .practice-menu a { align-items: center; border-bottom: 1px solid var(--line); border-top: 0; padding-block: var(--space-16); gap: var(--space-relative-6pct) }
+  .practice-menu a { align-items: center; border-bottom: 1px solid var(--line); border-top: 0; padding-block: var(--space-16); gap: var(--grid-gap) }
   .practice-menu a:first-child { padding-top: 0 }
   .practice-menu img { width: 34%; height: auto; aspect-ratio: 1.5 }
   .practice-menu a span { writing-mode: horizontal-tb; font-size: var(--type-fluid-clamp-19px-4-8vw-23px); letter-spacing: .04em; padding: 0 }
   .practice-menu a::after { content: ""; width: var(--size-9); height: var(--size-9); border: solid; border-width: 0 1px 1px 0; transform: rotate(45deg); margin-right: var(--space-4) }
-  .filter-content { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-12) var(--space-16); font-size: var(--type-14); padding-bottom: var(--space-20) }
+  .filter-content { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-12) var(--space-16); font-size: var(--type-caption); padding-bottom: var(--space-20) }
   .filter-content select { min-width: 0 }
   .query-field, .filter-content .period-filter { grid-column: 1/-1; min-width: 0 }
   .query-field { grid-row: 1 }
-  .film-row { grid-template-columns: 38% 1fr; gap: var(--space-relative-5pct); padding: var(--space-24) 0; align-items: start }
+  .film-row { grid-template-columns: 38% 1fr; gap: var(--grid-gap); padding: var(--space-24) 0; align-items: start }
   .sheet .film-row h3 { font-size: var(--type-18); letter-spacing: 0; margin: var(--space-4) 0 }
-  .film-row .fine { font-size: var(--type-12) }
+  .film-row .fine { font-size: var(--type-caption) }
   .film-row .external, .film-row > time { display: none }
   .film-row .film-image i { width: var(--size-22); height: var(--size-20) }
 }
 @media(max-width:399px) {
   .tabline, .subline { column-gap: var(--space-16) }
-  .tabline button, .subline button, .page-tou #eras button, .filter-content .tabline button { font-size: var(--type-14) }
-  #modes { justify-content: space-between; column-gap: var(--space-6) }
+  .tabline button, .subline button, .page-tou #eras button, .filter-content .tabline button { font-size: var(--type-caption) }
+  #modes { justify-content: space-between; column-gap: var(--space-8) }
   .practice-menu a span { font-size: var(--type-18) }
 }
 @media(max-width:359px) {
-  #eras { gap: 0 var(--space-6) }
+  #eras { gap: 0 var(--space-8) }
   .section-title h2 { font-size: var(--type-20) }
-  #kinds { font-size: var(--type-12) }
+  #kinds { font-size: var(--type-caption) }
 }
 
 .practice-menu a[aria-current] span { font-weight: 600 }
-.film-row.film-lead { grid-template-columns: 46% 1fr; gap: var(--space-relative-5pct); padding-block: var(--space-fluid-clamp-24px-3vw-46px) }
+.film-row.film-lead { grid-template-columns: 46% 1fr; gap: var(--grid-gap); padding-block: var(--row-pad) }
 .film-lead > time, .film-lead > .external { display: none }
-.sheet .film-lead h3 { font-size: var(--type-fluid-clamp-23px-2-1vw-34px); margin: var(--space-10) 0; text-wrap: balance }
+.sheet .film-lead h3 { font-size: var(--type-fluid-clamp-23px-2-1vw-34px); margin: var(--space-12) 0; text-wrap: balance }
 .film-lead .film-image > i { width: var(--control-height); height: var(--size-38) }
 @media(max-width:767px) {
   .film-row.film-lead { display: block }
-  .sheet .film-row.film-lead h3 { font-size: var(--type-24); margin: var(--space-6) 0 }
+  .sheet .film-row.film-lead h3 { font-size: var(--type-24); margin: var(--space-8) 0 }
   .filter-panel #eras, .filter-panel #modes { justify-content: start; column-gap: var(--space-20) }
-  .section-title { padding-bottom: var(--space-10) }
-  .filter-toggle, .clear-active { font-size: var(--type-12) }
+  .section-title { padding-bottom: var(--space-12) }
+  .filter-toggle, .clear-active { font-size: var(--type-caption) }
 }
 @media(prefers-reduced-motion:no-preference) {
   .film-image img, .lesson-links .external, .practice-menu img { transition: transform .5s, filter .4s }
@@ -197,20 +197,20 @@
 }
 
 /* 連番の教材 */
-.lesson.indexed { grid-template-columns: 3ch minmax(0,1fr) auto; padding-block: var(--space-20); gap: 0 var(--space-fluid-clamp-16px-3vw-44px) }
+.lesson.indexed { grid-template-columns: 3ch minmax(0,1fr) auto; padding-block: var(--space-20); gap: 0 var(--grid-gap) }
 .lesson.indexed > .num { align-self: center; font-size: var(--type-24) }
-.indexed .entry-text h3 { margin-top: var(--space-2) }
-.sheet .series-title { margin: var(--space-40) 0 var(--space-16); font-size: var(--type-16); color: #73592f; letter-spacing: .1em }
-.print-item.exercise { grid-template-columns: 3ch minmax(0,1fr) auto var(--size-14); gap: 0 var(--space-fluid-clamp-16px-3vw-46px); padding: var(--space-20) var(--space-4) var(--space-20) 0 }
+.indexed .entry-text h3 { margin-top: var(--space-4) }
+.sheet .series-title { margin: var(--space-40) 0 var(--space-16); font-size: var(--type-body); color: #73592f; letter-spacing: .1em }
+.print-item.exercise { grid-template-columns: 3ch minmax(0,1fr) auto var(--size-14); gap: 0 var(--grid-gap); padding: var(--space-20) var(--space-4) var(--space-20) 0 }
 .exercise h4 { font-size: var(--type-fluid-clamp-18px-1-5vw-23px); letter-spacing: .03em; text-wrap: pretty }
 .exercise .external { color: #80632c }
 .exercise a:hover { color: #745723 }
 @media(max-width:767px) {
   .lesson.indexed { grid-template-columns: 2.7em minmax(0,1fr); gap: 0 var(--space-4); padding-block: var(--space-16) }
   .lesson.indexed > .num { grid-row: 1/3; align-self: start; font-size: var(--type-20) }
-  .lesson.indexed .lesson-links a:only-child { margin-block: calc(-1 * var(--space-2)) var(--size-neg-9) }
-  .sheet .series-title { margin: var(--space-24) 0 var(--space-10); font-size: var(--type-16) }
-  .print-item.exercise { grid-template-columns: 2em minmax(0,1fr) var(--size-14); gap: var(--space-2) var(--space-12); padding-block: var(--space-16); align-items: baseline }
+  .lesson.indexed .lesson-links a:only-child { margin-block: calc(-1 * var(--space-4)) calc(-1 * var(--space-8)) }
+  .sheet .series-title { margin: var(--space-24) 0 var(--space-12); font-size: var(--type-body) }
+  .print-item.exercise { grid-template-columns: 2em minmax(0,1fr) var(--size-14); gap: var(--space-4) var(--space-12); padding-block: var(--space-16); align-items: baseline }
   .exercise h4 { font-size: var(--type-18) }
   .exercise .num { font-size: var(--type-18) }
   .exercise .fine { grid-column: 2 }
@@ -219,12 +219,35 @@
 
 /* 教材の種類が共通なら、見出しで一度だけ示す。 */
 .lesson.single .lesson-links { justify-content: end; align-self: center }
-.lesson.single .lesson-links a { min-width: var(--size-32); justify-content: center; margin: 0 }
+.lesson.single .lesson-links a { min-width: var(--control-height); justify-content: center; margin: 0 }
 @media(max-width:767px) {
-  .lesson.single { grid-template-columns: minmax(0,1fr) auto; align-items: center; column-gap: var(--space-10) }
+  .lesson.single { grid-template-columns: minmax(0,1fr) auto; align-items: center; column-gap: var(--space-12) }
   .lesson.single.indexed { grid-template-columns: 2em minmax(0,1fr) auto }
   .lesson.single:has(.period-art) { grid-template-columns: 28% minmax(0,1fr) auto }
   .lesson.single .period-art, .lesson.single.indexed > .num { grid-row: 1 }
   .lesson.single.indexed > .num { align-self: center }
   .lesson.single .pending { margin: 0 }
 }
+
+.sheet .section-title h2 { font-size:var(--type-heading) }
+.sheet .tabline button, .sheet .subline button, .sheet .pager button { min-width:var(--control-height); min-height:var(--control-height) }
+.sheet .subline button[aria-pressed=true], .sheet .tabline button[aria-pressed=true] { font-weight:600 }
+.sheet .filter-content label { max-width:100% }
+.sheet .filter-content select { max-width:100%; min-width:min(100%,var(--size-145)) }
+.sheet .filter-toggle[aria-expanded=true] { color:var(--red); text-decoration:underline; text-underline-offset:.3em }
+.sheet .data-status button, .sheet .empty :is(a,button) { min-height:var(--control-height) }
+.sheet .film-row h3 { font-size:var(--type-item) }
+.sheet .film-lead h3 { font-size:var(--type-heading) }
+.sheet .exercise h4 a { display:inline-flex; align-items:center; min-height:var(--control-height) }
+.film-row > *, .lesson > *, .print-item > * { min-width:0; overflow-wrap:anywhere }
+.pager { flex-wrap:wrap; gap:var(--space-8) var(--space-stack) }
+[data-large-type] .sheet .practice-menu { display:block }
+[data-large-type] .practice-menu a { flex-wrap:wrap; justify-content:start; gap:var(--space-16); align-items:center; border-bottom:1px solid var(--line) }
+[data-large-type] .practice-menu a img { width:30%; height:auto; aspect-ratio:1.3 }
+[data-large-type] .practice-menu a span { writing-mode:horizontal-tb; letter-spacing:0; padding:0; font-size:var(--type-item) }
+[data-large-type] .sheet .film-row { display:block }
+[data-large-type] .film-image { margin-bottom:var(--space-stack) }
+[data-large-type] .film-row > time, [data-large-type] .film-row > i { display:none }
+[data-large-type] .print-item.exercise { grid-template-columns:auto minmax(0,1fr) var(--size-14); gap:var(--space-8) }
+[data-large-type] .exercise .fine { grid-column:2 }
+[data-large-type] .exercise .external { grid-area:1/3/3; align-self:center }

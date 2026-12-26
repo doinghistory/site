@@ -15,7 +15,7 @@
 .front-title {
   position: absolute; display: flex; flex-direction: row-reverse; align-items: flex-start;
   top: calc(50% + var(--head) * .31); left: 66.5%; transform: translate(-50%,-50%);
-  gap: var(--space-fluid-clamp-22px-2-85vw-54px); font-family: var(--book);
+  gap: var(--title-gap); font-family: var(--book);
 }
 .page-index .front-title h1 { position: static; transform: none; flex: none }
 .page-index .front-title h1 img {
@@ -23,7 +23,7 @@
   filter: invert(1) sepia(.2) brightness(.98);
 }
 .front-title .eyebrow {
-  writing-mode: vertical-rl; white-space: nowrap; font: 500 var(--type-14)/1.3 var(--book);
+  writing-mode: vertical-rl; white-space: nowrap; font: 500 var(--type-caption)/1.3 var(--book);
   color: #d2bb89; letter-spacing: .52em; word-spacing: .48em; margin: var(--space-8) 0 0 var(--space-4);
 }
 .front-title .eyebrow::after { content: ""; display: inline-block; width: var(--size-1); height: var(--size-70); background: #c5a46e; margin-top: var(--space-20); vertical-align: middle }
@@ -34,49 +34,49 @@
 }
 .lead span, .poem p span { writing-mode: vertical-rl; white-space: nowrap; line-height: 1.25 }
 .front-title .lead {
-  font-size: var(--type-fluid-clamp-15px-2-05svh-20px); letter-spacing: .2em; gap: var(--space-relative-1d55em);
+  font-size: var(--type-fluid-clamp-15px-2-05svh-20px); letter-spacing: .2em; gap: var(--space-28);
   margin-top: var(--space-4);
 }
 .lead ruby { ruby-align: center }
 .lead rt { font-size: var(--type-ruby); letter-spacing: 0 }
 .lead em { color: #e2c37e; font-style: normal }
 @media(max-width:639px) {
-  .page-index .cover-caption { flex-direction: row; align-items: center; gap: var(--space-6) }
+  .page-index .cover-caption { flex-direction: row; align-items: center; gap: var(--space-8) }
   .page-index .cover-jump { width: auto; padding: 0; border: 0 }
-  .page-index .cover-jump a { font-size: var(--type-14) }
+  .page-index .cover-jump a { font-size: var(--type-caption) }
   .page-index .see-art { font-size: var(--type-12); letter-spacing: .01em; gap: var(--space-8) }
 }
 @media(max-width:359px) {
-  .page-index .cover-jump a { gap: var(--space-6); letter-spacing: 0 }
+  .page-index .cover-jump a { gap: var(--space-8); letter-spacing: 0 }
   .page-index .see-art { font-size: var(--type-12) }
 }
 /* 目次から開く時代別索引 */
 #era-index {
   width: var(--size-fluid-min-880px-94); max-width: none; max-height: 90dvh;
-  margin: auto; padding: 0 var(--space-fluid-clamp-20px-4vw-58px) var(--space-28);
+  margin: auto; padding: 0 var(--panel-pad) var(--space-28);
 }
 #era-index .menu-top {
-  height: var(--size-fluid-clamp-76px-12svh-112px); position: sticky; top: 0;
+  min-height: var(--size-fluid-clamp-76px-12svh-112px); position: sticky; top: 0;
   background: var(--paper); z-index: 1;
 }
-#era-links > div { display: grid; grid-template-columns: 9em 1fr; align-items: baseline; padding: var(--space-10) 0; border-bottom: 1px solid var(--line) }
+#era-links > div { display: grid; grid-template-columns: 9em 1fr; align-items: baseline; padding: var(--space-12) 0; border-bottom: 1px solid var(--line) }
 #era-links > div > a { font: 500 var(--type-20)/2 var(--book); letter-spacing: .09em }
 #era-index a { display: inline-flex; align-items: center; min-height: var(--control-height) }
 #era-index a:is(:hover,:focus-visible) { color: var(--red); text-decoration: underline; text-underline-offset: .35em }
-#available, .periods { display: flex; flex-wrap: wrap; gap: 0 var(--space-28); font-size: var(--type-14) }
+#available, .periods { display: flex; flex-wrap: wrap; gap: 0 var(--space-28); font-size: var(--type-caption) }
 #available { margin-top: var(--space-20) }
 #available a { letter-spacing: .04em; gap: var(--space-12); max-width: 100%; overflow-wrap: anywhere }
 #available a::before { content: ""; flex: none; width: var(--size-13); height: var(--size-17); border: 1px solid #7b6133; background: repeating-linear-gradient(#7b6133 0 1px,transparent 1px 4px) center/7px 9px no-repeat }
 #available a[href^="miru"] { position: relative }
 #available a[href^="miru"]::before { width: var(--size-18); height: var(--size-14); background: none }
-#available a[href^="miru"]::after { content: ""; width: 0; height: 0; border-block: 4px solid transparent; border-left: 6px solid #7b6133; order: -1; margin-right: var(--size-neg-26); margin-left: var(--space-8) }
+#available a[href^="miru"]::after { content: ""; width: 0; height: 0; border-block: 4px solid transparent; border-left: 6px solid #7b6133; order: -1; margin-right: calc(-1 * var(--space-28)); margin-left: var(--space-8) }
 #available .external { transform: scale(.8) }
 @media(max-width:767px) {
-  #era-index { width: 100%; height: 100dvh; max-height: 100dvh; padding-inline: var(--space-relative-6pct) }
-  #era-links > div { grid-template-columns: 1fr; padding: var(--space-6) 0 var(--space-10) }
+  #era-index { width: 100%; height: 100dvh; max-height: 100dvh; padding-inline: var(--grid-gap) }
+  #era-links > div { grid-template-columns: 1fr; padding: var(--space-8) 0 var(--space-12) }
   #era-links > div > a { font-size: var(--type-18) }
-  .periods { gap: 0 var(--space-relative-1d4em) }
-  #available { font-size: var(--type-14) }
+  .periods { gap: 0 var(--space-20) }
+  #available { font-size: var(--type-caption) }
 }
 
 /* 空也上人と六つの入口 */
@@ -91,16 +91,16 @@
 }
 .poem::before, .gateway::before { content: ""; position: absolute; z-index: -1; inset: 0 }
 .poem::before { background: #110d0a40 }
-.poem p { margin-left: var(--space-relative-14vw); font-size: var(--type-fluid-clamp-16px-2-25svh-21px); gap: var(--space-relative-1d68em); letter-spacing: .24em }
+.poem p { margin-left: var(--poem-inset); font-size: var(--type-fluid-clamp-16px-2-25svh-21px); gap: var(--space-32); letter-spacing: .24em }
 .poem .next-mark {
-  display: inline-flex; align-items: center; gap: var(--space-12); font-size: var(--type-14); color: var(--ivory);
+  display: inline-flex; align-items: center; gap: var(--space-12); font-size: var(--type-caption); color: var(--ivory);
   position: absolute; bottom: 3svh; right: var(--size-fluid-clamp-18px-3-4vw-64px); padding: var(--space-12) 0; text-shadow: 0 0 5px #000;
 }
 .poem .next-mark:hover { text-decoration: underline; text-underline-offset: .4em }
 .gateway { min-height: var(--size-fluid-max-420px-68svh); justify-content: flex-end }
 .gateway::before { background: linear-gradient(270deg,#100d09df 0%,#100d099e 30%,#100d092e 58%,transparent 85%) }
 .gate-content {
-  padding: var(--space-52) var(--space-fluid-clamp-28px-7vw-120px); display: flex; flex-direction: column;
+  padding: var(--space-52) var(--space-section); display: flex; flex-direction: column;
   align-items: center; gap: var(--space-24); font-family: var(--book); text-shadow: 0 2px 6px #0e0c08;
 }
 .gate-content h2 img {
@@ -109,19 +109,19 @@
 }
 .gate-target {
   min-width: var(--size-192); display: flex; align-items: center; justify-content: center; gap: var(--space-32);
-  padding: var(--space-12) 0; font-weight: 500; font-size: var(--type-16); letter-spacing: .16em; border-bottom: 1px solid #f2ebdb90;
+  padding: var(--space-12) 0; font-weight: 500; font-size: var(--type-body); letter-spacing: .16em; border-bottom: 1px solid #f2ebdb90;
 }
 .gate-target::after { width: var(--size-38); height: var(--size-7) }
 .gate-content:hover .gate-target { border-color: currentColor; color: #f4d49b }
 
 @media(max-aspect-ratio: 6/5) {
-  .front-title { left: 69%; gap: var(--space-relative-3vw) }
+  .front-title { left: 69%; gap: var(--space-24) }
   .page-index .front-title h1 img { height: var(--size-fluid-min-60svh-58vw) }
   .page-index .cover-image { object-position: 48% center }
-  .front-title .lead { font-size: var(--type-fluid-clamp-15px-1-8svh-19px); gap: var(--space-relative-1d24em) }
+  .front-title .lead { font-size: var(--type-fluid-clamp-15px-1-8svh-19px); gap: var(--space-20) }
 }
 @media(max-width: 767px), (max-aspect-ratio: 2/3) {
-  .front-title { left: auto; right: 5vw; gap: var(--space-relative-4d9vw); transform: translateY(-50%); top: 52% }
+  .front-title { left: auto; right: 5vw; gap: var(--space-20); transform: translateY(-50%); top: 52% }
   .front-title .eyebrow { display: none }
   .page-index .front-title h1 img { height: var(--size-fluid-min-54svh-83vw-500px) }
   .page-index .cover-image { object-position: 54% center; transform: none }
@@ -129,7 +129,7 @@
     background: linear-gradient(90deg,#100d0b18,#140f0a63 40%,#140e0961 82%,#140e0922),
       linear-gradient(0deg,#0d0907b0,transparent 27%);
   }
-  .front-title .lead { font-size: var(--type-fluid-clamp-13px-3-65vw-16px); gap: var(--space-relative-1d13em); letter-spacing: .14em }
+  .front-title .lead { font-size: var(--type-fluid-clamp-13px-3-65vw-16px); gap: var(--space-16); letter-spacing: .14em }
   .poem .next-mark { font-size: var(--type-12) }
   .gateway { min-height: var(--size-fluid-max-330px-56svh); justify-content: center }
   .gateway::before { background: linear-gradient(0deg,#100d09bd,#100d0985 50%,#100d0960) }
@@ -137,8 +137,8 @@
   .gate-content h2 img { height: var(--size-fluid-clamp-82px-21-5vw-116px) }
   .gate-target { min-width: var(--size-200); padding-block: var(--space-12) }
   .toku .backdrop { object-position: 51% center }
-  .toku .gate-content { margin-left: var(--space-relative-32pct); padding-inline: 0 }
-  .toku .gate-target { min-width: var(--size-165); gap: var(--space-12); font-size: var(--type-14) }
+  .toku .gate-content { margin-left: var(--gate-offset); padding-inline: 0 }
+  .toku .gate-target { min-width: var(--size-165); gap: var(--space-12); font-size: var(--type-caption) }
   .toku::before { background: linear-gradient(270deg,#100d09ca,#100d0990 44%,#100d0915 82%) }
   .miru .backdrop { object-position: 35% center }
   .meguru .backdrop { object-position: 24% center }
@@ -154,29 +154,29 @@
     -webkit-mask-image: linear-gradient(transparent,#000 17%);
     mask-image: linear-gradient(transparent,#000 17%);
   }
-  .poem p { margin-left: 0; font-size: var(--verse); gap: var(--space-relative-1d35em); letter-spacing: .19em }
+  .poem p { margin-left: 0; font-size: var(--verse); gap: var(--space-20); letter-spacing: .19em }
   .poem .next-mark { right: auto; left: var(--size-fluid-clamp-18px-4vw-54px); bottom: 1svh }
 }
 @media(max-height: 540px) {
   .page-index .cover { min-height: var(--size-355) }
-  .front-title { left: 64%; right: auto; transform: translate(-50%,-50%); gap: var(--space-relative-3d5vw) }
-  .front-title .lead { font-size: var(--type-12); gap: var(--space-relative-1em); letter-spacing: .1em }
+  .front-title { left: 64%; right: auto; transform: translate(-50%,-50%); gap: var(--space-24) }
+  .front-title .lead { font-size: var(--type-12); gap: var(--space-16); letter-spacing: .1em }
   .front-title .eyebrow { display: none }
   .page-index .front-title h1 img { height: var(--size-fluid-min-60svh-44vw) }
   .page-index .cover-caption { bottom: var(--size-3) }
   .poem { min-height: var(--size-494) }
-  .poem p { font-size: var(--type-14) }
+  .poem p { font-size: var(--type-caption) }
   .gateway { min-height: var(--size-394) }
-  .gate-content { gap: var(--space-10); padding-block: var(--space-28) }
+  .gate-content { gap: var(--space-12); padding-block: var(--space-28) }
   .gate-content h2 img { height: var(--size-84) }
-  .gate-target { padding: var(--space-10) 0 }
+  .gate-target { padding: var(--space-12) 0 }
 }
 
 /* 絵巻の各場面を、スクロール位置に応じて少しずつ見せる。 */
 @media(min-width: 960px) {
   .gateway:is(.kitaeru,.shiraberu) { justify-content: flex-start }
   .gateway:is(.kitaeru,.shiraberu)::before { transform: scaleX(-1) }
-  .gateway .gate-content { min-width: 43%; padding-inline: var(--space-relative-4vw) }
+  .gateway .gate-content { min-width: 43%; padding-inline: var(--edge) }
   .gateway.miru .backdrop { object-position: center 37% }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -253,3 +253,26 @@
   filter: saturate(.86) brightness(.68);
   object-position: 45% center;
 }
+
+.periods a { min-width:var(--control-height); justify-content:center }
+#era-index .menu-top { height:auto }
+.page-index .see-art { font-size:var(--type-caption) }
+[data-large-type] .front-title {
+  position:relative; inset:auto; transform:none; flex-direction:column; flex:1;
+  align-items:center; justify-content:center; gap:var(--space-24); padding:var(--space-24) var(--layout-side);
+  background:#08080570;
+}
+[data-large-type] .front-title .eyebrow { display:none }
+[data-large-type] .page-index .front-title h1 img { height:min(40svh,var(--size-hero-mark)) }
+[data-large-type] .front-title .lead, [data-large-type] .poem p {
+  display:block; white-space:normal; font-size:var(--type-body); line-height:var(--body-leading);
+  margin:0; letter-spacing:.02em; max-width:var(--reading-max); overflow-wrap:anywhere;
+}
+[data-large-type] .front-title .lead span, [data-large-type] .poem p span { writing-mode:horizontal-tb; white-space:normal; line-height:inherit }
+[data-large-type] .poem { padding:var(--space-section) var(--layout-side); flex-direction:column; gap:var(--space-32); justify-content:center }
+[data-large-type] .poem::before { background:#000b }
+[data-large-type] .poem .next-mark { position:relative; inset:auto; max-width:100%; text-align:left }
+[data-large-type] .gateway .gate-content { margin:0; padding-inline:var(--layout-side); max-width:100% }
+[data-large-type] .gate-target { min-width:0; max-width:100% }
+[data-large-type] #era-index .menu-top { position:static }
+[data-large-type] #era-links > div { grid-template-columns:1fr }

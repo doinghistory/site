@@ -165,6 +165,7 @@
         const a = link(block,rows[0]);
         const label = el('span',a,'category',kind);
         a.prepend(label);
+        if (a.href) a.setAttribute('aria-label',kind+'　'+rows[0].title+'を別のタブで開く');
       } else {
         const group = el('details',block);
         const head = el('summary',group);
@@ -221,6 +222,23 @@
     down.disabled=x.idx===subjects.length-1;
   }
   const clamp=n=>Math.min(subjects.length-1,Math.max(0,n));
+  // Short viewports and long titles must never collide with adjacent rows.
+  const reading = dial.closest('.reading');
+  function fitNames() {
+    reading.classList.remove('flat');
+    if (document.documentElement.hasAttribute('data-large-type')) return;
+    const rows = [...shown.values()].filter(b=>!b.hidden);
+    reading.classList.toggle('flat', rows.some(b=>b.scrollHeight>b.clientHeight+1));
+  }
+  let lastWidth=0;
+  new ResizeObserver(([entry])=>{
+    if (entry.contentRect.width!==lastWidth) {lastWidth=entry.contentRect.width;fitNames();}
+  }).observe(side);
+  new ResizeObserver(([entry])=>{
+    finder.style.setProperty('--finder-offset',entry.target.offsetHeight+'px');
+  }).observe(finder.querySelector('.finder-head'));
+  new MutationObserver(fitNames).observe(document.documentElement,{attributes:true,attributeFilter:['data-large-type']});
+  if (document.fonts) document.fonts.ready.then(fitNames);
   function draw() {
     const k=clamp(Math.round(position));
     for (const [i,b] of shown) if (Math.abs(i-k)>5) {b.remove();shown.delete(i);}
@@ -241,8 +259,11 @@
       }
       const r=i-position,d=Math.abs(r);
       b.style.transform='rotateX('+(-21*r)+'deg) translateZ(var(--radius))';
-      b.style.opacity=Math.max(0,Math.min(1,1.56-d*.39));
-      b.style.pointerEvents=d>3.4?'none':'auto';
+      // Keep readable contrast on every visible, selectable row.
+      b.hidden=d>2.5;
+      b.style.order=i;
+      b.dataset.near=String(Math.abs(i-k)<=1);
+      b.style.opacity=Math.max(.78,1-d*.09);
       b.classList.toggle('focused',i===k);
       b.setAttribute('aria-selected',i===k);
     }
@@ -262,6 +283,7 @@
       position=from+(x.idx-from)*(1-(1-f)**3.5);
       draw();
       if (f<1) raf=requestAnimationFrame(tick);
+      else fitNames();
     }
     tick(begin);
   }
@@ -274,10 +296,10 @@
   // Wheel gestures should not steal page scrolling on the hero, footer or links.
   let lastStep=-Infinity, lastEvent=-Infinity, accumulated=0;
   side.addEventListener('wheel',e=>{
-    if (!current||e.ctrlKey||e.metaKey||e.shiftKey||Math.abs(e.deltaY)<=Math.abs(e.deltaX)||
-        side.querySelector('details[open]') && e.target.closest('.useNow')||held) return;
+    if (e.target.closest('.useNow,input,select,button')||document.documentElement.hasAttribute('data-large-type')||!current||e.ctrlKey||e.metaKey||e.shiftKey||Math.abs(e.deltaY)<=Math.abs(e.deltaX)||
+        held) return;
     const rect=dial.getBoundingClientRect();
-    if (rect.top<0 || rect.bottom>innerHeight || e.target.closest('input,select')) return;
+    if (rect.top<document.querySelector('.mast').offsetHeight || rect.bottom>innerHeight) return;
     const sign=Math.sign(e.deltaY);
     if (!subjects[current.idx+sign])return;
     e.preventDefault();
@@ -293,11 +315,11 @@
   dial.onkeydown=e=>{
     const steps={ArrowUp:-1,ArrowDown:1,PageUp:-5,PageDown:5,Home:-subjects.length,End:subjects.length};
     if (!current)return;
-    if (e.key==='Enter') {focusLinks();return;}
+    if (e.key==='Enter'||e.key===' ') {e.preventDefault();focusLinks();return;}
     if (Object.hasOwn(steps,e.key)){e.preventDefault();step(steps[e.key]);}
   };
   dial.onpointerdown=e=>{
-    if (!current||!e.isPrimary||e.button!==0)return;
+    if (!current||!e.isPrimary||e.button!==0||document.documentElement.hasAttribute('data-large-type')||reading.classList.contains('flat'))return;
     held={id:e.pointerId,start:e.clientY,pos:position,moved:false};
   };
   dial.onpointermove=e=>{
@@ -333,7 +355,7 @@
       const row=el('div',results,'match');
       const open=button(row,'choose','',()=>{
         finder.close();jump(x);dial.focus({preventScroll:true});
-        if(side.getBoundingClientRect().top<0||side.getBoundingClientRect().bottom>innerHeight)side.scrollIntoView({block:'center'});
+        dial.scrollIntoView({block:'center',behavior:'instant'});
       });
       el('span',open,'match-era',x.chapter.title);
       el('span',open,'',x.title);

@@ -13,7 +13,7 @@ ARCHIVE = {'four.html','six.html','nara.html','motion-tour.html','kitaeru-motion
            'learn/abc.html','learn/motion.html','manabu.html','materials-a-v2.html','tou-leftmenu.html'}
 WIDTHS = {359,399,639,767,768,959,960,1023,1024}
 HEIGHTS = {510,540,680,735,800}
-SPACES = {0,2,4,6,8,10,12,16,20,24,28,32,36,40,44,48,52,56,64,72,80,96,112,128}
+SPACES = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,64,72,80,96,112,128}
 TYPES = {12,14,16,18,20,24,28,32,36,40,48,56,64,72}
 errors = []
 seen = set()
@@ -56,6 +56,20 @@ for path in sorted(ROOT.rglob('*.html')):
 if not TOKENS.is_file():
     raise SystemExit('Missing design-tokens.css')
 t=TOKENS.read_text(encoding='utf-8')
+space_defs = re.findall(r'(--space-[\w-]+)\s*:\s*([^;{}]+)',t)
+seen_steps=set()
+for name,value in space_defs:
+    step=name.removeprefix('--space-')
+    if step.isdigit():
+        if int(step) not in SPACES or value.strip()!=step+'px' or step in seen_steps:
+            err(TOKENS,f'invalid spacing token {name} = {value}')
+        seen_steps.add(step)
+    elif not re.fullmatch(r'var\(--space-\d+\)',value.strip()):
+        err(TOKENS,'spacing aliases must reference a single step: '+name)
+if {int(n) for n in seen_steps} != SPACES:
+    err(TOKENS, 'spacing scale does not match DESIGN.md')
+for name,val in re.findall(r'(--(?:layout-side|grid-gap|panel-pad|nav-gap|row-pad|edge|title-gap))\s*:\s*([^;{}]+)',t):
+    if not re.fullmatch(r'var\(--space-\d+\)',val.strip()): err(TOKENS,'unexpected layout spacing: '+name)
 for n,v in re.findall(r'--space-(\d+)\s*:\s*(\d+)px\s*;',t):
     if int(n) not in SPACES or n!=v: err(TOKENS,f'invalid spacing step {n}: {v}px')
 for n,v in re.findall(r'--type-(\d+)\s*:\s*([\d.]+)rem\s*;',t):
@@ -71,7 +85,18 @@ for path,s in css_sources:
     if path==TOKENS: continue
     for m in declaration.finditer(s):
         p,v=m.groups()
-        if p.startswith('--'): continue
+        if p.startswith('--'):
+            if p.startswith(('--space-', '--type-', '--radius-', '--control-', '--size-')) or p in ('--edge','--grid-gap','--layout-side','--panel-pad','--row-pad','--nav-gap','--title-gap'):
+                err(path,'shared tokens may not be redefined locally: '+p)
+            continue
+        if p.startswith(('margin','padding')) or p in ('gap','row-gap','column-gap'):
+            for ref in re.findall(r'var\((--[\w-]+)',v):
+                if not ref.startswith('--space-') and ref not in {
+                    '--gap','--layout-side','--edge','--grid-gap','--side','--panel-pad','--row-pad','--nav-gap','--title-gap',
+                    '--menu-art','--menu-thumb','--menu-height','--size-990','--head','--clear','--cover-gap','--cover-side',
+                    '--cover-top','--cover-heading-inset','--poem-inset','--gate-offset','--control-height'
+                }:
+                    err(path,'unapproved spacing source: '+ref)
         v=re.sub(r'var\([^()]*\)','TOKEN',v)
         v=re.sub(r'\s*!important\s*','',v)
         fixed=bool(re.search(r'(?<![\w.-])(?:-?\d+(?:\.\d+)?|-?\.\d+)(?:px|rem)\b',v))

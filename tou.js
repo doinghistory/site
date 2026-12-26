@@ -61,12 +61,13 @@
     for (const [name,count] of counts) {
       const button = document.createElement('button');
       button.type = 'button';
-      button.textContent = name;
+      const bookIndex = name==='その他の演習' ? titles.length-1 : series.indexOf(name)+2;
+      button.textContent = titles[bookIndex];
       const total = document.createElement('small');
       total.textContent = count+'件　→';
       button.append(total);
       button.onclick = () => {
-        selectBook(name==='その他の演習' ? titles.length-1 : series.indexOf(name)+2);
+        selectBook(bookIndex);
         openWorkbook();
       };
       directory.append(button);
@@ -107,13 +108,14 @@
       row.append(link);
     }
     dialog.dataset.series = current;
+    document.getElementById('workbook-count').textContent = (periods.value || 'すべての時代')+'　'+shelves.reduce((count,s)=>count+s.querySelectorAll('a').length,0)+'件';
     dialog.querySelector('.pages').replaceChildren(...(shelves.length ? shelves : ['掲載準備中']));
   }
   periods.onchange=drawPages;
   dialog.querySelector('button').onclick=()=>dialog.close();
   function openWorkbook(name = series[current-2] || 'その他の演習') {
     activeSeries = name;
-    periods.value=''; drawPages(); dialog.querySelector('h2').textContent=name || titles[current];
+    periods.value=''; drawPages(); dialog.querySelector('h2').textContent=titles[current];
     dialog.showModal(); dialog.scrollTop=0;
   }
   document.querySelector('#book-open').onclick=e=>{if(current>=2){e.preventDefault();openWorkbook();}};
@@ -124,11 +126,20 @@
       book.hidden=i>=bookCount || position>3;
       book.classList.toggle('active',i===index);
       book.dataset.position=position;
+      book.tabIndex=i===index?0:-1;
+      if(i>=2)book.setAttribute('aria-haspopup','dialog');
     });
-    switches.forEach((button,i) => button.setAttribute('aria-pressed',String(i === index)));
+    switches.forEach((button,i) => {
+      button.setAttribute('aria-pressed',String(i === index));
+      if (i>=2) button.setAttribute('aria-haspopup','dialog');
+    });
     document.querySelector('#apps-title').textContent = titles[index];
     document.querySelector('#book-publisher').textContent = publishers[index] || '日本史演習';
-    document.querySelector('#book-open').href = volumes[index].href || '#workbook';
+    const action = document.querySelector('#book-open');
+    action.href = volumes[index].href || '#workbook';
+    action.setAttribute('aria-label',titles[index]+(index>=2?'の目次を開く':'の演習を始める（別のタブ）'));
+    if (index>=2) {action.removeAttribute('target');action.setAttribute('aria-haspopup','dialog');}
+    else {action.target='_blank';action.removeAttribute('aria-haspopup');}
     document.querySelector('#book-open').firstChild.textContent=index>=2?'目次を開く ':'演習を始める ';
   }
   switches.forEach((button,index) => button.addEventListener('click', () => {selectBook(index);if(index>=2)openWorkbook();}));
