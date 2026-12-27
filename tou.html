@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500&amp;display=swap" media="print" onload="this.media='all'">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="design-tokens.css?v=20261227depth">
+  <link rel="stylesheet" href="design-tokens.css?v=20261227fold">
   <link rel="stylesheet" href="common.css?v=20261227depth">
   <link rel="stylesheet" href="study-index.css?v=20261226shelf">
   <link rel="stylesheet" href="book-showcase.css?v=20261227depth">
@@ -20,7 +20,9 @@
   <script defer src="catalog.js?v=20261213i"></script>
   <script defer src="study-index.js?v=20261226shelf"></script>
   <script defer src="workbook-data.js?v=20261214b"></script>
-  <script defer src="tou.js?v=20261226turn"></script>
+  <link rel="stylesheet" href="orihon.css?v=20261227fold">
+  <script defer src="orihon.js?v=20261227fold"></script>
+  <script defer src="tou.js?v=20261227fold"></script>
 </head>
 <body class="page-tou" data-root="" id="top">
   <a class="skip" href="#choices">演習アプリ・プリントへ</a>
@@ -89,7 +91,23 @@
         <div class="pages" tabindex="0" role="region" aria-label="教材の目次"></div>
       </div>
     </dialog>
-    <section id="prints" aria-labelledby="print-title">
+    <section id="prints" aria-label="演習教材の折本" tabindex="-1">
+      <div class="fold-top">
+        <div id="fold-books" role="group" aria-label="教材を選ぶ"></div>
+        <button id="fold-search" aria-haspopup="dialog">検索</button>
+      </div>
+      <div id="fold-view" role="region" tabindex="0" aria-label="左右キーでページを移動">
+        <div id="fold-pages"></div>
+      </div>
+      <div class="fold-bottom">
+        <button id="fold-prev" aria-label="前のページ">←</button>
+        <div id="fold-eras" role="group" aria-label="時代を選ぶ"></div>
+        <button id="fold-next" aria-label="次のページ">→</button>
+      </div>
+    </section>
+    <details id="directory">
+      <summary>すべての教材・その他のプリント</summary>
+      <section aria-labelledby="print-title">
       <header class="index-bar">
         <h2 id="print-title">教材の目次</h2>
         <label class="find-print"><span class="visually-hidden">すべての教材から検索</span><input type="search" id="print-search" placeholder="すべての教材から検索" autocomplete="off"></label>
@@ -104,7 +122,8 @@
       <div id="print-list"></div>
       <p class="data-status" id="data-status" role="status"></p>
       <noscript>教材一覧を表示するには、JavaScriptを有効にしてください。</noscript>
-    </section>
+      </section>
+    </details>
   </main>
   <footer class="site-footer">
     <div class="foot-inner">

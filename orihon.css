@@ -1,0 +1,58 @@
+.page-tou #prints {
+  width:100vw; position:relative;left:var(--size-fold-bleed);
+  scroll-margin-top:var(--size-neg-16); height:calc(100svh - var(--head));
+  min-height:var(--size-420); display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto 1fr auto;
+  background:var(--dark-paper); color:var(--dark-ink); font-family:var(--serif);
+  padding-block:var(--space-8) var(--space-16);
+}
+.fold-top,.fold-bottom,#fold-books,#fold-eras {
+  display:flex; align-items:center; gap:var(--space-24); white-space:nowrap;
+}
+.fold-top,.fold-bottom {padding-inline:var(--edge);justify-content:center}
+#fold-books,#fold-eras { overflow:auto; scrollbar-width:none; overscroll-behavior-x:contain }
+#fold-books::-webkit-scrollbar,#fold-eras::-webkit-scrollbar {display:none}
+#prints button {min-height:var(--space-44); min-width:var(--space-44); flex:none; font-size:var(--type-16); color:var(--dark-sub); position:relative}
+#prints button:is([aria-pressed=true],:enabled:hover),#prints a:hover {color:var(--dark-accent)}
+#fold-books [aria-pressed=true] {box-shadow:var(--shadow-selected)}
+#prints #fold-search {padding-left:var(--space-24);border-left:1px solid var(--dark-line)}
+.fold-bottom,#fold-eras {gap:var(--space-12)}
+#prints .fold-bottom button {font-size:var(--type-14)}
+#prints :is(#fold-next,#fold-prev) {font-size:var(--type-24)}
+#fold-eras [aria-pressed=true]::before {content:"";width:var(--size-5);height:var(--size-5);position:absolute;top:var(--size-2);left:50%;background:currentColor;transform:translateX(-50%) rotate(45deg)}
+#fold-view {position:relative;overflow:hidden;perspective:var(--size-fold-depth);perspective-origin:50% 42%;touch-action:pan-y pinch-zoom;cursor:grab;user-select:none}
+#fold-view:active {cursor:grabbing}
+#fold-pages {
+  position:absolute;left:50%;top:var(--space-16);bottom:var(--space-24);
+  width:var(--size-fold-width);transform-style:preserve-3d;
+  font-size:var(--type-16);--row:max(var(--space-44),2.8em);
+}
+.fold-face {
+  position:absolute;inset:0;transform-origin:left center;
+  background:var(--fold-paper);padding-inline:var(--space-16);
+  overflow:hidden; border-inline:1px solid #ffffff0d;
+}
+.fold-face::after {content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0007,transparent 28%,#fff1),#000;opacity:var(--fold-shade)}
+.fold-face:nth-child(even)::after {transform:scaleX(-1)}
+.fold-face img,.fold-image::before {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.fold-image::before {content:"";background:linear-gradient(transparent 32%,#000b),linear-gradient(90deg,#0006,transparent 40%);z-index:1}
+.fold-image b,.fold-image small {position:absolute;writing-mode:vertical-rl;bottom:var(--space-32);right:var(--space-24);font-size:var(--type-40);letter-spacing:.17em;font-weight:500;text-shadow:var(--shadow-wing-title);z-index:2;line-height:1.3}
+.fold-image small {left:var(--space-16);right:auto;font-size:var(--type-12);letter-spacing:.1em}
+.fold-face h3 {font-size:var(--type-16);height:var(--row);display:flex;align-items:center;letter-spacing:.12em;color:var(--dark-accent)}
+.fold-face a {height:var(--row);border-top:1px solid var(--dark-line);display:flex;align-items:center;gap:var(--space-8);line-height:1.3;color:inherit;text-decoration:none;font-size:var(--type-16)}
+.fold-face a span {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.fold-face a small {font-size:var(--type-14);min-width:var(--space-24);color:var(--dark-accent);font-variant-numeric:tabular-nums}
+.fold-face a[data-seen]::after {content:'開いた';flex:none;font-size:var(--type-12);color:var(--dark-sub);margin-left:auto}
+#prints :focus-visible {outline:2px solid var(--dark-accent);outline-offset:var(--size-neg-5)}
+#directory {margin-top:var(--space-32)}
+#directory summary {padding-block:var(--space-16);border-block:1px solid var(--dark-line);font-size:var(--type-16)}
+#directory #count:not(:empty) {display:block;padding-block:var(--space-16)}
+@media(max-width:767px){
+  #fold-pages {width:var(--size-fold-mobile)}
+  .fold-top {gap:var(--space-12)}
+  #prints #fold-search {padding-left:var(--space-12)}
+  .fold-bottom {padding-inline:var(--space-4);gap:var(--space-4)}
+}
+@media(max-height:510px){
+  .page-tou #prints {min-height:var(--size-310);padding-block:0}
+  #fold-pages {top:var(--space-4);bottom:var(--space-4)}
+}

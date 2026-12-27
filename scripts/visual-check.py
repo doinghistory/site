@@ -49,7 +49,7 @@ def run(args):
                     checks=page.evaluate('''() => {
                         const e=document.documentElement, header=document.querySelector('.mast'), brand=header?.querySelector('.site-brand'), menu=header?.querySelector('.site-menu-button');
                         const br=brand?.getBoundingClientRect(), mr=menu?.getBoundingClientRect();
-                        const controls=[...document.querySelectorAll('.site-brand,.site-menu-button,.mark-unit,.nudge,.minor button,.menu-row a,.turn-book,.book-switch button,.book-switch a,.leaf[href],.art-index button,.periods button,.book-open,#workbook select,#workbook header button,.filter-toggle,.official-date a,.foot-index a,.to-top')].filter(el=>el.getClientRects().length);
+                        const controls=[...document.querySelectorAll('.site-brand,.site-menu-button,.mark-unit,.nudge,.minor button,.menu-row a,.turn-book,.book-switch button,.book-switch a,.leaf[href],.fold-top button,.fold-bottom button,.art-index button,.periods button,.book-open,#workbook select,#workbook header button,.filter-toggle,.official-date a,.foot-index a,.to-top')].filter(el=>el.getClientRects().length);
                         const small = controls.filter(el=>el.offsetWidth<44||el.offsetHeight<44).map(el=>el.id||el.className||el.tagName);
                         const clipped=[...document.querySelectorAll('.wheelRow:not([hidden]),.front-title .lead,.menu-top h2,.resource-line .caption')].filter(el=>el.offsetWidth>0&&(el.scrollHeight>el.clientHeight+2||el.scrollWidth>el.clientWidth+2)).map(el=>el.className);
                         return {small,clipped,width:e.clientWidth,scrollWidth:e.scrollWidth, headerAligned: !br || !mr || br.right<=mr.left, badImages:[...document.images].filter(i=>i.complete&&!i.naturalWidth&&i.getBoundingClientRect().width>0&&i.src.startsWith(location.origin)).map(i=>new URL(i.src).pathname).slice(0,8)}
@@ -130,17 +130,23 @@ def run(args):
                             errors.append('Touching and dragging a cover should move the shelf, not open a book')
                         states.append(snap('swipe'))
                     page.locator('#prints').evaluate("el=>el.scrollIntoView({block:'start',behavior:'instant'})")
+                    page.wait_for_timeout(900 if args.motion else 100)
                     states.append(snap('book-index'))
-                    page.locator('[data-book="2"]').click()
+                    page.locator('[data-fold="0"]').click()
+                    page.locator('#fold-eras button').first.click()
+                    if not page.locator('#fold-pages a').count():
+                        errors.append('Fold has no exercise links')
+                    page.locator('#fold-search').click()
                     page.wait_for_timeout(700 if args.motion else 150)
                     if not page.locator('#workbook').evaluate('(el)=>el.open'):
                         errors.append('Workbook dialog did not open')
                     states.append(snap('workbook'))
                     page.keyboard.press('Escape')
                     page.locator('#workbook').wait_for(state='hidden')
-                    if not page.locator('[data-book="2"]').evaluate("el=>el===document.activeElement"):
+                    if not page.locator('#fold-search').evaluate("el=>el===document.activeElement"):
                         errors.append('Closing the workbook did not restore focus')
-                    page.locator('[data-book="3"]').click()
+                    page.locator('[data-fold="1"]').click()
+                    page.locator('#fold-search').click()
                     page.locator('#workbook').wait_for(state='visible')
                     if '図版読解' not in page.locator('#workbook h2').inner_text():
                         errors.append('Wrong workbook after changing books')

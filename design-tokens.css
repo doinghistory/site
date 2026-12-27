@@ -394,3 +394,12 @@
 @media(prefers-contrast:more) {
   :root { --ink:#000; --paper:#fff; --sub:#292923; --line:var(--strong-line); --dark-ink:#fff; --dark-line:var(--strong-line-dark); --dark-sub:#eee }
 }
+
+:root {
+  --size-fold-depth: 1900px;
+  --size-fold-bleed: calc(50% - 50vw);
+  --fold-shade: 0;
+  --size-fold-width: clamp(268px, 22.2vw, 330px);
+  --size-fold-mobile: min(76vw, 330px);
+  --fold-paper: #13110e;
+}

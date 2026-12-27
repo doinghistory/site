@@ -32,7 +32,7 @@
     else {
       volume.querySelector('b').textContent=book.title;
       volume.querySelector('.volume-front').style.backgroundColor=book.color;
-      volume.setAttribute('aria-haspopup','dialog');
+      volume.setAttribute('aria-controls','prints');
     }
     volume.setAttribute('aria-label',book.title+'を開く');
     const choice=document.createElement(book.url?'a':'button');
@@ -50,7 +50,7 @@
       if (!book.url) open(i);
     };
     volume.addEventListener('click',e=>{
-      if (!book.url) {go(i);open(i);}
+      if (!book.url) {go(i);folds.show(i-2);}
       else if (i!==current) {e.preventDefault();go(i);}
     });
     directory.append(choice);
@@ -64,18 +64,18 @@
     $('#book-total').textContent=pad(count);
     $('#apps-title').textContent=book.title;
     $('#book-publisher').textContent=book.label || '演習プリント　'+book.items.length+'件';
-    action.href=book.url || '#workbook';
+    action.href=book.url || '#prints';
     action.firstChild.textContent=book.url?'演習を始める ':'目次を開く ';
     action.setAttribute('aria-label',book.title+(book.url?'の演習を始める（別のタブ）':'の目次を開く'));
     if(book.url) {action.target='_blank';action.removeAttribute('aria-haspopup');}
-    else {action.removeAttribute('target');action.setAttribute('aria-haspopup','dialog');}
+    else {action.removeAttribute('target');action.removeAttribute('aria-haspopup');}
     switches.forEach((button,j)=>{
       if(i===j)button.setAttribute('aria-current','true');
       else button.removeAttribute('aria-current');
       volumes[j].tabIndex=i===j?0:-1;
     });
   }
-  action.onclick=e=>{if(current>=2){e.preventDefault();open(current);}};
+  action.onclick=e=>{if(current>=2){e.preventDefault();folds.show(current-2);}};
   // Each stop gives the apparent centre, scale, turn, tilt and opacity of a book.
   // Interpolate from fractional positions, even while dragging across the last book.
   const desktop=[[-8,42,.76,-62,-7,0],[32,49,1,-16,1,1],[66,56,.57,-18,0,1],[78,57,.42,-30,0,1],[85,58,.32,-38,0,1],[88,58,.23,-52,0,0]];
@@ -239,8 +239,10 @@
     mode.hidden=kinds.length<2;era.hidden=era.options.length<3;
     if(!gesture) {goal=wrap(goal);position=goal;label(goal,true);}
     if(dialog.open) {options(chapters,eras(opened.items),'全時代');draw(false);}
-    display();measure();
+    display();measure();folds.refresh();
   }
+  const folds=makeOrihon(books,i=>{open(i+2);inBook.focus();},i=>go(i+2));
+  if(params.has('era')||params.has('mode')) $('#directory').open=true;
   load(window.WORKBOOK_ROWS,window.TOU_SNAPSHOT);
   Catalog.refresh(data=>load(data.filter(r=>/演習プリント/.test(r.kind)&&(!r.section||/鍛える|問う|解く/.test(r.section))),forPage(data,'解く')));
 })();

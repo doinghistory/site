@@ -109,3 +109,6 @@ python scripts/visual-check.py --offline --motion --quick --output visual-check/
 ```
 
 公開台帳の保存データで再現する場合は `--offline --csv <公開CSVのパス>` を指定する。実際のオンライン同期は `--offline` と `--csv` を外して別途確認する。GitHub Actions は静的検査と通常文字・拡大文字のブラウザ検査を実行する。スクリーンショットと判定結果は `rendered-screens` に7日間保存する。自動検査だけでは、実機の読み上げの自然さや美的な判断は確定できない。
+
+### 解くの折本
+図版と教材を連ねるため、遠近距離は --size-fold-depth、紙幅は --size-fold-width（767px以下は --size-fold-mobile）、墨色は --fold-paper に集約。行高は --space-44 と文字サイズから算出し、入りきらない教材は次の面へ送る。教材変更、時代移動、検索、キーボード操作、動きを減らす設定を確認する。
