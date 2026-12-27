@@ -8,6 +8,7 @@ PAGES = {
     'learn': ('learn/', '#catalog'),
     'solve': ('tou.html', '#choices'),
     'practice': ('kitaeru.html', '#practice-options'),
+    'books': ('exam-wall/index.html', '#viewport'),
     'watch': ('miru.html', '#materials'),
     'research': ('shiraberu.html', '#content'),
     'visit': ('meguru.html', '#journal'),
@@ -171,6 +172,8 @@ def run(args):
                         choice.click()
                         page.wait_for_timeout(180)
                         states.append(snap('past-exam'))
+                        page.frame_locator('#exam-frame').locator('.volume').first.wait_for()
+                        page.locator('#exam-toggle').click()
                         page.locator('#material-query').fill('立教')
                         if not page.locator('details[open] .official-date a').count():
                             errors.append('Single university search should expand results')

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>高校日本史｜過去問ライブラリー</title>
+<link rel="stylesheet" href="../design-tokens.css?v=wood1"><link rel="stylesheet" href="wall.css"></head>
+<body><header>
+<h1><svg viewBox="0 0 32 40" aria-hidden="true"><rect x="2" y="1" width="28" height="38" rx="4" fill="currentColor"/><path stroke="white" stroke-width="2" d="M9 9H23M9 14H23M7 33H30"/></svg><span>高校日本史<small>過去問ライブラリー</small></span></h1>
+<label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="過去問を検索" placeholder="大学名・年度・キーワードで検索"></label>
+<nav><button id="home">過去問本棚</button><button id="unis">大学別一覧</button><button id="center">共通テスト</button><button id="saved" aria-pressed="false">お気に入り</button></nav>
+<select id="variant" hidden aria-label="本棚"><option value="1">木製本棚</option></select></header>
+<div id="tools">
+<button id="filter" aria-expanded="false" aria-controls="criteria">絞り込み</button>
+<div id="mode" aria-label="本の分け方"><button id="bySchool">大学別</button><button id="byYear">年度別</button></div><output aria-live="polite"></output>
+<div class="switch"><button id="shelf" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 3h4v18H3zM10 3h3v18h-3zM15 5l3-1 4 16-3 1z"/></svg>本棚</button><button id="list" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 5h3m3 0h14M2 12h3m3 0h14M2 19h3m3 0h14"/></svg>リスト</button></div></div>
+<div class="stage">
+<aside id="criteria"><h2>絞り込み</h2>
+<fieldset><legend>大学区分</legend><div id="kinds"></div></fieldset>
+<label>大学・試験<select id="school"></select></label>
+<fieldset><legend>年度</legend><div id="years"></div></fieldset>
+<button id="reset">条件を解除</button></aside>
+<main id="viewport" tabindex="0" aria-label="過去問。上下左右にドラッグで移動"><div id="results"></div></main>
+<div class="scale"><button id="less" aria-label="縮小">−</button><button id="fit" aria-label="標準倍率">100%</button><button id="more" aria-label="拡大">＋</button></div>
+<aside id="card" aria-labelledby="title" hidden><button id="close" aria-label="閉じる">×</button><div id="info"></div><button id="save"></button></aside></div>
+<dialog><div class="head"><h2>大学別一覧</h2><button aria-label="閉じる">×</button></div><div id="unilist"></div></dialog>
+<script src="../catalog.js"></script><script src="../exam-sources.js"></script><script src="wall.js"></script></body></html>

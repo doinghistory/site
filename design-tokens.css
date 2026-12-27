@@ -403,3 +403,57 @@
   --size-fold-mobile: min(76vw, 330px);
   --fold-paper: #13110e;
 }
+:root {
+ --shelf-width:clamp(3rem,3.85vw,4.25rem);--shelf-height:clamp(18.25rem,23vw,24rem);
+ --type-shelf:clamp(1.25rem,1.65vw,1.8rem);--type-year:clamp(.875rem,1.05vw,1.125rem);
+ --shelf-red:#9a2826;--shelf-paper:#fcfaf6;--radius-shelf:10px;
+ --oak:url(exam-wall/oak.webp);--shadow-case:inset 0 20px 25px #210d02aa,inset 26px 0 26px #1f090560,inset -20px 0 32px #1f090560;
+ --shadow-book:inset 1px 1px 2px #ffebad9c,inset -2px -1px 2px #431306a6,2px 0 3px #1708019e,0 -5px 12px #12080775;
+ --shadow-pull:inset 2px 0 2px #ffe6be80,9px 4px 12px #150904b5,-5px 2px 9px #1c080654;
+ --shadow-lip:inset 0 1px 1px #ffdda5,inset 0 -3px 4px #4320088a,0 7px 13px #26140888;
+ --shadow-exam-cover:9px 12px 15px #4a321d55,inset 4px 0 3px #8f2517;
+ --shadow-exam-dialog:0 16px 60px #1a090668;
+}
+:root{--size-144:144px}
+:root{
+ --size-wall-volume:clamp(46px,3.76vw,74px);
+ --size-wall-height:clamp(250px,19.3vw,400px);
+ --type-wall:clamp(20px,1.66vw,32px);
+ --type-stamp:clamp(13px,1.02vw,20px);
+ --size-row:calc(var(--size-wall-height) * 1.35);
+ --shadow-title:0 1px 4px #1b0e05;
+ --shadow-floor:0 2px 3px #2d130bb0,0 -4px 14px #240c0375,inset -3px 0 3px #2b050365,inset 2px 1px 1px #ffdab066;
+ --shadow-active-book:inset 1px 1px 2px #ffeaad99,10px 4px 12px #20050198,-6px 0 7px #220c075e;
+ --zoom:1;
+}
+:root{
+ --shelf-red:#ac202a;--size-wall:min(100vw,2000px);--size-mini:max(1050px,100vw);
+ --size-dialog:clamp(340px,26vw,470px);--size-filter:clamp(178px,13vw,238px);
+ --size-pane:clamp(215px,17vw,350px);--type-mark:clamp(17px,1.55vw,26px);
+ --type-nav:clamp(14px,1.12vw,20px);--size-mast:clamp(72px,5.55vw,100px);
+ --shadow-card:0 7px 24px #25100638,0 1px 3px #21060018;--blur-glass:blur(12px);
+ --shadow-spine:inset 1px 1px 2px #fff5c37d,inset -1px -1px 2px #46140794,1px 1px 2px #20110daf,0 -2px 6px #1608035e;
+ --shadow-tip:inset 1px 1px 2px #fff2beaa,7px 3px 8px #170804b5,-3px 2px 5px #170a053d;
+ --shadow-toggle:0 1px 4px #13110c21;--wall-tone:#241c1b;
+ --size-float:clamp(290px,22vw,365px);--size-tall:clamp(410px,32vw,580px);
+ --type-small-spine:1.01cqw;--type-back:1.53cqw;--type-tiny:.72cqw;--type-black:1.42cqw;
+ --type-book3:2.42cqw;--type-back3:2.18cqw;--type-back4:1.3cqw;--type-mini4:.86cqw;
+ --type-year3:1.4cqw;--type-print3:1.05cqw;--type-back2:1.12cqw;
+ --size-art:1cqw;--size-ring:12px;--paintratio:1;
+}
+:root{
+ --size-books:calc(var(--size-art)*4.32);--type-letters:2.1cqw;--type-bookmark:1.06cqw;
+ --type-shelf-2:1.87cqw;--type-shelf-3:3.5cqw;--type-shelf-4:2.16cqw;
+ --size-cube-width:max(850px,100%);--size-front-width:max(900px,100%);
+ --shadow-stamp:inset 0 -1px var(--shelf-red);
+}
+:root{--filter-periphery:blur(var(--space-4))}
+:root{--oak-book:4.5cqw;--oak-mobile:9cqw;--type-oak-name:3.8cqw;--type-oak-label:2.2cqw;--oak-shadow:drop-shadow(.4cqw .15cqw .35cqw #341d1350)}
+:root{
+ --shadow-binding:inset 2px 0 2px #ffe4ad63,inset -3px 0 4px #4d120961,1px 1px 2px #200a0399,2px 0 6px #1e0a0580;
+ --shadow-out:inset 1px 1px 2px #fff0ce99,12px 5px 12px #20050199,-4px 4px 8px #210d0788;
+ --type-imprint:.86cqw;--type-pocket:5.6cqw;--type-band:3.1cqw;--type-edge:2.65cqw;
+ --move-pull:420ms cubic-bezier(.19,.83,.23,1);--size-pocket:13.5cqw;
+}
+:root{--shadow-ink-print:0 .04em .02em #81210944}
+:root{--exam-frame:max(520px,82dvh);--exam-bg:#070707;--exam-layer:#171716;--exam-line:#494641;--exam-light:#f7f4ed;--exam-muted:#cac6be;--exam-highlight:#eac585}

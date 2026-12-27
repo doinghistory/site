@@ -121,3 +121,10 @@
 }
 [data-large-type] .periods button { flex-basis:auto }
 [data-large-type] .art-index:not(.year-index) button[aria-pressed=true] span { border:0; padding:0 }
+#exam-options:not([hidden]){display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-8);font-size:var(--type-14)}
+#exam-options>*{display:inline-flex;align-items:center;min-height:var(--control-height);color:inherit}
+#materials.shelf-active :is(.study-layout,.find-print){display:none}
+#exam-frame:not([hidden]){display:block;width:100%;height:var(--exam-frame);background:var(--exam-bg);border:none}
+body:has(.shelf-active),.sheet:has(.shelf-active),#materials.shelf-active{background:var(--exam-bg);color:var(--exam-light)}
+#materials.shelf-active .practice-menu a{color:var(--exam-muted)}
+#materials.shelf-active .practice-menu a[aria-current]{color:var(--exam-light)}

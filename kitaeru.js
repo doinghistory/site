@@ -32,7 +32,19 @@
     toggle.textContent=show?'閉じる':(select.value||ready.checked||sort.value?'絞り込み中':'絞り込み');
   }
   toggle.onclick=()=>setFilter(filter.hidden);
+  let preferShelf = !(official?.focus || location.hash.includes('reports=') || year || input.value || sort.value || ready.checked);
+  const frame=$('#exam-frame'), shelfToggle=$('#exam-toggle');
+  function displayShelf(){
+    const show=mode===past && preferShelf;
+    $('#exam-options').hidden=mode!==past;
+    frame.hidden=!show;
+    $('#materials').classList.toggle('shelf-active',show);
+    shelfToggle.textContent=show?'台帳を含む一覧へ':'本棚に戻る';
+    if(show&&!frame.hasAttribute('src'))frame.src='exam-wall/index.html';
+  }
+  shelfToggle.onclick=()=>{preferShelf=!preferShelf;displayShelf()};
   function chooseSection() {
+    displayShelf();
     const items=rows.filter(r=>type(r)===mode);
     input.placeholder=mode===print?'全時代から検索':mode===past?'大学・学部・年度で検索':'模試名・年度で検索';
     $('.find-print span').textContent=input.placeholder;
