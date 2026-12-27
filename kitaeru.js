@@ -33,14 +33,15 @@
   }
   toggle.onclick=()=>setFilter(filter.hidden);
   let preferShelf = !(official?.focus || location.hash.includes('reports=') || year || input.value || sort.value || ready.checked);
-  const frame=$('#exam-frame'), shelfToggle=$('#exam-toggle');
+  const frame=$('#archive'), shelfToggle=$('#exam-toggle');
   function displayShelf(){
     const show=mode===past && preferShelf;
     $('#exam-options').hidden=mode!==past;
     frame.hidden=!show;
     $('#materials').classList.toggle('shelf-active',show);
-    shelfToggle.textContent=show?'台帳を含む一覧へ':'本棚に戻る';
-    if(show&&!frame.hasAttribute('src'))frame.src='exam-wall/index.html';
+    shelfToggle.textContent=show?'一覧':'本棚に戻る';
+    shelfToggle.setAttribute('aria-label',show?'台帳を含む一覧へ':'本棚に戻る');
+    if(show)window.mountArchive();
   }
   shelfToggle.onclick=()=>{preferShelf=!preferShelf;displayShelf()};
   function chooseSection() {

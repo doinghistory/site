@@ -172,7 +172,11 @@ def run(args):
                         choice.click()
                         page.wait_for_timeout(180)
                         states.append(snap('past-exam'))
-                        page.frame_locator('#exam-frame').locator('.volume').first.wait_for()
+                        page.locator('#rack .spine').first.click()
+                        page.wait_for_timeout(480)
+                        page.locator('#paper-panel[open] a').first.wait_for()
+                        states.append(snap('exam-detail'))
+                        page.locator('#paper-close').click()
                         page.locator('#exam-toggle').click()
                         page.locator('#material-query').fill('立教')
                         if not page.locator('details[open] .official-date a').count():
