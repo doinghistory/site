@@ -7,7 +7,9 @@ PAGES = {
     'top': ('index.html', '#gates'),
     'learn': ('learn/', '#catalog'),
     'solve': ('tou.html', '#choices'),
-    'practice': ('kitaeru.html', '#practice-options'),
+    'training': ('kitaeru.html', '#practice-options'),
+    'practice': ('practice.html', '#materials'),
+    'past': ('exams.html', '#materials'),
     'books': ('exam-wall/index.html', '#viewport'),
     'watch': ('miru.html', '#materials'),
     'research': ('shiraberu.html', '#content'),
@@ -167,21 +169,21 @@ def run(args):
                             errors.append('Search should include other eras')
                         states.append(snap('practice-search'))
                         page.locator('#material-query').fill('')
-                    choice=page.locator('[data-choose="過去問演習"]')
-                    if choice.count() and choice.is_visible():
-                        choice.click()
-                        page.wait_for_timeout(180)
-                        states.append(snap('past-exam'))
-                        page.locator('#rack .spine').first.click()
-                        page.wait_for_timeout(480)
-                        page.locator('#paper-panel[open] a').first.wait_for()
-                        states.append(snap('exam-detail'))
-                        page.locator('#paper-close').click()
-                        page.locator('#exam-toggle').click()
-                        page.locator('#material-query').fill('立教')
-                        if not page.locator('details[open] .official-date a').count():
-                            errors.append('Single university search should expand results')
-                        states.append(snap('university'))
+                if name=='training':
+                    if page.locator('.training-gates a').count()!=2:
+                        errors.append('Missing practice destination')
+                if name=='past':
+                    states.append(snap('past-exam'))
+                    page.locator('#rack .spine').first.click()
+                    page.wait_for_timeout(480)
+                    page.locator('#paper-panel[open] a').first.wait_for()
+                    states.append(snap('exam-detail'))
+                    page.locator('#paper-close').click()
+                    page.locator('#exam-toggle').click()
+                    page.locator('#material-query').fill('立教')
+                    if not page.locator('details[open] .official-date a').count():
+                        errors.append('Single university search should expand results')
+                    states.append(snap('university'))
                 if name=='watch':
                     page.locator('.filter-toggle').click()
                     if page.locator('.filter-toggle').get_attribute('aria-expanded')!='true': errors.append('Video filter is closed')

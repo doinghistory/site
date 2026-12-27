@@ -58,7 +58,7 @@
           <a href="${item.url}"${item.active ? ' aria-current="page"' : ''}>
             <img src="${item.picture}" alt="" loading="lazy">${item.label}
           </a>
-          <a href="${item.shortcut}">${item.text}</a>
+          ${item.id==='kitaeru' ? `<a href="${root}practice.html">演習プリント</a><a href="${root}exams.html">過去問演習</a>` : `<a href="${item.shortcut}">${item.text}</a>`}
         </div>`).join('')}
     </nav>
     <div class="menu-end"><a href="${root}index.html">トップページ</a><a href="${root}index.html#era-index">時代別索引</a></div>`;
@@ -77,7 +77,7 @@
 
   const footer = document.querySelector('.site-footer');
   const next = entries[(current + 1) % entries.length];
-  if (current !== -1) {
+  if (current !== -1 && entries[current].id !== "kitaeru") {
     footer.insertAdjacentHTML('afterbegin', `
       <a class="next-section" href="${next.shortcut}">
         <img src="${next.picture}" loading="lazy" alt="">
@@ -100,7 +100,7 @@
   document.querySelectorAll('.see-art, [data-open-art]').forEach(button => {
     button.addEventListener('click', () => art.showModal());
   });
-  for (const dialog of [menu, art]) {
+  for (const dialog of [menu, art].filter(Boolean)) {
     dialog.addEventListener('click', event => {
       if (event.target.closest('a') && dialog === menu) dialog.close();
       if (event.target !== dialog) return;
@@ -110,7 +110,7 @@
     });
     window.addEventListener('pageshow', () => { if (dialog.open) dialog.close(); });
   }
-  new IntersectionObserver(([entry]) => {
+  if (cover) new IntersectionObserver(([entry]) => {
     header.classList.toggle('solid', !entry.isIntersecting);
   }, {rootMargin: '-70px 0px 0px'}).observe(cover);
 

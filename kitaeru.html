@@ -9,20 +9,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500&amp;display=swap" media="print" onload="this.media='all'">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="design-tokens.css?v=archive2">
-  <link rel="stylesheet" href="common.css?v=20261227depth">
-  <link rel="stylesheet" href="study-index.css?v=20261226shelf">
+  <link rel="stylesheet" href="design-tokens.css?v=split1">
+  <link rel="stylesheet" href="common.css?v=split1">
   <script defer src="art-viewer.js?v=20261213d"></script>
-  <script defer src="site-header.js?v=20261226hig"></script>
-  <script defer src="site-config.js?v=20261213a"></script>
-  <script defer src="kitaeru-data.js?v=20261213a"></script>
-  <script defer src="workbook-data.js?v=20261214b"></script>
-  <script defer src="catalog.js?v=20261213i"></script>
-  <script defer src="study-index.js?v=20261226shelf"></script>
-  <link rel="stylesheet" href="exam-sources.css?v=archive3">
-  <script defer src="exam-sources.js?v=20261213a"></script>
-  <script defer src="archive.js?v=2"></script>
-  <script defer src="kitaeru.js?v=archive2"></script>
+  <script defer src="site-header.js?v=split1"></script>
+  <link rel="stylesheet" href="exam-sources.css?v=split1">
+  <script>
+    (() => {
+      const p=new URLSearchParams(location.search), hash=new URLSearchParams(location.hash.slice(1));
+      const past=p.get('mode')==='過去問演習'||hash.has('focus')||hash.has('reports');
+      if(past||['mode','q','era','series','sort','ready','year'].some(k=>p.has(k))||location.hash==='#materials'){
+        location.replace((past?'exams.html':'practice.html')+location.search+location.hash);
+      }
+    })();
+  </script>
 </head>
 <body class="page-kitaeru" data-root="" id="top">
   <a class="skip" href="#practice-options">演習教材へ</a>
@@ -55,54 +55,9 @@
       <figcaption><h2>男衾三郎絵詞　笠懸の場面</h2><a href="https://commons.wikimedia.org/wiki/File:Kyujutsu07.jpg" target="_blank" rel="noopener noreferrer">東京国立博物館所蔵　鎌倉時代　／　Wikimedia Commons</a></figcaption>
     </figure>
   </dialog>
-<main tabindex="-1" class="sheet" id="practice-options">
-    <section id="materials" aria-label="演習教材">
-      <header class="index-bar">
-        <nav class="practice-menu" aria-label="演習の種類">
-          <a href="#materials" data-choose="演習プリント">演習プリント</a>
-          <a href="#materials" data-choose="過去問演習">過去問演習</a>
-          <a href="#materials" data-choose="模試過去問" hidden>模試過去問</a>
-        </nav>
-        <label class="find-print"><span class="visually-hidden">全時代から検索</span><input type="search" id="material-query" placeholder="全時代から検索" autocomplete="off"></label>
-        <div id="exam-options" hidden>
-          <button id="book-search" aria-label="本棚を検索" aria-expanded="false" aria-controls="book-finder"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
-          <button id="book-stars" aria-label="お気に入りのみ" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button>
-          <button id="exam-toggle" aria-controls="archive" aria-label="台帳を含む一覧へ">一覧</button>
-        </div>
-      </header>
-      <section id="archive" hidden aria-label="過去問本棚">
-        <div id="book-finder" hidden><input type="search" aria-label="大学名・学部・年度で検索" placeholder="大学名・学部・年度で検索"><button>閉じる</button></div>
-        <div id="rack"></div>
-        <div class="rack-note"><span id="book-count" role="status"></span><button id="reset-books" hidden>すべて表示</button></div>
-        <dialog id="paper-panel" aria-labelledby="paper-name">
-          <button id="paper-close" aria-label="閉じる">×</button>
-          <div class="leaf-content">
-            <p id="paper-group"></p><h2 id="paper-name"></h2>
-            <div id="paper-years"></div><div id="paper-rows"></div>
-          </div>
-        </dialog>
-      </section>
-      <div class="study-layout">
-        <div class="art-index" role="group" aria-label="時代を選ぶ"></div>
-        <div class="selected-section">
-          <div class="periods" role="group" aria-label="時代の内訳"></div>
-          <div class="results-bar">
-            <h2 id="catalogue-title"></h2>
-            <span id="count" role="status"></span>
-            <button type="button" class="filter-toggle" aria-expanded="false" aria-controls="catalogue-filter">絞り込み</button>
-          </div>
-          <div id="catalogue-filter" hidden>
-            <label id="series-field">教材<select id="series"></select></label>
-            <label>並び順<select id="material-sort"><option value="">授業順</option><option value="new">新しい順</option><option value="title">名称順</option></select></label>
-            <label class="ready-toggle"><input type="checkbox" id="material-ready">公開済みのみ</label>
-            <button type="button" id="reset-list">条件を解除</button>
-          </div>
-          <div id="print-list"></div>
-          <p class="data-status" id="data-status" role="status"></p>
-        </div>
-      </div>
-      <noscript>教材一覧を表示するには、JavaScriptを有効にしてください。</noscript>
-    </section>
+<main tabindex="-1" id="practice-options" class="training-gates">
+    <a href="practice.html"><img src="assets/top-inline-09.jpg" alt=""><h2>演習プリント</h2></a>
+    <a href="exams.html"><img src="kitaeru-section3.jpg" alt=""><h2>過去問演習</h2></a>
   </main>
   <footer class="site-footer">
     <div class="foot-inner">

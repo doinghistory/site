@@ -11,7 +11,7 @@
   const images=['08','09','10','13','16'];
   const [print,past,mock]=modes.map(b=>b.dataset.choose);
   const official=typeof OfficialSources!=='undefined'?OfficialSources:null;
-  let mode=modes.find(b=>b.dataset.choose===params.get('mode'))?.dataset.choose||print;
+  let mode=document.body.dataset.training==='exams'?past:params.get('mode')===mock?mock:print;
   if(official?.focus || new URLSearchParams(location.hash.slice(1)).has('reports'))mode=past;
   let rows=[],period=normalizeEra(params.get('era')),year=params.get('year')||'';
   let groupsNow=[], selectedGroup, subgroups=[];
@@ -51,7 +51,9 @@
     $('.find-print span').textContent=input.placeholder;
     modes.forEach(b=>{
       const which=b.dataset.choose;
-      b.hidden=which===mock && !itemsOf(mock) && mode!==mock;
+      b.hidden=which===mock ? (!itemsOf(mock)&&mode!==mock) : which===(document.body.dataset.training==='exams'?print:past);
+      if(which===mock)b.textContent=mode===mock?'戻る':mock;
+      if(b.tagName==='H1')b.textContent=mode;
       if(which===mode)b.setAttribute('aria-current','true');
       else b.removeAttribute('aria-current');
     });
@@ -141,8 +143,8 @@
     input.value=sort.value=select.value='';ready.checked=false;
     initialSeries='';year='';setFilter(false);
   }
-  modes.forEach(b=>b.onclick=e=>{
-    e.preventDefault();mode=b.dataset.choose;
+  modes.filter(b=>b.dataset.choose===mock).forEach(b=>b.onclick=e=>{
+    e.preventDefault();mode=mode===mock?(document.body.dataset.training==='exams'?past:print):mock;
     clear();chooseSection();save();
     if(location.hash!=='#materials')history.replaceState(null,'',location.pathname+location.search+'#materials');
     $('#materials').scrollIntoView({block:'start',behavior:'instant'});

@@ -477,3 +477,13 @@
  :root{--size-bay:47cqw;--size-binding:7.8cqw;--size-tab:4.6cqw;--type-uni:3.45cqw;--type-divider:1.86cqw;--type-edition:1.53cqw;--type-serial:1.65cqw}
 }
 :root{--filter-warm:brightness(.95) saturate(.92);--filter-lit:brightness(1.08)}
+:root{
+ --size-training-gate:clamp(420px,65svh,740px);
+ --size-training-compact:clamp(224px,36svh,340px);
+ --type-training:clamp(1.75rem,3vw,3rem);
+ --shadow-training:0 2px 14px #140c04aa;
+}
+.practice-page{
+ --paper:var(--dark-paper);--ink:var(--dark-ink);--sub:var(--dark-sub);
+ --line:var(--dark-line);--red:var(--dark-accent);--strong-line:var(--strong-line-dark);
+}
