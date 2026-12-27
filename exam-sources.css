@@ -121,21 +121,21 @@
 }
 [data-large-type] .periods button { flex-basis:auto }
 [data-large-type] .art-index:not(.year-index) button[aria-pressed=true] span { border:0; padding:0 }
-body:has(.shelf-active),.sheet:has(.shelf-active),#materials.shelf-active{background:var(--exam-bg);color:var(--exam-light)}
+body:has(.shelf-active),.sheet:has(.shelf-active),#materials.shelf-active{background:#fff;color:var(--ink)}
 #materials.shelf-active :is(.study-layout,.find-print),#materials:not(.shelf-active) :is(#book-stars,#book-search){display:none}
-#materials.shelf-active .index-bar{border-bottom:1px solid #ffffff29;align-items:center;display:flex;justify-content:space-between;gap:var(--space-8)}
-#materials.shelf-active .practice-menu a{color:#aaa59b}
-#materials.shelf-active .practice-menu a[aria-current]{color:var(--exam-light)}
-#materials.shelf-active .practice-menu a[aria-current]:after{background:var(--archive-gold);height:var(--size-1)}
+#materials.shelf-active .index-bar{border-bottom:1px solid var(--line);align-items:center;display:flex;justify-content:space-between;gap:var(--space-8)}
+#materials.shelf-active .practice-menu a{color:var(--sub)}
+#materials.shelf-active .practice-menu a[aria-current]{color:var(--ink)}
+#materials.shelf-active .practice-menu a[aria-current]:after{background:var(--red);height:var(--size-1)}
 #exam-options:not([hidden]),#book-finder:not([hidden]),.rack-note{display:flex;align-items:center}
 #exam-options button,#book-finder button,#archive button:not(.spine){min-width:var(--space-44);min-height:var(--space-44)}
 #exam-options button{display:grid;place-items:center}
 #exam-options svg{width:var(--space-20);stroke:currentColor;fill:none;stroke-width:1.5}
-#exam-options [aria-pressed=true] svg{fill:var(--archive-gold);stroke:var(--archive-gold)}
-#exam-options button:hover,#exam-options [aria-expanded=true],.rack-note button{color:var(--archive-gold)}
+#exam-options [aria-pressed=true] svg{fill:var(--red);stroke:var(--red)}
+#exam-options button:hover,#exam-options [aria-expanded=true],.rack-note button{color:var(--red)}
 #exam-toggle{font:500 var(--type-16) var(--serif);margin-left:var(--space-8)}
-#book-finder{gap:var(--space-16);border-bottom:1px solid #ffffff30;padding-block:var(--space-12)}
-#book-finder input{background:transparent;flex:1;min-width:0;color:inherit;border:none;min-height:var(--control-height);color-scheme:dark}
+#book-finder{gap:var(--space-16);border-bottom:1px solid var(--line);padding-block:var(--space-12)}
+#book-finder input{background:transparent;flex:1;min-width:0;color:inherit;border:none;min-height:var(--control-height);color-scheme:light}
 #rack{container-type:inline-size;margin-top:var(--space-32);isolation:isolate}
 .oak{height:var(--size-bay);position:relative;isolation:isolate;box-shadow:var(--shadow-bay)}
 .oak:before,.oak:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
@@ -163,7 +163,7 @@ body:has(.shelf-active),.sheet:has(.shelf-active),#materials.shelf-active{backgr
  .spine:not(.out):hover{transform:translateY(1%) scale(1.06);box-shadow:var(--shadow-volume-up);filter:var(--filter-lit);z-index:2}
  .bindings:has(.spine:hover) .spine:not(:hover){filter:brightness(.83)}
 }
-.rack-note{justify-content:space-between;color:var(--exam-muted);font-size:var(--type-14);padding-top:var(--space-16)}
+.rack-note{justify-content:space-between;color:var(--sub);font-size:var(--type-14);padding-top:var(--space-16)}
 .no-books{padding-block:var(--space-64);text-align:center}
 #paper-panel{width:var(--size-folio);max-height:var(--size-folio-max);background:var(--archive-paper);color:var(--archive-ink);box-shadow:var(--shadow-paper);overflow:auto}
 #paper-panel::backdrop{background:#090604b8}
