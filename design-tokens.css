@@ -459,24 +459,24 @@
 :root{--exam-frame:max(520px,82dvh);--exam-bg:#070707;--exam-layer:#171716;--exam-line:#494641;--exam-light:#f7f4ed;--exam-muted:#cac6be;--exam-highlight:#eac585}
 :root{
  --archive-ink:#221a13;--archive-paper:#f7f2e7;--archive-gold:#d3b783;
- --size-bay:34cqw;--size-binding:5.35cqw;--size-tab:3cqw;
- --type-uni:2.4cqw;--type-divider:1.25cqw;--type-edition:1.04cqw;
+ --size-bay:45cqw;--size-binding:6.75cqw;--size-tab:3cqw;
+ --type-uni:2.9cqw;--type-divider:1.25cqw;--type-edition:1.35cqw;
  --size-folio:min(92vw,580px);--size-folio-max:84dvh;
- --shadow-bay:inset 0 0 5cqw .75cqw #050302bd;
- --filter-oak:brightness(.81) saturate(.62);
- --shadow-volume:inset 1px 0 2px #ffc58680,inset -2px 0 4px #3a120c88,1px 0 2px #180c08,0 5px 6px #190900b3;
+ --shadow-bay:inset 0 3cqw 4cqw #15090485;
+ --filter-oak:brightness(.94) saturate(.52);
+ --shadow-volume:0 .24cqw .32cqw #250e0199,.7cqw -.36cqw 1cqw #230b0359;
  --shadow-volume-up:inset 1px 0 2px #ffd6a894,12px 5px 16px #110500ad,-6px 3px 9px #130703aa;
  --shadow-tab:inset 1px 0 #b39a6844,inset -2px 0 #0008,0 3px 6px #0009;
  --shadow-paper:0 18px 70px #0009,inset 7px 0 15px #68411618;
- --size-raised:4cqw;--type-serial:1.06cqw;
+ --size-raised:4cqw;--type-serial:1.6cqw;
 }
 @media(max-width:767px){
- :root{--size-bay:84cqw;--size-binding:13.6cqw;--size-tab:7.6cqw;--type-uni:6.1cqw;--type-divider:3.2cqw;--type-edition:2.7cqw;--type-serial:2.8cqw}
+ :root{--size-bay:106cqw;--size-binding:16cqw;--size-tab:7.6cqw;--type-uni:6.95cqw;--type-divider:3.2cqw;--type-edition:3.15cqw;--type-serial:3.8cqw}
 }
 @media(min-width:768px) and (max-width:959px){
- :root{--size-bay:47cqw;--size-binding:7.8cqw;--size-tab:4.6cqw;--type-uni:3.45cqw;--type-divider:1.86cqw;--type-edition:1.53cqw;--type-serial:1.65cqw}
+ :root{--size-bay:61cqw;--size-binding:9.2cqw;--size-tab:4.6cqw;--type-uni:4cqw;--type-divider:1.86cqw;--type-edition:1.85cqw;--type-serial:2.2cqw}
 }
-:root{--filter-warm:brightness(.95) saturate(.92);--filter-lit:brightness(1.08)}
+:root{--filter-warm:brightness(1.04) saturate(.83) contrast(.94);--filter-lit:brightness(1.08)}
 :root{
  --size-training-gate:clamp(420px,65svh,740px);
  --size-training-compact:clamp(224px,36svh,340px);

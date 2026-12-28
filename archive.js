@@ -48,15 +48,12 @@ function draw(){
  rack.replaceChildren();
  if(rows.length){
    const row=add(rack,'div','','oak'), books=add(row,'div','','bindings');
-   let last;
    for(const book of rows){
-    if(last!==book.group)add(add(books,'span','','divider'),'span',book.group==='共通テスト'?'共通':book.group);
-    last=book.group;
     const b=add(books,'button','','spine');
     const editions=[...new Set(book.papers.map(year))];
     b.setAttribute('aria-label',book.title+'　'+editions.join('・')+'年度');
     b.setAttribute('aria-haspopup','dialog');b.dataset.school=book.title;
-    add(b,'span',String(book.index+1).padStart(2,'0'),'no');
+    add(b,'span','赤本','no');
     add(b,'b',book.title);
     add(b,'small',editions.length>1?editions.at(-1)+'–'+editions[0].slice(2):editions[0]);
     const mark=add(b,'i','歴');
