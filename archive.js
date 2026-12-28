@@ -15,7 +15,7 @@ let observer;
 function enableSwipe(books){
  const controls=add(rack,'div','','rack-turn');
  const prev=add(controls,'button','←');
- add(controls,'span','左右にスワイプ');
+ add(controls,'span','スワイプ');
  const next=add(controls,'button','→');
  prev.setAttribute('aria-label','左の本を表示');
  next.setAttribute('aria-label','右の本を表示');
@@ -50,7 +50,7 @@ function draw(){
    const row=add(rack,'div','','oak'), books=add(row,'div','','bindings');
    let last;
    for(const book of rows){
-    if(last!==book.group)add(books,'span',book.group==='共通テスト'?'共通':book.group,'divider');
+    if(last!==book.group)add(add(books,'span','','divider'),'span',book.group==='共通テスト'?'共通':book.group);
     last=book.group;
     const b=add(books,'button','','spine');
     const editions=[...new Set(book.papers.map(year))];

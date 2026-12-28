@@ -264,3 +264,17 @@ body:has(.shelf-active),.sheet:has(.shelf-active),#materials.shelf-active{backgr
   }
  }
 }
+
+/* Keep each Japanese glyph on its own line even with fonts lacking vertical metrics. */
+@media(max-width:959px){
+ .spine b,.bindings .divider{
+  writing-mode:horizontal-tb;white-space:normal;word-break:break-all;
+  text-align:center;letter-spacing:normal;
+ }
+ .spine b{width:55%;line-height:1.04}
+ .bindings .divider span{width:55%}
+ .bindings .divider{line-height:1.25;flex-direction:row;align-items:center}
+ .bindings .divider:before,.bindings .divider:after{left:20%}
+ .rack-turn{gap:var(--space-8);text-align:center}
+ .rack-turn button{flex:none}
+}
