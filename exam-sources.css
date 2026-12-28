@@ -235,37 +235,21 @@ body:has(.shelf-active),.sheet:has(.shelf-active),#materials.shelf-active{backgr
  .exams-page #rack{margin-inline:calc(-1 * var(--layout-side))}
 }
 
-/* The wooden frame stays still while the bindings slide inside it. */
+/* The wooden case and its contents share a single native scroll surface. */
 @media(max-width:959px){
- .oak .bindings{
-  inset-block:0;align-items:end;justify-content:safe center;
+ .rack-viewport{
   overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;
-  scroll-snap-type:x mandatory;scrollbar-width:none;
+  scroll-snap-type:x proximity;scrollbar-width:none;
  }
- .oak .bindings::-webkit-scrollbar{display:none}
- .bindings .spine:nth-child(n){bottom:10.5%;height:75.5%;scroll-snap-align:start}
- .bindings .spine:nth-child(4n+1){height:74.75%}
- .bindings .spine:nth-child(4n+2){height:75.2%}
- .bindings .spine:nth-child(4n+3){height:74.5%}
- .rack-turn{display:flex;align-items:center;justify-content:center;gap:var(--space-16);margin-top:var(--space-8);color:var(--sub);font-size:var(--type-caption)}
- .rack-turn button{color:var(--ink);font-size:var(--type-item);cursor:pointer}
+ .rack-viewport::-webkit-scrollbar{display:none}
+ .rack-viewport .oak{width:max-content;min-width:100%}
+ .oak .bindings{position:relative;inset:auto;top:14%;height:75.5%}
+ .oak .bindings::before,.oak .bindings::after{
+  content:"";flex:none;width:var(--size-binding);height:100%;
+ }
+ .bindings::before,.bindings .spine{scroll-snap-align:start}
+ .bindings::after{scroll-snap-align:end}
+ .rack-turn{display:flex;align-items:center;justify-content:center;gap:var(--space-8);margin-top:var(--space-8);color:var(--sub);font-size:var(--type-caption);text-align:center}
+ .rack-turn button{flex:none;color:var(--ink);font-size:var(--type-item);cursor:pointer}
  .rack-turn button:disabled{opacity:.35;cursor:default}
-}
-@media(max-width:959px) and (prefers-reduced-motion:no-preference){
- @supports (animation-timeline:view(inline)){
-  .bindings .spine:not(.out,:focus-visible,:hover){
-   animation:pass-spine linear both;
-   animation-timeline:view(inline);
-  }
-  @keyframes pass-spine{
-   0%,100%{translate:0 0;filter:brightness(.76)}
-   35%,65%{translate:0 0;filter:var(--filter-warm)}
-   50%{translate:0 -3%;filter:var(--filter-lit)}
-  }
- }
-}
-
-@media(max-width:959px){
- .rack-turn{gap:var(--space-8);text-align:center}
- .rack-turn button{flex:none}
 }

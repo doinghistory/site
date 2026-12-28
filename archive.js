@@ -12,7 +12,7 @@ function add(parent,tag,text,cls){
  const n=document.createElement(tag);if(cls)n.className=cls;n.textContent=text;parent.append(n);return n;
 }
 let observer;
-function enableSwipe(books){
+function enableSwipe(viewport){
  const controls=add(rack,'div','','rack-turn');
  const prev=add(controls,'button','←');
  add(controls,'span','スワイプ');
@@ -20,19 +20,19 @@ function enableSwipe(books){
  prev.setAttribute('aria-label','左の本を表示');
  next.setAttribute('aria-label','右の本を表示');
  function update(){
-  const extent=books.scrollWidth-books.clientWidth;
+  const extent=viewport.scrollWidth-viewport.clientWidth;
   controls.hidden=extent<=1;
-  prev.disabled=books.scrollLeft<=1;
-  next.disabled=books.scrollLeft>=extent-1;
+  prev.disabled=viewport.scrollLeft<=1;
+  next.disabled=viewport.scrollLeft>=extent-1;
  }
  function turn(dir){
-  books.scrollBy({left:dir*books.clientWidth*.75,behavior:reduced.matches?'instant':'smooth'});
+  viewport.scrollBy({left:dir*viewport.clientWidth*.75,behavior:reduced.matches?'instant':'smooth'});
  }
  prev.onclick=()=>turn(-1);
  next.onclick=()=>turn(1);
- books.addEventListener('scroll',update,{passive:true});
+ viewport.addEventListener('scroll',update,{passive:true});
  observer=new ResizeObserver(update);
- observer.observe(books);
+ observer.observe(viewport);
  update();
 }
 function draw(){
@@ -47,7 +47,8 @@ function draw(){
  }).filter(r=>r.papers.length).sort((a,b)=>a.index-b.index);
  rack.replaceChildren();
  if(rows.length){
-   const row=add(rack,'div','','oak'), books=add(row,'div','','bindings');
+   const viewport=tablet.matches?add(rack,'div','','rack-viewport'):rack;
+   const row=add(viewport,'div','','oak'), books=add(row,'div','','bindings');
    for(const book of rows){
     const b=add(books,'button','','spine');
     const editions=[...new Set(book.papers.map(year))];
@@ -60,7 +61,7 @@ function draw(){
     if(book.papers.some(s=>bookmarks.has(s.id)))mark.textContent='★';
     b.onclick=()=>openBook(book,b);
    }
-   if(tablet.matches)enableSwipe(books);
+   if(tablet.matches)enableSwipe(viewport);
  }
  if(!rows.length)add(rack,'p',only&&!bookmarks.size?'お気に入りはまだありません。':'条件に合う過去問がありません。','no-books');
  get('book-count').textContent=rows.length+'冊　／　'+rows.reduce((n,r)=>n+r.papers.length,0)+'件';

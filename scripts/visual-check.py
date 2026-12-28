@@ -175,7 +175,7 @@ def run(args):
                 if name=='past':
                     states.append(snap('past-exam'))
                     if w<768:
-                        strip=page.locator('#rack .bindings')
+                        strip=page.locator('#rack .rack-viewport')
                         strip.scroll_into_view_if_needed()
                         rect=strip.bounding_box()
                         touch=ctx.new_cdp_session(page)
@@ -189,11 +189,24 @@ def run(args):
                             if page.locator('#paper-panel[open]').count():
                                 errors.append('Swipe opened an exam')
                             return strip.evaluate('el=>el.scrollLeft')
+                        def case_positions():
+                            return strip.evaluate('el=>[".oak",".spine"].map(s=>el.querySelector(s).getBoundingClientRect().left)')
+                        initial=case_positions()
                         forward=slide(.85,.18)
+                        if any(abs(x-y-forward)>1 for x,y in zip(initial,case_positions())):
+                            errors.append('Wooden case and spines did not travel together')
                         states.append(snap('swipe'))
                         if slide(.18,.85)>=forward:
                             errors.append('Exam shelf did not scroll both ways')
                         touch.detach()
+                        page.get_by_role('button',name='右の本を表示').click()
+                        page.wait_for_timeout(650 if args.motion else 100)
+                        if not page.get_by_role('button',name='右の本を表示').is_disabled():
+                            page.get_by_role('button',name='右の本を表示').click()
+                            page.wait_for_timeout(650 if args.motion else 100)
+                        if abs(strip.locator('.oak').bounding_box()['x']+strip.locator('.oak').bounding_box()['width']-rect['x']-rect['width'])>1:
+                            errors.append('Right edge of case unreachable')
+                        states.append(snap('case-end'))
                     page.locator('#rack .spine').first.click()
                     page.wait_for_timeout(480)
                     page.locator('#paper-panel[open] a').first.wait_for()
