@@ -174,6 +174,26 @@ def run(args):
                         errors.append('Missing practice destination')
                 if name=='past':
                     states.append(snap('past-exam'))
+                    if w<768:
+                        strip=page.locator('#rack .bindings')
+                        strip.scroll_into_view_if_needed()
+                        rect=strip.bounding_box()
+                        touch=ctx.new_cdp_session(page)
+                        def slide(start,end):
+                            for i in range(13):
+                                point=dict(x=rect['x']+rect['width']*(start+(end-start)*i/12),y=rect['y']+rect['height']*.55,id=1)
+                                touch.send('Input.dispatchTouchEvent',dict(type='touchMove' if i else 'touchStart',touchPoints=[point]))
+                            page.wait_for_timeout(150)
+                            touch.send('Input.dispatchTouchEvent',dict(type='touchEnd',touchPoints=[]))
+                            page.wait_for_timeout(550)
+                            if page.locator('#paper-panel[open]').count():
+                                errors.append('Swipe opened an exam')
+                            return strip.evaluate('el=>el.scrollLeft')
+                        forward=slide(.85,.18)
+                        states.append(snap('swipe'))
+                        if slide(.18,.85)>=forward:
+                            errors.append('Exam shelf did not scroll both ways')
+                        touch.detach()
                     page.locator('#rack .spine').first.click()
                     page.wait_for_timeout(480)
                     page.locator('#paper-panel[open] a').first.wait_for()

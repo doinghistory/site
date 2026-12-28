@@ -234,3 +234,33 @@ body:has(.shelf-active),.sheet:has(.shelf-active),#materials.shelf-active{backgr
  .training-page .training-back{margin-bottom:var(--space-4)}
  .exams-page #rack{margin-inline:calc(-1 * var(--layout-side))}
 }
+
+/* The wooden frame stays still while the bindings slide inside it. */
+@media(max-width:959px){
+ .oak .bindings{
+  inset-block:0;align-items:stretch;justify-content:safe center;
+  overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory;scrollbar-width:none;
+ }
+ .oak .bindings::-webkit-scrollbar{display:none}
+ .bindings .spine,.bindings .divider{margin-top:auto;margin-bottom:calc(var(--size-bay) * .085);height:75.5%;scroll-snap-align:start}
+ .bindings .spine:nth-child(4n+1){height:74.75%}
+ .bindings .spine:nth-child(4n+2){height:75.2%}
+ .bindings .spine:nth-child(4n+3){height:74.5%}
+ .rack-turn{display:flex;align-items:center;justify-content:center;gap:var(--space-16);margin-top:var(--space-8);color:var(--sub);font-size:var(--type-caption)}
+ .rack-turn button{color:var(--ink);font-size:var(--type-item);cursor:pointer}
+ .rack-turn button:disabled{opacity:.35;cursor:default}
+}
+@media(max-width:959px) and (prefers-reduced-motion:no-preference){
+ @supports (animation-timeline:view(inline)){
+  .bindings .spine:not(.out,:focus-visible,:hover){
+   animation:pass-spine linear both;
+   animation-timeline:view(inline);
+  }
+  @keyframes pass-spine{
+   0%,100%{translate:0 0;filter:brightness(.76)}
+   35%,65%{translate:0 0;filter:var(--filter-warm)}
+   50%{translate:0 -3%;filter:var(--filter-lit)}
+  }
+ }
+}

@@ -3,7 +3,7 @@
 const get=id=>document.getElementById(id);
 const panel=get('paper-panel'), rack=get('rack'), finder=get('book-finder'), search=finder.querySelector('input');
 const names=['東京大学','京都大学','一橋大学','早稲田大学','慶應義塾大学','上智大学','明治大学','青山学院大学','立教大学','中央大学','法政大学','学習院大学','大学入学共通テスト'];
-const compact=matchMedia('(max-width:767px)'), tablet=matchMedia('(max-width:959px)'), reduced=matchMedia('(prefers-reduced-motion:reduce)');
+const tablet=matchMedia('(max-width:959px)'), reduced=matchMedia('(prefers-reduced-motion:reduce)');
 const year=s=>s.date.slice(0,4), norm=t=>t.normalize('NFKC').toLowerCase().replace(/\s/g,'');
 const key='rekishi-favorites';
 let bookmarks=new Set(), only=false, mounted=false, selected, pending;
@@ -11,7 +11,32 @@ try{bookmarks=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{}
 function add(parent,tag,text,cls){
  const n=document.createElement(tag);if(cls)n.className=cls;n.textContent=text;parent.append(n);return n;
 }
+let observer;
+function enableSwipe(books){
+ const controls=add(rack,'div','','rack-turn');
+ const prev=add(controls,'button','←');
+ add(controls,'span','左右にスワイプ');
+ const next=add(controls,'button','→');
+ prev.setAttribute('aria-label','左の本を表示');
+ next.setAttribute('aria-label','右の本を表示');
+ function update(){
+  const extent=books.scrollWidth-books.clientWidth;
+  controls.hidden=extent<=1;
+  prev.disabled=books.scrollLeft<=1;
+  next.disabled=books.scrollLeft>=extent-1;
+ }
+ function turn(dir){
+  books.scrollBy({left:dir*books.clientWidth*.75,behavior:reduced.matches?'instant':'smooth'});
+ }
+ prev.onclick=()=>turn(-1);
+ next.onclick=()=>turn(1);
+ books.addEventListener('scroll',update,{passive:true});
+ observer=new ResizeObserver(update);
+ observer.observe(books);
+ update();
+}
 function draw(){
+ observer?.disconnect();
  const matches=search.value.trim().split(/\s+/).map(norm);
  const rows=OfficialSources.rows.map(row=>{
   const i=names.indexOf(row.title);
@@ -21,13 +46,10 @@ function draw(){
   return {title,group,papers,index:i<0?names.length:i};
  }).filter(r=>r.papers.length).sort((a,b)=>a.index-b.index);
  rack.replaceChildren();
- const lines=tablet.matches?[rows.filter(r=>r.group!=='私立'),rows.filter(r=>r.group==='私立')]:[rows];
- const limit=compact.matches?5:tablet.matches?9:13;
- for(const items of lines){
-  for(let j=0;j<items.length;j+=limit){
+ if(rows.length){
    const row=add(rack,'div','','oak'), books=add(row,'div','','bindings');
    let last;
-   for(const book of items.slice(j,j+limit)){
+   for(const book of rows){
     if(last!==book.group)add(books,'span',book.group==='共通テスト'?'共通':book.group,'divider');
     last=book.group;
     const b=add(books,'button','','spine');
@@ -41,7 +63,7 @@ function draw(){
     if(book.papers.some(s=>bookmarks.has(s.id)))mark.textContent='★';
     b.onclick=()=>openBook(book,b);
    }
-  }
+   if(tablet.matches)enableSwipe(books);
  }
  if(!rows.length)add(rack,'p',only&&!bookmarks.size?'お気に入りはまだありません。':'条件に合う過去問がありません。','no-books');
  get('book-count').textContent=rows.length+'冊　／　'+rows.reduce((n,r)=>n+r.papers.length,0)+'件';
@@ -110,6 +132,6 @@ finder.querySelector('button').onclick=closeSearch;
 search.oninput=draw;
 get('book-stars').onclick=()=>{only=!only;get('book-stars').setAttribute('aria-pressed',only);draw()};
 get('reset-books').onclick=()=>{only=false;search.value='';get('book-stars').setAttribute('aria-pressed',false);draw()};
-for(const device of [compact,tablet])device.addEventListener('change',()=>{if(mounted)draw()});
+tablet.addEventListener('change',()=>{if(mounted)draw()});
 window.mountArchive=()=>{if(mounted)return;mounted=true;draw()};
 })();
