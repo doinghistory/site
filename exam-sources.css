@@ -238,12 +238,12 @@ body:has(.shelf-active),.sheet:has(.shelf-active),#materials.shelf-active{backgr
 /* The wooden frame stays still while the bindings slide inside it. */
 @media(max-width:959px){
  .oak .bindings{
-  inset-block:0;align-items:stretch;justify-content:safe center;
+  inset-block:0;align-items:end;justify-content:safe center;
   overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;
   scroll-snap-type:x mandatory;scrollbar-width:none;
  }
  .oak .bindings::-webkit-scrollbar{display:none}
- .bindings .spine,.bindings .divider{margin-top:auto;margin-bottom:calc(var(--size-bay) * .085);height:75.5%;scroll-snap-align:start}
+ .bindings .spine,.bindings .divider{bottom:8.5%;height:75.5%;scroll-snap-align:start}
  .bindings .spine:nth-child(4n+1){height:74.75%}
  .bindings .spine:nth-child(4n+2){height:75.2%}
  .bindings .spine:nth-child(4n+3){height:74.5%}
